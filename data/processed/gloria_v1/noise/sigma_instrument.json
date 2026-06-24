@@ -1,0 +1,23 @@
+{
+  "description": "Instrument-level noise from GLORIA_Rrs_std (median per S2A band)",
+  "source": "GLORIA_Rrs_std.csv",
+  "bands_nm": [
+    443,
+    490,
+    560,
+    665,
+    705,
+    740,
+    783
+  ],
+  "sigma_sr_inv": [
+    0.0002624824281894,
+    0.0002821514959369,
+    0.0003409310580225,
+    0.0001968669372815,
+    0.00021946243217495,
+    0.0001407603988847,
+    0.0001438815891079
+  ],
+  "note": "Use this for Jacobian whitening in Phase 4, NOT the OOF modeling residuals"
+}

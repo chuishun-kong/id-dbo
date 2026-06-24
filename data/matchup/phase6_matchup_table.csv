@@ -1,0 +1,1 @@
+GLORIA_ID,Site_name,in_situ_datetime,satellite_id,sat_datetime,time_diff_days,Latitude,Longitude,aCDOM440,aCDOM440_log10,sensor,ac_tool,ac_version,spatial_window,aggregation_method,B1,B2,B3,B4,B5,B6,B7,is_valid,exclude_reason,pred_log_acdom

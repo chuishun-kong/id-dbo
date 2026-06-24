@@ -1,0 +1,55 @@
+experiment_id: exp_18_satellite_inference
+title: Satellite inference and matchup evaluation
+paper_refs:
+  supplementary:
+  - satellite preliminary match-up
+depends_on:
+- exp_16_satellite_gee_extraction
+- exp_17_satellite_matchup_qc
+dataset:
+  name: Satellite full matchup inference outputs
+model:
+  family: satellite_inference
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.satellite:run_exp_18_satellite_inference
+parameters:
+  ensemble_members: 25
+  evaluation_domain: gee_full_matchup
+input_contract:
+  named_paths:
+    satellite_predictions_csv: data/matchup/satellite_rrs_gee_full_with_pred.csv
+    satellite_matchup_table_csv: data/matchup/satellite_matchup_table_full.csv
+    satellite_qc_best_results: experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_best_results.json
+    satellite_gee_extraction_manifest: experiments/exp_16_satellite_gee_extraction/outputs/manifests/latest/gee_extraction_manifest.json
+  required_paths:
+  - experiments/exp_16_satellite_gee_extraction/outputs/manifests/latest/gee_extraction_manifest.json
+  - experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_best_results.json
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/satellite_inference_results.json
+  - outputs/manifests/latest/satellite_inference_manifest.json
+  - outputs/logs/latest/satellite_inference_report.md
+  - outputs/results/latest/satellite_diag_per_sample.csv
+  - outputs/results/latest/satellite_baseline_comparison.json
+  - outputs/results/latest/satellite_diag_filtering.json
+figure_specs:
+- figure_type: satellite_cosine_gradient
+  builder: satellite_cosine_gradient
+  output_name: fig_08_sat_cosine_gradient.png
+  style_profile: one_and_half_column
+  inputs:
+  - experiments/exp_18_satellite_inference/outputs/results/latest/acolite_diag_per_sample.csv
+  - experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/compensation_by_bin.csv
+  - data/matchup/acolite_matchup_table.csv
+- figure_type: satellite_scatter_ranking
+  builder: satellite_scatter_ranking
+  output_name: fig_09_sat_scatter_ranking.png
+  style_profile: one_and_half_column
+  inputs:
+  - experiments/exp_18_satellite_inference/outputs/results/latest/acolite_diag_per_sample.csv
+  - data/matchup/diagnostics/satellite_iddbo_mdn_comparison.json
+  - experiments/exp_18_satellite_inference/outputs/results/latest/satellite_baseline_comparison.json
+  - data/matchup/acolite_matchup_table.csv
+verification_plan:
+  mode: schema_and_smoke
+  checks: *id001

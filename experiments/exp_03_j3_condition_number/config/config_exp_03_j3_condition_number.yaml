@@ -1,0 +1,34 @@
+experiment_id: exp_03_j3_condition_number
+title: J3 Jacobian condition-number diagnosis
+paper_refs:
+  main_sections:
+  - sec:results:diagnosis
+  - sec:discussion
+  tables:
+  - tab:diagnosis
+depends_on: []
+dataset:
+  name: Fold-0 NLLS converged evaluation domain
+model:
+  family: jacobian_diagnosis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.data_core:run_exp_03_j3_condition_number
+parameters:
+  diagnosis_metric: whitened_condition_number
+  eval_domain: nlls_converged_fold0
+input_contract:
+  required_paths:
+  - configs/default.yaml
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_acdom.npy
+  - data/processed/gloria_v1/noise/sigma_instrument.npy
+  - splits/lake_holdout/lake_holdout_fold0_test.npy
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/condition_number_summary.json
+  - outputs/intermediate/latest/kappa_whitened_stratified.csv
+  - outputs/intermediate/latest/singular_value_ratios.csv
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *id001

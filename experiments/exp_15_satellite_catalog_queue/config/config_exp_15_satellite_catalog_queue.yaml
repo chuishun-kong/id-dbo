@@ -1,0 +1,43 @@
+experiment_id: exp_15_satellite_catalog_queue
+title: Satellite catalog queue and download planning
+paper_refs:
+  supplementary:
+  - satellite download and candidate planning
+depends_on:
+- exp_01_data_gloria_prep
+dataset:
+  name: Satellite matchup download planning artifacts
+model:
+  family: satellite_pipeline_planning
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.satellite:run_exp_15_satellite_catalog_queue
+parameters:
+  scope: all_sensors
+  outputs:
+  - queue
+  - manifest
+  - unresolved_requests
+input_contract:
+  named_paths:
+    download_requests_csv: data/matchup/download/satellite_download_requests.csv
+    catalog_candidates_csv: data/matchup/download/satellite_catalog_candidates.csv
+    download_queue_csv: data/matchup/download/satellite_download_queue.csv
+    download_manifest_csv: data/matchup/download/satellite_download_manifest.csv
+    unresolved_requests_csv: data/matchup/download/satellite_unresolved_requests.csv
+  required_paths:
+  - data/processed/gloria_v1/samples.csv
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/catalog_queue_summary.json
+  - outputs/manifests/latest/satellite_download_plan_summary.json
+  - outputs/manifests/latest/satellite_download_queue_summary.json
+  - outputs/manifests/latest/satellite_download_execution_summary.json
+  - outputs/intermediate/latest/satellite_download_requests.csv
+  - outputs/intermediate/latest/satellite_download_queue.csv
+  - outputs/intermediate/latest/satellite_download_manifest.csv
+  - outputs/intermediate/latest/satellite_unresolved_requests.csv
+  - outputs/intermediate/latest/catalog_queue_counts.csv
+figure_specs: []
+verification_plan:
+  mode: schema_and_smoke
+  checks: *id001

@@ -1,0 +1,9 @@
+lake,n_in_situ_samples,n_in_situ_dates,n_dates_with_scenes,n_unique_scenes,cloud_mean_pct,sensors_found,date_coverage_pct,est_usable_matchups,risk
+High Rock Lake,75,9,9,12,21% mean,"S2A,S2B",100.0,4,HIGH
+Burrinjuck Dam,11,5,5,6,8% mean,"S2A,S2B",100.0,2,HIGH
+Hou Lake,16,3,3,6,0% mean,"S2A,S2B",100.0,1,HIGH
+Lake Constance,26,3,3,1,9% mean,S2B,100.0,1,HIGH
+Liangzi Lake,37,3,3,3,4% mean,"S2A,S2B",100.0,1,HIGH
+Lake Peipsi,10,2,2,5,9% mean,S2B,100.0,1,HIGH
+Curuai Lake,3,1,1,4,60% mean,S2B,100.0,0,HIGH
+Lake Kasumigaura,1,1,1,1,76% mean,S2A,100.0,0,HIGH

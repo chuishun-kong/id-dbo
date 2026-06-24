@@ -1,0 +1,57 @@
+experiment_id: exp_08_e4_spectral_closure
+title: E4 spectral closure ablation
+paper_refs:
+  main_sections:
+  - sec:results:ablations
+  - sec:disc:lspec
+  tables:
+  - tab:e4
+  - tab:e4-strat
+  figures:
+  - fig_07_ablation_summary.png
+depends_on:
+- exp_06_e2_ident_reg_ablation
+- exp_09_e5_dof_reduction
+dataset:
+  name: Spectral loss ablation benchmark
+model:
+  family: ablation_study
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.benchmarks:run_exp_08_e4_spectral_closure
+parameters:
+  compared_variants:
+  - A_l_data_only
+  - B_l_data_plus_lspec_abs
+  - C_l_data_plus_lspec_sigma
+  lambda_spec_values:
+  - 0.0001
+  - 0.001
+  - 0.01
+input_contract:
+  required_paths:
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/results/latest/ablation_summary.json
+  - experiments/exp_09_e5_dof_reduction/outputs/results/latest/dof_summary.json
+  - outputs/manifests/latest/diagnostics/spectral_closure_results.json
+  - outputs/manifests/latest/diagnostics/spectral_three_leg_ablation.json
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/spectral_closure_summary.json
+  - outputs/results/latest/ablation_summary.json
+  - outputs/intermediate/latest/three_leg_ablation.csv
+  - outputs/manifests/latest/diagnostics/spectral_three_leg_ablation.json
+figure_specs:
+- figure_type: ablation_summary
+  builder: ablation_summary
+  output_name: fig_07_ablation_summary.png
+  style_profile: double_column
+  inputs:
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/ablation_metrics.csv
+  - experiments/exp_08_e4_spectral_closure/outputs/intermediate/latest/three_leg_ablation.csv
+  - experiments/exp_09_e5_dof_reduction/outputs/intermediate/latest/dof_summary.csv
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/full_per_fold.csv
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/noident_per_fold.csv
+  - experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/diagnostics/spectral_three_leg_ablation.json
+  - experiments/exp_09_e5_dof_reduction/outputs/manifests/latest/benchmark/dof_comparison_results.json
+verification_plan:
+  mode: full_run
+  checks: *id001

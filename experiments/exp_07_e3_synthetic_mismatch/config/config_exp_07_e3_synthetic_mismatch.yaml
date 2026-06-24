@@ -1,0 +1,38 @@
+experiment_id: exp_07_e3_synthetic_mismatch
+title: E3 OWT conditioning and synthetic mismatch analysis
+paper_refs:
+  main_sections:
+  - sec:results:ablations
+  - sec:disc:low
+  tables:
+  - tab:ablation_summary
+depends_on:
+- exp_04_j1_cosine_compensation
+- exp_05_e1_main_benchmark
+dataset:
+  name: Synthetic mismatch and OWT-conditioning benchmark
+model:
+  family: ablation_study
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.benchmarks:run_exp_07_e3_synthetic_mismatch
+parameters:
+  compared_variants:
+  - NoPhysics
+  - NoPhysics_OWT
+  metrics:
+  - kendall_tau
+  - rmse_log10
+input_contract:
+  required_paths:
+  - experiments/exp_04_j1_cosine_compensation/outputs/results/latest/cosine_compensation_summary.json
+  - experiments/exp_05_e1_main_benchmark/outputs/results/latest/method_summary.json
+  - outputs/manifests/latest/benchmark/synthetic_mismatch_results.json
+  - outputs/manifests/latest/benchmark/synthetic_per_seed.csv
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/synthetic_mismatch_summary.json
+  - outputs/intermediate/latest/synthetic_per_seed.csv
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *id001

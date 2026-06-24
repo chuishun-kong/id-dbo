@@ -1,0 +1,11 @@
+lake,role,owt,n_samples,n_insitu_dates,n_cdse_l1c_total,n_matched_products,n_matched_dates,window_days
+High Rock Lake,P,0,75,9,10,10,9,1
+Liangzi Lake,P,0,37,3,3,3,3,1
+Burrinjuck Dam,P,1,11,5,8,5,4,1
+Hou Lake,P,2,16,3,6,4,3,1
+Poyang Lake,P,2,16,1,3,2,1,2
+Lake Pamamaroo,P,2,7,5,3,3,3,1
+Lake Kummerow,B,1,18,5,4,4,2,1
+Lake Constance,B,3,33,3,3,2,1,1
+Lake Peipsi,B,0,31,7,22,12,6,1
+Lake Hume,B,1,31,15,12,12,6,1

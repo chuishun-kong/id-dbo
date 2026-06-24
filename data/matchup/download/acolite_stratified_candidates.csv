@@ -1,0 +1,10 @@
+rank,role,site_name,n_samples,lat_center,lon_center,lat_range_deg,lon_range_deg,date_min,date_max,owt,region,conc_bins,aCDOM_median,country
+1,primary,High Rock Lake,75,35.6505,-80.2999,0.0824,0.1011,2021-04-18,2022-10-05,0,North_America,"1.0-5.0,>5.0",5.929,United States of America (the)
+2,primary,Lake Kummerow,18,53.8326,12.8878,0.0254,0.0313,2015-08-07,2016-09-10,1,Europe,"0.2-1.0,1.0-5.0",1.075,Germany
+3,primary,Hou Lake,16,30.7306,114.2937,0.0172,0.0405,2021-04-29,2021-11-09,2,East_Asia,"0.2-1.0,1.0-5.0",0.519,China
+4,primary,Liangzi Lake,37,30.2526,114.5375,0.2048,0.1671,2021-05-09,2021-11-10,0,East_Asia,"0.2-1.0,1.0-5.0,<0.2",0.403,China
+5,primary,Burrinjuck Dam,11,-34.9683,148.685,0.1091,0.1885,2020-07-16,2021-03-15,1,Oceania,1.0-5.0,1.385,Australia
+6,primary,Curuai Lake,5,-2.1875,-55.3668,0.2079,0.5131,2018-08-08,2018-08-10,2,South_America,1.0-5.0,1.781,Brazil
+7,buffer,Lake Constance,33,47.5822,9.5033,0.0273,0.0402,2020-09-02,2020-09-04,3,Europe,"0.2-1.0,<0.2",0.194,Germany
+8,buffer,Lake Kasumigaura,34,36.0505,140.3594,0.1732,0.2736,2015-11-11,2019-03-12,0,East_Asia,"0.2-1.0,1.0-5.0,<0.2",0.744,Japan
+9,buffer,Lake Peipsi,31,58.5801,27.3416,0.6898,0.3813,2016-06-14,2018-05-15,0,Europe,1.0-5.0,1.888,Estonia

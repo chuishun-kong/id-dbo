@@ -1,0 +1,59 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "seed": 42,
+      "random_state": 1041,
+      "n_train_inner": 1838,
+      "n_val_inner": 502,
+      "n_test": 342,
+      "n_lakes_train": 160,
+      "n_lakes_val": 40,
+      "n_lakes_test": 50
+    },
+    {
+      "fold": 1,
+      "seed": 123,
+      "random_state": 1122,
+      "n_train_inner": 1735,
+      "n_val_inner": 601,
+      "n_test": 346,
+      "n_lakes_train": 160,
+      "n_lakes_val": 40,
+      "n_lakes_test": 50
+    },
+    {
+      "fold": 2,
+      "seed": 456,
+      "random_state": 1455,
+      "n_train_inner": 1765,
+      "n_val_inner": 407,
+      "n_test": 510,
+      "n_lakes_train": 160,
+      "n_lakes_val": 40,
+      "n_lakes_test": 50
+    },
+    {
+      "fold": 3,
+      "seed": 789,
+      "random_state": 1788,
+      "n_train_inner": 1890,
+      "n_val_inner": 313,
+      "n_test": 479,
+      "n_lakes_train": 160,
+      "n_lakes_val": 40,
+      "n_lakes_test": 50
+    },
+    {
+      "fold": 4,
+      "seed": 1024,
+      "random_state": 2023,
+      "n_train_inner": 1903,
+      "n_val_inner": 483,
+      "n_test": 296,
+      "n_lakes_train": 160,
+      "n_lakes_val": 40,
+      "n_lakes_test": 50
+    }
+  ]
+}

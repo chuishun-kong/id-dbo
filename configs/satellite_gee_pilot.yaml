@@ -1,0 +1,42 @@
+satellite_gee_pilot:
+  input:
+    in_situ_csv: "data/processed/gloria_v1/samples.csv"
+
+  columns:
+    gloria_id: "GLORIA_ID"
+    site_name: "Site_name"
+    datetime_utc: "Date_Time_UTC"
+    longitude: "Longitude"
+    latitude: "Latitude"
+
+  scope:
+    max_points: 200
+
+  matching:
+    time_window_days: 5
+    spatial_window: "5x5"
+    pixel_size_m: 10
+    band_map:
+      B1: "B1"
+      B2: "B2"
+      B3: "B3"
+      B4: "B4"
+      B5: "B5"
+      B6: "B6"
+      B7: "B7"
+
+  gee:
+    project_id: "ee-your-project"
+    collection_id: "COPERNICUS/S2_SR_HARMONIZED"
+    spacecraft_name: "Sentinel-2A"
+    cloud_property: "CLOUDY_PIXEL_PERCENTAGE"
+    cloud_max: 30
+    search_buffer_m: 5000
+
+  output:
+    extraction_csv: "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/latest/satellite_gee_pilot_extraction.csv"
+    matchup_csv: "data/matchup/satellite_rrs_gee_pilot.csv"
+    manifest_json: "experiments/exp_16_satellite_gee_extraction/outputs/manifests/latest/gee_pilot_manifest.json"
+    sensor_name: "S2A"
+    ac_tool: "GEE_S2_SR"
+    ac_version: "COPERNICUS/S2_SR_HARMONIZED"

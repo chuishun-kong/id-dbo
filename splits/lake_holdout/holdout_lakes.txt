@@ -1,0 +1,265 @@
+Seed 42:
+  Ankeveensche Plassen
+  Aransas Bay, TX
+  Aransas Channel, TX
+  Atlantic Ocean, VA
+  Bahia Grande, TX
+  Baltimore Harbor, MD
+  Bangs Lake, MS
+  Big Sand Lake
+  Black River, SC
+  Burrinjuck Dam
+  Chaohu
+  Crooked Bayou, MS
+  Doctor's Lake, FL
+  Fox River
+  Fremont Lake #04
+  Garda
+  Geist Reservoir
+  Geneva Lake
+  Lake Champlain
+  Lake Chetac
+  Lake Gardno
+  Lake Hino
+  Lake Jasień Południowy
+  Lake Jasień Północny
+  Lake Jindabyne
+  Lake Kegonsa
+  Lake Kummerow
+  Lake Ruusmae
+  Lake Rybiec
+  Lake Udsu
+  Loch Lomond
+  Mapourika
+  Minnetonka Halstead's Bay
+  Minnetonka Maxwell Bay
+  Minnetonka West Arm
+  Moeraki
+  Murderkill River, DE
+  NIOZ jetty
+  Pamlico Sound, NC
+  Parnu Bay
+  Patuxent River, MD
+  Point Aux Chenes Bay, MS
+  Poyang Lake
+  Sognefjord
+  South Pacific Ocean (Peruvian coast)
+  St. Johns River, FL
+  St. Joseph Bay, FL
+  Vecht (Loenen)
+  Wachtels Lagoon
+  Windermere
+  (50 lakes, 342 samples)
+
+Seed 123:
+  Amsterdam-Rhine Canal
+  Amsterdam-Rijn kanaal Weesp
+  Bangs Lake, MS
+  Bayou Cassotte, MS
+  Bayou Cumbest, MS
+  Big Sand Lake
+  Canoochee River, GA
+  Chaohu
+  Corpus Christi Bay, TX
+  Derby Pond, DE
+  Erhai
+  Fork Branch, DE
+  Fremont Lake #05
+  Ijmeer Durgerdam
+  Ijsselmeer De Oude Zeug
+  Iznájar
+  Lafayette River, VA
+  Lake Ahijarv
+  Lake Burley Griffin
+  Lake Kummerow
+  Lake Loosdrecht
+  Lake Nohipalu Valgjarv
+  Lake Rotoehu
+  Lake Tamula
+  Lake Verevi
+  Lake Victoria
+  Lake Vortsjarv
+  Lake Winnipeg
+  Lake Łebsko
+  Loosdtrechtse plassen nr5
+  Mapourika
+  Minnetonka Maxwell Bay
+  Naardermeer-Spookgat
+  Neuse River, NC
+  Nightevecht
+  Ogeechee River, GA
+  Parnu Bay
+  Pelican Lake
+  Poyang Lake
+  Roatan Island Inshore
+  Rock Lake
+  Rosarito
+  Soai Rap River
+  South China Sea
+  South Pacific Ocean (Peruvian coast)
+  Suwa
+  Teakettle Creek, GA
+  Theewaterskloof
+  Trasimeno
+  Vecht (Breukelen/Nieuwersluis)
+  (50 lakes, 346 samples)
+
+Seed 456:
+  Almendra
+  Amer
+  Apalachicola Bay, FL
+  Ashepoo River, SC
+  Big Saint Germain Lake
+  Blackburn Bay, FL
+  Burrinjuck Dam
+  Chaohu
+  Combahee River, SC
+  Corpus Christi Bay, TX
+  Erhai
+  Fox River
+  Fremont Lake #01
+  Fremont Lake #02
+  Fremont Lake #03
+  Guiana
+  Hou Lake
+  Intracoastal Waterway, GA
+  Lac Vieux Desert
+  Lake Boruja Mała
+  Lake Burley Griffin
+  Lake Chippewa
+  Lake Erie
+  Lake Kaariku
+  Lake Kaiavere
+  Lake Mendota
+  Lake Michigan
+  Lake Obłęże
+  Lake Otepaa Valgjarv
+  Lake Pamamaroo
+  Lake Viljandi
+  Lake Vänern
+  Loenderveensche Plas
+  Loenderveense Plas oost
+  Loskop
+  Mamiraua
+  Metonga Lake
+  Minnetonka Maxwell Bay
+  Moeraki
+  Monie Bay, MD
+  Nightevecht
+  Pine Lake
+  Roatan Island Offshore
+  Rotoroa
+  Serpentine North
+  St. Helena Sound, SC
+  St. Jones River, DE
+  Western Treatment Plant
+  Wicomico River, MD
+  York River, VA
+  (50 lakes, 510 samples)
+
+Seed 789:
+  Amsterdam-Rhine Canal
+  Amsterdam-Rijn kanaal Weesp
+  Aransas Channel, TX
+  Bangs Lake, MS
+  Bayou Heron, MS
+  Burrinjuck Dam
+  Chesapeake Bay, MD
+  Curuai Lake
+  Dianchi
+  Doctor's Lake, FL
+  Dona Bay, FL
+  Fox Lake
+  Fremont Lake #01
+  Fremont Lake #05
+  Knitting Mill Creek, VA
+  Lake Bonney
+  Lake Brunner
+  Lake Champlain
+  Lake Constance
+  Lake Głębokie
+  Lake Jasień Północny
+  Lake Kaariku
+  Lake Kasumigaura
+  Lake Kuremaa
+  Lake Nouni
+  Lake Puhajarv
+  Lake Rouge Suurjarv
+  Lake Ruusmae
+  Lake Taupo
+  Lake Vuoskujarvi
+  Lake Winnipeg
+  Long Lake
+  Lyons Bay, FL
+  Maggiore
+  Mangakaware
+  Minnetonka Stubbs Bay
+  Naardermeer-Spookgat
+  Nightevecht
+  Ogeechee River, GA
+  Patuxent River, MD
+  Poyang Lake
+  Roatan Island Offshore
+  Rosarito
+  Soai Rap River
+  Tampa Bay, FL
+  Theewaterskloof
+  Trasimeno
+  Vecht (Loenen)
+  Volney
+  Wahapo
+  (50 lakes, 479 samples)
+
+Seed 1024:
+  Altamaha River, GA
+  Combahee River, SC
+  Crooked Bayou, MS
+  Cumberland Sound, GA
+  Delaware Bay, DE
+  Derby Pond, DE
+  Doboy Sound, GA
+  East Bay, FL
+  Fork Branch, DE
+  Fox Lake
+  Fox River
+  Fremont Lake #01
+  Fremont Lake #04
+  Geist Reservoir
+  James River, VA
+  Knitting Mill Creek, VA
+  Lake Biel
+  Lake Burley Griffin
+  Lake Chippewa
+  Lake Geneva
+  Lake Głębokie
+  Lake Hino
+  Lake Jasień Południowy
+  Lake Jasień Północny
+  Lake Jindabyne
+  Lake Niezabyszewskie
+  Lake Nohipalu Valgjarv
+  Lake Nouni
+  Lake Obłęże
+  Lake Otepaa Valgjarv
+  Lake Pamamaroo
+  Lake Rotoma
+  Lake Vuoskujarvi
+  Lake Vänern
+  Loch Lomond
+  Mapourika
+  Metonga Lake
+  Morse Reservoir
+  Murderkill River, DE
+  Osabaw Sound, GA
+  Pelican Lake
+  Roatan Island Inshore
+  Rotoroa
+  Satilla River, GA
+  Soai Rap River
+  St. Johns River, FL
+  Suwa
+  Trasimeno
+  Volney
+  Wahapo
+  (50 lakes, 296 samples)
+

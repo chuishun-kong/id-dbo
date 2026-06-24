@@ -1,0 +1,23 @@
+{
+  "description": "NAP sensitivity: 500 MC draws over a_NAP*(440)=(0.01, 0.08), S_NAP=(0.006, 0.02)",
+  "baseline": {
+    "reff_99": 3,
+    "reff_999": 3,
+    "global_kappa_median": 15290.555912868735,
+    "cosine_global_abs_mean": 0.31628871963110694,
+    "cosine_low_abs_mean": 0.721126591822267,
+    "cosine_mid_abs_mean": 0.28866777137823146,
+    "cosine_high_abs_mean": 0.1414975801490212
+  },
+  "n_draws": 500,
+  "reff_changes": {
+    "99": 158,
+    "999": 0
+  },
+  "kappa_pct_change_max": 60.5914959955877,
+  "kappa_pct_change_p95": 47.28033367236196,
+  "cos_abs_dev_max": 0.053755415414802166,
+  "cos_abs_dev_low_max": 0.07161106749265778,
+  "cos_abs_dev_mid_max": 0.08720566305761396,
+  "cos_abs_dev_high_max": 0.03606715139112618
+}

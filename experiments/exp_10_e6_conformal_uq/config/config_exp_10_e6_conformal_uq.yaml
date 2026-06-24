@@ -1,0 +1,47 @@
+experiment_id: exp_10_e6_conformal_uq
+title: E6 conformal uncertainty quantification
+paper_refs:
+  main_sections:
+  - sec:results:uq
+  figures:
+  - fig_09_conformal_calibration.png
+  supplementary:
+  - E6 conformal-UQ details
+depends_on: []
+dataset:
+  name: 5-repeat deep-ensemble conformal calibration benchmark
+model:
+  family: uncertainty_quantification
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.benchmarks:run_exp_10_e6_conformal_uq
+parameters:
+  repeats: 5
+  ensemble_members_per_repeat: 5
+  calibration_mode: mondrian_by_owt
+input_contract:
+  required_paths:
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_log_acdom.npy
+  - data/processed/gloria_v1/noise/sigma_instrument.npy
+  - splits/lake_holdout_nested
+output_contract:
+  required_files: &id001
+  - outputs/manifests/latest/uq/conformal_metrics.json
+  - outputs/manifests/latest/uq/ensemble_metrics.json
+  - outputs/checkpoints/latest/uq_ensemble
+  - outputs/results/latest/uq_summary.json
+  - outputs/results/latest/ensemble_summary.json
+  - outputs/intermediate/latest/reliability_curve.csv
+  - outputs/intermediate/latest/coverage_by_owt.csv
+  - outputs/intermediate/latest/width_vs_kappa.csv
+figure_specs:
+- figure_type: conformal_calibration
+  builder: conformal_calibration
+  output_name: fig_09_conformal_calibration.png
+  style_profile: single_column
+  inputs:
+  - outputs/intermediate/latest/reliability_curve.csv
+  - outputs/results/latest/uq_summary.json
+verification_plan:
+  mode: full_run
+  checks: *id001

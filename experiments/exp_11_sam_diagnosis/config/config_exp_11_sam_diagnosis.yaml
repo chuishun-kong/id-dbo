@@ -1,0 +1,49 @@
+experiment_id: exp_11_sam_diagnosis
+title: SAM diagnosis for forward-model compensation
+paper_refs:
+  main_sections:
+  - sec:results:diagnosis
+  - sec:discussion
+  figures:
+  - fig_08_sam_diagnosis.png
+depends_on:
+- exp_05_e1_main_benchmark
+- exp_04_j1_cosine_compensation
+- exp_08_e4_spectral_closure
+dataset:
+  name: SAM-by-concentration diagnostic outputs
+model:
+  family: diagnosis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.benchmarks:run_exp_11_sam_diagnosis
+parameters:
+  metric: spectral_angle_mapper
+  concentration_bins:
+  - <0.2
+  - 0.2-1.0
+  - 1.0-5.0
+  - '>5.0'
+input_contract:
+  named_paths:
+    iddbo_main_checkpoints: experiments/exp_05_e1_main_benchmark/outputs/checkpoints/latest/iddbo_main_checkpoints
+  required_paths:
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_log_acdom.npy
+  - splits/lake_holdout
+  - experiments/exp_05_e1_main_benchmark/outputs/checkpoints/latest/iddbo_main_checkpoints
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/sam_summary.json
+  - outputs/intermediate/latest/sam_by_bin.csv
+figure_specs:
+- figure_type: sam_diagnosis
+  builder: sam_diagnosis
+  output_name: fig_08_sam_diagnosis.png
+  style_profile: double_column
+  sparse_bin_n_threshold: 50
+  inputs:
+  - outputs/intermediate/latest/sam_by_bin.csv
+  - outputs/results/latest/sam_summary.json
+verification_plan:
+  mode: full_run
+  checks: *id001

@@ -1,0 +1,34 @@
+experiment_id: exp_17_satellite_matchup_qc
+title: Satellite matchup QC sweep
+paper_refs:
+  supplementary:
+  - satellite QC optimization
+depends_on:
+- exp_16_satellite_gee_extraction
+dataset:
+  name: Satellite QC parameter sweep results
+model:
+  family: satellite_quality_control
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.satellite:run_exp_17_satellite_matchup_qc
+parameters:
+  sweep_axes:
+  - time_window_days
+  - cloud_threshold
+  - spatial_cv
+  - min_valid_pixels
+input_contract:
+  named_paths:
+    satellite_matchup_table_csv: data/matchup/satellite_matchup_table_full.csv
+    satellite_gee_full_extraction: experiments/exp_16_satellite_gee_extraction/outputs/intermediate/latest/satellite_gee_full_extraction.csv
+  required_paths:
+  - data/matchup/satellite_matchup_table_full.csv
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/qc_sweep_results.json
+  - outputs/results/latest/qc_best_results.json
+  - outputs/intermediate/latest/qc_sweep_matrix.csv
+figure_specs: []
+verification_plan:
+  mode: schema_and_smoke
+  checks: *id001

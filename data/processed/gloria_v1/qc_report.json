@@ -1,0 +1,2708 @@
+{
+  "n_total": 7572,
+  "n_aligned": 7572,
+  "n_after_vendor_qc": 7572,
+  "n_after_qwip": 4822,
+  "n_after_negatives": 4822,
+  "negative_strategy": "clip",
+  "n_after_3c_check": 4792,
+  "n_after_completeness": 2684,
+  "n_after_outliers": 2682,
+  "n_after_final_validation": 2682,
+  "n_final": 2682,
+  "discard_rate": 0.6458003169572109,
+  "per_layer_removed": {
+    "vendor_qc": 0,
+    "qwip": 2750,
+    "negatives": 0,
+    "3c_consistency": 30,
+    "completeness": 2108,
+    "outliers": 2,
+    "final_validation": 0
+  },
+  "per_lake_counts": {
+    "Taihu": 187,
+    "Gulf of Mexico, FL": 155,
+    "Guiana": 100,
+    "Lake Kasumigaura": 81,
+    "Chesapeake Bay, MD": 79,
+    "Lake Erie": 77,
+    "High Rock Lake": 75,
+    "Atlantic Ocean, GA": 68,
+    "English Channel": 67,
+    "IJsselmeer": 59,
+    "Geist Reservoir": 57,
+    "Lake Peipsi": 55,
+    "Seto-Inland Sea": 45,
+    "Dianchi": 44,
+    "Eagle Creek Reservoir": 43,
+    "Gulf of Tonkin": 40,
+    "Erhai": 37,
+    "Liangzi Lake": 37,
+    "Lake Winnipeg": 36,
+    "Chaohu": 35,
+    "Lake Constance": 33,
+    "Lake Hume": 31,
+    "Morse Reservoir": 31,
+    "Garda": 30,
+    "Lake Michigan": 29,
+    "Apalachicola Bay, FL": 28,
+    "Ibitinga Reservoir": 27,
+    "Atlantic Ocean, VA": 27,
+    "Tampa Bay, FL": 25,
+    "Wuhan East Lake": 24,
+    "Branched Oak Lake": 23,
+    "Lake Kummerow": 23,
+    "Mantova": 22,
+    "South China Sea": 21,
+    "Lake Chotkowskie": 20,
+    "Lake Ob\u0142\u0119\u017ce": 19,
+    "Iseo": 17,
+    "Lake Rotoehu": 17,
+    "Fremont Lake #16": 16,
+    "Hou Lake": 16,
+    "Poyang Lake": 16,
+    "Lake Vortsjarv": 15,
+    "Fremont Lake #07": 15,
+    "Altamaha River, GA": 15,
+    "Fremont Lake #03": 14,
+    "Fremont Lake #05": 14,
+    "Fremont Lake #17": 14,
+    "Curuai Lake": 12,
+    "Trasimeno": 12,
+    "Fremont Lake #01": 12,
+    "Fremont Lake #02": 12,
+    "Lake Gardno": 12,
+    "Burrinjuck Dam": 11,
+    "Maggiore": 11,
+    "Geneva Lake": 11,
+    "Lake Mendota": 11,
+    "Atlantic Ocean": 11,
+    "Loskop": 11,
+    "Lake Jasie\u0144 Po\u0142udniowy": 11,
+    "North Sea": 10,
+    "Lake Rotoma": 10,
+    "Lake \u0141ebsko": 10,
+    "Pelican Lake": 9,
+    "Lake Waubesa": 9,
+    "Suwa": 9,
+    "Tokyo Bay": 9,
+    "Ogeechee River, GA": 9,
+    "St. Johns River, FL": 9,
+    "Lake G\u0142\u0119bokie": 9,
+    "Fremont Lake #20": 8,
+    "Lake Kegonsa": 8,
+    "Lake Winnebago": 8,
+    "Neuse River, NC": 8,
+    "Duplin River, GA": 8,
+    "Bahia Grande, TX": 8,
+    "Parnu Bay": 7,
+    "Lake Pamamaroo": 7,
+    "Fremont Lake #04": 7,
+    "MSU warm water aquaculture ponds": 7,
+    "Lake Champlain": 7,
+    "Oneida Lake, NY": 7,
+    "St. Jones River, DE": 7,
+    "Edisto River, SC": 7,
+    "St. Marys River, GA": 7,
+    "Lake Geneva": 7,
+    "Lake Czarne": 7,
+    "Lake Bonney": 6,
+    "Big Saint Germain Lake": 6,
+    "Lac Vieux Desert": 6,
+    "Pine Lake": 6,
+    "Almendra": 6,
+    "St. Pierre Creek, SC": 6,
+    "Sapelo Sound, GA": 6,
+    "Lake Loosdrecht": 6,
+    "Hartbeespoort": 6,
+    "Theewaterskloof": 6,
+    "Lake Rotoiti": 5,
+    "Alc\u00e1ntara": 5,
+    "Satilla River, GA": 5,
+    "Lake Niezabyszewskie": 5,
+    "Lake Jele\u0144": 5,
+    "Mamiraua": 4,
+    "Metonga Lake": 4,
+    "Lake Monona": 4,
+    "Soai Rap River": 4,
+    "Delaware Bay, DE": 4,
+    "Murderkill River, DE": 4,
+    "Blackbird Creek, DE": 4,
+    "Patuxent River, MD": 4,
+    "Gulf of Mexcio, FL": 4,
+    "Intracoastal Waterway, GA": 4,
+    "Windermere": 4,
+    "Lake V\u00e4nern": 4,
+    "Hardangerfjorden": 4,
+    "Lurefjorden": 4,
+    "Lake Raigastvere": 3,
+    "Lake Pangodi": 3,
+    "Western Treatment Plant": 3,
+    "Lake Victoria": 3,
+    "Wachtels Lagoon": 3,
+    "South Pacific Ocean (Peruvian coast)": 3,
+    "Fremont Lake #18": 3,
+    "Victory Lake": 3,
+    "Fox Lake": 3,
+    "Shawano Lake": 3,
+    "Rock Lake": 3,
+    "Big Sand Lake": 3,
+    "Long Lake": 3,
+    "Lake Brunner": 3,
+    "Rotoroa": 3,
+    "Izn\u00e1jar": 3,
+    "Roatan Island Offshore": 3,
+    "Charlotte Harbor, FL": 3,
+    "Monie Bay, MD": 3,
+    "James River, VA": 3,
+    "St. Helena Sound, SC": 3,
+    "Ashepoo River, SC": 3,
+    "Doboy Sound, GA": 3,
+    "Bangs Lake, MS": 3,
+    "Aransas Channel, TX": 3,
+    "Carl Blackwell Lake, OK": 3,
+    "Corpus Christi Bay, TX": 3,
+    "Nueces Bay, TX": 3,
+    "Loch Lomond": 3,
+    "Lake Kaiavere": 2,
+    "Lake Elistvere": 2,
+    "Baltic Sea": 2,
+    "Lake Puhajarv": 2,
+    "Lake Nohipalu Valgjarv": 2,
+    "Lake Otepaa Valgjarv": 2,
+    "Lake Ahijarv": 2,
+    "Lake Rouge Suurjarv": 2,
+    "Lake Verevi": 2,
+    "Lake Ruusmae": 2,
+    "Sognefjord/North Sea": 2,
+    "Sognefjord": 2,
+    "Loenderveense Plas oost": 2,
+    "Wijde Blik": 2,
+    "Ankeveensche Plassen": 2,
+    "Spiegel- en Blijkpolderplas": 2,
+    "Lake Chetac": 2,
+    "Lake Chippewa": 2,
+    "Round Lake": 2,
+    "Lake Taupo": 2,
+    "Paringa": 2,
+    "Hibara": 2,
+    "Shirakaba": 2,
+    "Rosarito": 2,
+    "Lafayette River, VA": 2,
+    "Canoochee River, GA": 2,
+    "Doctor's Lake, FL": 2,
+    "St. Joseph Bay, FL": 2,
+    "Bayou Cumbest, MS": 2,
+    "Aransas Bay, TX": 2,
+    "Lake Perry, OK": 2,
+    "Lake Biel": 2,
+    "Lake Hawea": 2,
+    "Lake Rybiec": 2,
+    "Lake Soitsj\u00e4rv": 1,
+    "Lake Tamula": 1,
+    "Lake Hino": 1,
+    "Lake Kuremaa": 1,
+    "Lake Kooraste Linajarv": 1,
+    "Lake Kaariku": 1,
+    "Lake Nouni": 1,
+    "Lake Udsu": 1,
+    "Lake Holstre": 1,
+    "Lake Viljandi": 1,
+    "Lake Vuoskujarvi": 1,
+    "Lake Jindabyne": 1,
+    "Lake Burley Griffin": 1,
+    "Naardermeer-Spookgat": 1,
+    "Loenderveensche Plas": 1,
+    "Vecht (Breukelen/Nieuwersluis)": 1,
+    "Vecht (Loenen)": 1,
+    "Amsterdam-Rhine Canal": 1,
+    "Waterleidingplas": 1,
+    "Fox River": 1,
+    "Lake Wakatipu": 1,
+    "Moeraki": 1,
+    "Mapourika": 1,
+    "Wahapo": 1,
+    "Serpentine North": 1,
+    "Mangakaware": 1,
+    "Francis": 1,
+    "Volney": 1,
+    "Minnetonka Stubbs Bay": 1,
+    "Minnetonka North Arm": 1,
+    "Minnetonka West Arm": 1,
+    "Minnetonka Halstead's Bay": 1,
+    "Minnetonka Maxwell Bay": 1,
+    "Fork Branch, DE": 1,
+    "Derby Pond, DE": 1,
+    "Wicomico River, MD": 1,
+    "Knitting Mill Creek, VA": 1,
+    "Pamlico Sound, NC": 1,
+    "York River, VA": 1,
+    "Baltimore Harbor, MD": 1,
+    "Black River, SC": 1,
+    "Combahee River, SC": 1,
+    "Wassau Sound, GA": 1,
+    "Osabaw Sound, GA": 1,
+    "Teakettle Creek, GA": 1,
+    "St. Simons Sound, GA": 1,
+    "Cumberland Sound, GA": 1,
+    "Dona Bay, FL": 1,
+    "Roberts Bay, FL": 1,
+    "Lyons Bay, FL": 1,
+    "Blackburn Bay, FL": 1,
+    "East Bay, FL": 1,
+    "Apalachicola River, FL": 1,
+    "Roatan Island Inshore": 1,
+    "Bayou Heron, MS": 1,
+    "Crooked Bayou, MS": 1,
+    "Point Aux Chenes Bay, MS": 1,
+    "Bayou Cassotte, MS": 1,
+    "Aransas Pass, TX": 1,
+    "Lydia Ann Channel, TX": 1,
+    "NIOZ jetty": 1,
+    "Ijsselmeer De Oude Zeug": 1,
+    "Markermeer De hemmelanden": 1,
+    "Ijmeer Durgerdam": 1,
+    "Amsterdam-Rijn kanaal Weesp": 1,
+    "Nightevecht": 1,
+    "Vinkeveenseplas jachthaven": 1,
+    "Loosdtrechtse plassen nr5": 1,
+    "BovenMerwede": 1,
+    "Amer": 1,
+    "Lake Jasie\u0144 P\u00f3\u0142nocny": 1,
+    "Lake Boruja Ma\u0142a": 1
+  },
+  "n_lakes_final": 250,
+  "per_lake_discard": {
+    "Lake Peipsi": {
+      "total": 74,
+      "retained": 55,
+      "discarded": 19
+    },
+    "Lake Kalli": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Koosa": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Vortsjarv": {
+      "total": 16,
+      "retained": 15,
+      "discarded": 1
+    },
+    "Lake Saadjarv": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Lake Raigastvere": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Lake Kaiavere": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Lake Elistvere": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Lake Soitsj\u00e4rv": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Vanern": {
+      "total": 9,
+      "retained": 0,
+      "discarded": 9
+    },
+    "Baltic Sea": {
+      "total": 5,
+      "retained": 2,
+      "discarded": 3
+    },
+    "Lake Puhajarv": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Lake Tamula": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Rouge Suurjarv": {
+      "total": 4,
+      "retained": 2,
+      "discarded": 2
+    },
+    "Lake Kaiu": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Verevi": {
+      "total": 3,
+      "retained": 2,
+      "discarded": 1
+    },
+    "Lake Pangodi": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Lake Koorkula Valgjarv": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Joksi": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Nouni": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Parnu Bay": {
+      "total": 14,
+      "retained": 7,
+      "discarded": 7
+    },
+    "Lake Nohipalu Valgjarv": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Lake Otepaa Valgjarv": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Lake Ahijarv": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Lake Hino": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Ruusmae": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Curonian Lagoon": {
+      "total": 8,
+      "retained": 0,
+      "discarded": 8
+    },
+    "Lake Kuremaa": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Joemoisa": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Kooraste Linajarv": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Murati": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Kaariku": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Udsu": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Holstre": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Viljandi": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Vanttausjarvi": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Vuoskujarvi": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lake Juottaan Tekojarvi": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Siika-Kama": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Komiojarvi": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Blowering Reservoir": {
+      "total": 9,
+      "retained": 0,
+      "discarded": 9
+    },
+    "Lake Bonney": {
+      "total": 6,
+      "retained": 6,
+      "discarded": 0
+    },
+    "Burrinjuck Dam": {
+      "total": 11,
+      "retained": 11,
+      "discarded": 0
+    },
+    "Lake Dartmouth": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Lake Eucumbene": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Lake Hume": {
+      "total": 40,
+      "retained": 31,
+      "discarded": 9
+    },
+    "Lake Jindabyne": {
+      "total": 10,
+      "retained": 1,
+      "discarded": 9
+    },
+    "Western Treatment Plant": {
+      "total": 16,
+      "retained": 3,
+      "discarded": 13
+    },
+    "Lake Burley Griffin": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Lake Tuggeranong": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Pamamaroo": {
+      "total": 7,
+      "retained": 7,
+      "discarded": 0
+    },
+    "Lake Victoria": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Wachtels Lagoon": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Mamiraua": {
+      "total": 6,
+      "retained": 4,
+      "discarded": 2
+    },
+    "Ibitinga Reservoir": {
+      "total": 28,
+      "retained": 27,
+      "discarded": 1
+    },
+    "Curuai Lake": {
+      "total": 14,
+      "retained": 12,
+      "discarded": 2
+    },
+    "Itaipu": {
+      "total": 113,
+      "retained": 0,
+      "discarded": 113
+    },
+    "Lake Winnipeg": {
+      "total": 46,
+      "retained": 36,
+      "discarded": 10
+    },
+    "Lake Erie": {
+      "total": 611,
+      "retained": 77,
+      "discarded": 534
+    },
+    "North Sea": {
+      "total": 54,
+      "retained": 10,
+      "discarded": 44
+    },
+    "Sognefjord/North Sea": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Sognefjord": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "South China Sea (Bornean coast)": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "South Pacific Ocean (Peruvian coast)": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Naardermeer-Spookgat": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Loenderveense Plas oost": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Loenderveense Plas West": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Loosdrechtse Plassen": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Vuntus": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Breukeleveensche- of Stille Plas": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Wijde Blik": {
+      "total": 3,
+      "retained": 2,
+      "discarded": 1
+    },
+    "Loenderveensche Plas": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Vecht (Breukelen/Nieuwersluis)": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Vecht (Loenen)": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Ankeveensche Plassen": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Amsterdam-Rhine Canal": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Hilversums Kanaal": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Wijde Gat": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Spiegel- en Blijkpolderplas": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Waterleidingplas": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Lago Rincon del Bonete": {
+      "total": 11,
+      "retained": 0,
+      "discarded": 11
+    },
+    "Embalse de Paso del Palmar": {
+      "total": 37,
+      "retained": 0,
+      "discarded": 37
+    },
+    "Northern Gulf of Mexico": {
+      "total": 65,
+      "retained": 0,
+      "discarded": 65
+    },
+    "Plum Island Estuary": {
+      "total": 23,
+      "retained": 0,
+      "discarded": 23
+    },
+    "Lake Constance": {
+      "total": 86,
+      "retained": 33,
+      "discarded": 53
+    },
+    "Iseo": {
+      "total": 17,
+      "retained": 17,
+      "discarded": 0
+    },
+    "Garda": {
+      "total": 193,
+      "retained": 30,
+      "discarded": 163
+    },
+    "Como": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Maggiore": {
+      "total": 28,
+      "retained": 11,
+      "discarded": 17
+    },
+    "Mantova": {
+      "total": 36,
+      "retained": 22,
+      "discarded": 14
+    },
+    "Trasimeno": {
+      "total": 28,
+      "retained": 12,
+      "discarded": 16
+    },
+    "Mulargia": {
+      "total": 11,
+      "retained": 0,
+      "discarded": 11
+    },
+    "Fremont Lake #01": {
+      "total": 17,
+      "retained": 12,
+      "discarded": 5
+    },
+    "Fremont Lake #02": {
+      "total": 17,
+      "retained": 12,
+      "discarded": 5
+    },
+    "Fremont Lake #03": {
+      "total": 17,
+      "retained": 14,
+      "discarded": 3
+    },
+    "Fremont Lake #04": {
+      "total": 14,
+      "retained": 7,
+      "discarded": 7
+    },
+    "Fremont Lake #05": {
+      "total": 17,
+      "retained": 14,
+      "discarded": 3
+    },
+    "Fremont Lake #18": {
+      "total": 4,
+      "retained": 3,
+      "discarded": 1
+    },
+    "Fremont Lake #17": {
+      "total": 17,
+      "retained": 14,
+      "discarded": 3
+    },
+    "Fremont Lake #16": {
+      "total": 17,
+      "retained": 16,
+      "discarded": 1
+    },
+    "Fremont Lake #07": {
+      "total": 16,
+      "retained": 15,
+      "discarded": 1
+    },
+    "McConaughy Lake": {
+      "total": 5,
+      "retained": 0,
+      "discarded": 5
+    },
+    "Ogallala Lake": {
+      "total": 7,
+      "retained": 0,
+      "discarded": 7
+    },
+    "Fremont Lake #20": {
+      "total": 13,
+      "retained": 8,
+      "discarded": 5
+    },
+    "Victory Lake": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Branched Oak Lake": {
+      "total": 40,
+      "retained": 23,
+      "discarded": 17
+    },
+    "Lake Michigan": {
+      "total": 42,
+      "retained": 29,
+      "discarded": 13
+    },
+    "Fox River": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Rock Lake": {
+      "total": 12,
+      "retained": 3,
+      "discarded": 9
+    },
+    "Geneva Lake": {
+      "total": 12,
+      "retained": 11,
+      "discarded": 1
+    },
+    "Trout Lake": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Big Saint Germain Lake": {
+      "total": 6,
+      "retained": 6,
+      "discarded": 0
+    },
+    "Rainbow Flowage": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Fence Lake": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lac Vieux Desert": {
+      "total": 6,
+      "retained": 6,
+      "discarded": 0
+    },
+    "Pine Lake": {
+      "total": 6,
+      "retained": 6,
+      "discarded": 0
+    },
+    "Metonga Lake": {
+      "total": 9,
+      "retained": 4,
+      "discarded": 5
+    },
+    "Pelican Lake": {
+      "total": 9,
+      "retained": 9,
+      "discarded": 0
+    },
+    "Lake Chetac": {
+      "total": 3,
+      "retained": 2,
+      "discarded": 1
+    },
+    "Lac Courte Oreilles": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Chippewa": {
+      "total": 6,
+      "retained": 2,
+      "discarded": 4
+    },
+    "Green Lake": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Fox Lake": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Beaver Dam Lake": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Wissota": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Petenwell Lake": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Lake Monona": {
+      "total": 12,
+      "retained": 4,
+      "discarded": 8
+    },
+    "Lake Kegonsa": {
+      "total": 9,
+      "retained": 8,
+      "discarded": 1
+    },
+    "Lake Waubesa": {
+      "total": 9,
+      "retained": 9,
+      "discarded": 0
+    },
+    "Lake Mendota": {
+      "total": 12,
+      "retained": 11,
+      "discarded": 1
+    },
+    "Lake Winnebago": {
+      "total": 10,
+      "retained": 8,
+      "discarded": 2
+    },
+    "Shawano Lake": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Lake Koshkonong": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Wisconsin": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Spirit River Flowage": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Big Sand Lake": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Butternut Lake": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Long Lake": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Round Lake": {
+      "total": 3,
+      "retained": 2,
+      "discarded": 1
+    },
+    "Lake Poygan": {
+      "total": 11,
+      "retained": 0,
+      "discarded": 11
+    },
+    "Lake Winneconne": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "English Channel": {
+      "total": 196,
+      "retained": 67,
+      "discarded": 129
+    },
+    "Atlantic Ocean": {
+      "total": 62,
+      "retained": 11,
+      "discarded": 51
+    },
+    "Guiana": {
+      "total": 254,
+      "retained": 100,
+      "discarded": 154
+    },
+    "Gulf of Tonkin": {
+      "total": 104,
+      "retained": 40,
+      "discarded": 64
+    },
+    "Arcachon Bay": {
+      "total": 25,
+      "retained": 0,
+      "discarded": 25
+    },
+    "Mekong River": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Gironde River": {
+      "total": 32,
+      "retained": 0,
+      "discarded": 32
+    },
+    "Soai Rap River": {
+      "total": 6,
+      "retained": 4,
+      "discarded": 2
+    },
+    "South China Sea": {
+      "total": 48,
+      "retained": 21,
+      "discarded": 27
+    },
+    "Pinto Lake": {
+      "total": 34,
+      "retained": 0,
+      "discarded": 34
+    },
+    "Lake Rotoroa (Hamilton)": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Ruatuna": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rotomanuka": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rotorua": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Rotoiti": {
+      "total": 20,
+      "retained": 5,
+      "discarded": 15
+    },
+    "Lake Tarawera": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Waahi": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Whangape": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Rotoehu": {
+      "total": 20,
+      "retained": 17,
+      "discarded": 3
+    },
+    "Lake Rotoma": {
+      "total": 17,
+      "retained": 10,
+      "discarded": 7
+    },
+    "Lake Taupo": {
+      "total": 5,
+      "retained": 2,
+      "discarded": 3
+    },
+    "Lake Okareka": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Tikitapu": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rotokakahi": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Okataina": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Areare": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Hakanoa": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake D (Kainui)": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Rotokauri": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Waitawa": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Pounui": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Ohau": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Wanaka": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Lake Hawea": {
+      "total": 4,
+      "retained": 2,
+      "discarded": 2
+    },
+    "Lake Manapouri": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Hayes": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Wakatipu": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Lake Harihari": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Taharoa": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Maraetai": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Arapuni": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Karapiro": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Kanono": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Kahuparere": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Swan/Rotootuaruru": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Mokeno": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rotokawau": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Humuhumu": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Karaka": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Wainui": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rototuna": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Kai-iwi": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Waikere": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Waikaremoana": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Rotongaio": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Waikopiro": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Tutira": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rotonuiaha": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rotoroa": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Ohakuri": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Rotokare": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rerewhakaaitu": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Okaro": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Sheppard": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Sumner": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Loch Katrine": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Taylor": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Pearson": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Brunner": {
+      "total": 4,
+      "retained": 3,
+      "discarded": 1
+    },
+    "Lake Haupiri": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Rotoiti (Nelson Lake)": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Ellesmere (Te Waihora)": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Forsyth (Lake Wairewa)": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Tekapo": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Pukaki": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Ruataniwha": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Wairepo Arm": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Benmore": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Lake Aviemore": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Ototoa": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Pupuke": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Te Anau": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Monowai": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Hauroko": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Moeraki": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Paringa": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Mapourika": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Wahapo": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Rotoroa": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Te Koutu": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Serpentine North": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Mangakaware": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Rotognaroiti": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Rotognaro": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Ohinewai": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake B": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Waikare": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lake Maratoto": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Hawke Bay": {
+      "total": 65,
+      "retained": 0,
+      "discarded": 65
+    },
+    "Eagle Creek Reservoir": {
+      "total": 80,
+      "retained": 43,
+      "discarded": 37
+    },
+    "Geist Reservoir": {
+      "total": 58,
+      "retained": 57,
+      "discarded": 1
+    },
+    "Morse Reservoir": {
+      "total": 54,
+      "retained": 31,
+      "discarded": 23
+    },
+    "Taihu": {
+      "total": 197,
+      "retained": 187,
+      "discarded": 10
+    },
+    "Chaohu": {
+      "total": 40,
+      "retained": 35,
+      "discarded": 5
+    },
+    "Dianchi": {
+      "total": 64,
+      "retained": 44,
+      "discarded": 20
+    },
+    "Lake Kasumigaura": {
+      "total": 188,
+      "retained": 81,
+      "discarded": 107
+    },
+    "Biwa": {
+      "total": 9,
+      "retained": 0,
+      "discarded": 9
+    },
+    "Suwa": {
+      "total": 9,
+      "retained": 9,
+      "discarded": 0
+    },
+    "Hibara": {
+      "total": 4,
+      "retained": 2,
+      "discarded": 2
+    },
+    "Akan": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Shirakaba": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Erhai": {
+      "total": 37,
+      "retained": 37,
+      "discarded": 0
+    },
+    "MSU warm water aquaculture ponds": {
+      "total": 41,
+      "retained": 7,
+      "discarded": 34
+    },
+    "Ha Long Bay, Quang Ninh Province": {
+      "total": 20,
+      "retained": 0,
+      "discarded": 20
+    },
+    "West Lake, Hanoi": {
+      "total": 19,
+      "retained": 0,
+      "discarded": 19
+    },
+    "Ba Be Lake": {
+      "total": 30,
+      "retained": 0,
+      "discarded": 30
+    },
+    "Red River": {
+      "total": 40,
+      "retained": 0,
+      "discarded": 40
+    },
+    "Lake Champlain": {
+      "total": 9,
+      "retained": 7,
+      "discarded": 2
+    },
+    "Oneida Lake, NY": {
+      "total": 8,
+      "retained": 7,
+      "discarded": 1
+    },
+    "Lake Geneva": {
+      "total": 314,
+      "retained": 7,
+      "discarded": 307
+    },
+    "Cannon": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Sakatah": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Francis": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Elysian": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Volney": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Minnetonka Stubbs Bay": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Minnetonka North Arm": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Minnetonka West Arm": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Minnetonka Halstead's Bay": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Minnetonka West Upper Lake": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Minnetonka Upper Lake": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Minnetonka Maxwell Bay": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Yellow Sea": {
+      "total": 53,
+      "retained": 0,
+      "discarded": 53
+    },
+    "Chesapeake Bay, MD": {
+      "total": 149,
+      "retained": 79,
+      "discarded": 70
+    },
+    "Lake Kummerow": {
+      "total": 27,
+      "retained": 23,
+      "discarded": 4
+    },
+    "Kelbra Reservoir": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Valpara\u00edso": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Ricobayo": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Ull\u00edvarri": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Ebro": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Aguilar": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Valdeca\u00f1as": {
+      "total": 5,
+      "retained": 0,
+      "discarded": 5
+    },
+    "Alc\u00e1ntara": {
+      "total": 8,
+      "retained": 5,
+      "discarded": 3
+    },
+    "La Serena": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Santa Teresa": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Almendra": {
+      "total": 13,
+      "retained": 6,
+      "discarded": 7
+    },
+    "Pinilla": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Valmayor": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "El Atazar": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Burguillo": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Santillana": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Guadalcac\u00edn": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Bornos": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Guadalteba": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "J\u00e1ndula": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Izn\u00e1jar": {
+      "total": 14,
+      "retained": 3,
+      "discarded": 11
+    },
+    "Negrat\u00edn": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Entrepe\u00f1as": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Buend\u00eda": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Alarc\u00f3n": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Contreras": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Albufera": {
+      "total": 29,
+      "retained": 0,
+      "discarded": 29
+    },
+    "Cijara": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Sanabria": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Cernadilla": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Ria\u00f1o": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "San Juan": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Alcorlo": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Guadal\u00e9n": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Giribaile": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Beniarr\u00e9s": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Cortes": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Canelles": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Rialb": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Terradets": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Tremp": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Rosarito": {
+      "total": 54,
+      "retained": 2,
+      "discarded": 52
+    },
+    "Navalc\u00e1n": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Vega de Jabal\u00f3n": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Cuerda del Pozo": {
+      "total": 7,
+      "retained": 0,
+      "discarded": 7
+    },
+    "Brovales": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Valuengo": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Tokyo Bay": {
+      "total": 70,
+      "retained": 9,
+      "discarded": 61
+    },
+    "Seto-Inland Sea": {
+      "total": 51,
+      "retained": 45,
+      "discarded": 6
+    },
+    "Roatan Island Offshore": {
+      "total": 10,
+      "retained": 3,
+      "discarded": 7
+    },
+    "Charlotte Harbor, FL": {
+      "total": 5,
+      "retained": 3,
+      "discarded": 2
+    },
+    "Delaware Bay, DE": {
+      "total": 4,
+      "retained": 4,
+      "discarded": 0
+    },
+    "Murderkill River, DE": {
+      "total": 4,
+      "retained": 4,
+      "discarded": 0
+    },
+    "St. Jones River, DE": {
+      "total": 8,
+      "retained": 7,
+      "discarded": 1
+    },
+    "Moore's Lake, DE": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Fork Branch, DE": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Derby Pond, DE": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Blackbird Creek, DE": {
+      "total": 4,
+      "retained": 4,
+      "discarded": 0
+    },
+    "Monie Bay, MD": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Wicomico River, MD": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Otter Point Creek, MD": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Bush River, MD": {
+      "total": 5,
+      "retained": 0,
+      "discarded": 5
+    },
+    "Lafayette River, VA": {
+      "total": 4,
+      "retained": 2,
+      "discarded": 2
+    },
+    "Knitting Mill Creek, VA": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Pamlico Sound, NC": {
+      "total": 32,
+      "retained": 1,
+      "discarded": 31
+    },
+    "James River, VA": {
+      "total": 8,
+      "retained": 3,
+      "discarded": 5
+    },
+    "Elizabeth River, VA": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "York River, VA": {
+      "total": 7,
+      "retained": 1,
+      "discarded": 6
+    },
+    "Patuxent River, MD": {
+      "total": 4,
+      "retained": 4,
+      "discarded": 0
+    },
+    "Baltimore Harbor, MD": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "St. Leonard Creek, MD": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "South River, MD": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Rhode River, MD": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Neuse River, NC": {
+      "total": 8,
+      "retained": 8,
+      "discarded": 0
+    },
+    "Gulf of Mexcio, FL": {
+      "total": 4,
+      "retained": 4,
+      "discarded": 0
+    },
+    "Waccamaw River, SC": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Winyah Bay, SC": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Little Pee Dee River, SC": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Black River, SC": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Great Pee Dee River, SC": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Atlantic Ocean, GA": {
+      "total": 137,
+      "retained": 68,
+      "discarded": 69
+    },
+    "Edisto River, SC": {
+      "total": 12,
+      "retained": 7,
+      "discarded": 5
+    },
+    "St. Pierre Creek, SC": {
+      "total": 8,
+      "retained": 6,
+      "discarded": 2
+    },
+    "St. Helena Sound, SC": {
+      "total": 5,
+      "retained": 3,
+      "discarded": 2
+    },
+    "Ashepoo River, SC": {
+      "total": 8,
+      "retained": 3,
+      "discarded": 5
+    },
+    "Combahee River, SC": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Wassau Sound, GA": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Altamaha River, GA": {
+      "total": 23,
+      "retained": 15,
+      "discarded": 8
+    },
+    "Osabaw Sound, GA": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Ogeechee River, GA": {
+      "total": 18,
+      "retained": 9,
+      "discarded": 9
+    },
+    "Sapelo Sound, GA": {
+      "total": 15,
+      "retained": 6,
+      "discarded": 9
+    },
+    "Intracoastal Waterway, GA": {
+      "total": 6,
+      "retained": 4,
+      "discarded": 2
+    },
+    "Duplin River, GA": {
+      "total": 22,
+      "retained": 8,
+      "discarded": 14
+    },
+    "South End Ceek, GA": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Post Office Creek, GA": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Doboy Sound, GA": {
+      "total": 5,
+      "retained": 3,
+      "discarded": 2
+    },
+    "Teakettle Creek, GA": {
+      "total": 3,
+      "retained": 1,
+      "discarded": 2
+    },
+    "Altamaha Sound, GA": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Canoochee River, GA": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "St. Simons Sound, GA": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "St. Andrews Sound, GA": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Mackay River, GA": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "St. Marys River, GA": {
+      "total": 23,
+      "retained": 7,
+      "discarded": 16
+    },
+    "Cumberland Sound, GA": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Satilla River, GA": {
+      "total": 8,
+      "retained": 5,
+      "discarded": 3
+    },
+    "St. Johns River, FL": {
+      "total": 12,
+      "retained": 9,
+      "discarded": 3
+    },
+    "Doctor's Lake, FL": {
+      "total": 3,
+      "retained": 2,
+      "discarded": 1
+    },
+    "Intracoastal Waterway, FL": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Dona Bay, FL": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Roberts Bay, FL": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Lyons Bay, FL": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Blackburn Bay, FL": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Apalachicola Bay, FL": {
+      "total": 49,
+      "retained": 28,
+      "discarded": 21
+    },
+    "East Bay, FL": {
+      "total": 7,
+      "retained": 1,
+      "discarded": 6
+    },
+    "Apalachicola River, FL": {
+      "total": 4,
+      "retained": 1,
+      "discarded": 3
+    },
+    "St. Joseph Bay, FL": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Eagle Creek Reservoir, IN": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Roatan Island Inshore": {
+      "total": 5,
+      "retained": 1,
+      "discarded": 4
+    },
+    "Mississippi Sound, MS": {
+      "total": 5,
+      "retained": 0,
+      "discarded": 5
+    },
+    "Grand Bay, MS": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Bayou Heron, MS": {
+      "total": 7,
+      "retained": 1,
+      "discarded": 6
+    },
+    "Middle Bay, MS": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "N Rigolets Bayou, MS": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Point Aux Chenes Bay, MS": {
+      "total": 3,
+      "retained": 1,
+      "discarded": 2
+    },
+    "Crooked Bayou, MS": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Bayou Cumbest, MS": {
+      "total": 8,
+      "retained": 2,
+      "discarded": 6
+    },
+    "Bangs Lake, MS": {
+      "total": 4,
+      "retained": 3,
+      "discarded": 1
+    },
+    "Bayou Cassotte, MS": {
+      "total": 3,
+      "retained": 1,
+      "discarded": 2
+    },
+    "Lake Manawa, IA": {
+      "total": 10,
+      "retained": 0,
+      "discarded": 10
+    },
+    "Missouri River, NE": {
+      "total": 9,
+      "retained": 0,
+      "discarded": 9
+    },
+    "Carter Lake, NE": {
+      "total": 17,
+      "retained": 0,
+      "discarded": 17
+    },
+    "Cunningham Lake, NE": {
+      "total": 9,
+      "retained": 0,
+      "discarded": 9
+    },
+    "San Antonio Bay, TX": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Intracoastal Waterway, TX": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Aransas Bay, TX": {
+      "total": 14,
+      "retained": 2,
+      "discarded": 12
+    },
+    "Aransas Pass, TX": {
+      "total": 2,
+      "retained": 1,
+      "discarded": 1
+    },
+    "Gulf of Mexico, TX": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Lydia Ann Channel, TX": {
+      "total": 3,
+      "retained": 1,
+      "discarded": 2
+    },
+    "Aransas Channel, TX": {
+      "total": 5,
+      "retained": 3,
+      "discarded": 2
+    },
+    "Redfish Bay, TX": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Corpus Christi Ship Channel, TX": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Carl Blackwell Lake, OK": {
+      "total": 3,
+      "retained": 3,
+      "discarded": 0
+    },
+    "Bahia Grande, TX": {
+      "total": 8,
+      "retained": 8,
+      "discarded": 0
+    },
+    "Lake Perry, OK": {
+      "total": 2,
+      "retained": 2,
+      "discarded": 0
+    },
+    "Corpus Christi Bay, TX": {
+      "total": 4,
+      "retained": 3,
+      "discarded": 1
+    },
+    "Nueces Bay, TX": {
+      "total": 7,
+      "retained": 3,
+      "discarded": 4
+    },
+    "Gulf of Mexico, FL": {
+      "total": 535,
+      "retained": 155,
+      "discarded": 380
+    },
+    "Gulf of Mexico, LA": {
+      "total": 46,
+      "retained": 0,
+      "discarded": 46
+    },
+    "Atlantic Ocean, VA": {
+      "total": 62,
+      "retained": 27,
+      "discarded": 35
+    },
+    "Gulf of Mexico": {
+      "total": 221,
+      "retained": 0,
+      "discarded": 221
+    },
+    "Atlantic Ocean, FL": {
+      "total": 15,
+      "retained": 0,
+      "discarded": 15
+    },
+    "Atlantic Ocean, NJ": {
+      "total": 15,
+      "retained": 0,
+      "discarded": 15
+    },
+    "Atlantic Ocean, NY": {
+      "total": 10,
+      "retained": 0,
+      "discarded": 10
+    },
+    "Lake Okeechobee, FL": {
+      "total": 13,
+      "retained": 0,
+      "discarded": 13
+    },
+    "Pacific Ocean, CA": {
+      "total": 26,
+      "retained": 0,
+      "discarded": 26
+    },
+    "Southern Ocean": {
+      "total": 2,
+      "retained": 0,
+      "discarded": 2
+    },
+    "Tampa Bay, FL": {
+      "total": 75,
+      "retained": 25,
+      "discarded": 50
+    },
+    "Lake Loosdrecht": {
+      "total": 14,
+      "retained": 6,
+      "discarded": 8
+    },
+    "IJsselmeer": {
+      "total": 268,
+      "retained": 59,
+      "discarded": 209
+    },
+    "Loch Lomond": {
+      "total": 5,
+      "retained": 3,
+      "discarded": 2
+    },
+    "Ullswater": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Coniston Water": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Windermere": {
+      "total": 4,
+      "retained": 4,
+      "discarded": 0
+    },
+    "Bassenthwaite Lake": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Lake Biel": {
+      "total": 4,
+      "retained": 2,
+      "discarded": 2
+    },
+    "Lake V\u00e4nern": {
+      "total": 7,
+      "retained": 4,
+      "discarded": 3
+    },
+    "Lake Zug": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Lake Lucerne": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Lake Zurich": {
+      "total": 3,
+      "retained": 0,
+      "discarded": 3
+    },
+    "Hou Lake": {
+      "total": 24,
+      "retained": 16,
+      "discarded": 8
+    },
+    "Wuhan East Lake": {
+      "total": 33,
+      "retained": 24,
+      "discarded": 9
+    },
+    "Liangzi Lake": {
+      "total": 40,
+      "retained": 37,
+      "discarded": 3
+    },
+    "Poyang Lake": {
+      "total": 16,
+      "retained": 16,
+      "discarded": 0
+    },
+    "NIOZ jetty": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Ijsselmeer De Oude Zeug": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Markermeer De hemmelanden": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Ijmeer Durgerdam": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Amsterdam-Rijn kanaal Weesp": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Nightevecht": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Vinkeveenseplas jachthaven": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Vuntus jachthaven": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Loosdrechtse plassen Stille plas": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Loosdtrechtse plassen nr5": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "BovenMerwede": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Amer": {
+      "total": 1,
+      "retained": 1,
+      "discarded": 0
+    },
+    "Haringvliet": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Grevelingen": {
+      "total": 1,
+      "retained": 0,
+      "discarded": 1
+    },
+    "Roodeplaat": {
+      "total": 17,
+      "retained": 0,
+      "discarded": 17
+    },
+    "Hartbeespoort": {
+      "total": 16,
+      "retained": 6,
+      "discarded": 10
+    },
+    "Bronkhorstspruit": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Vaal": {
+      "total": 6,
+      "retained": 0,
+      "discarded": 6
+    },
+    "Loskop": {
+      "total": 38,
+      "retained": 11,
+      "discarded": 27
+    },
+    "Theewaterskloof": {
+      "total": 10,
+      "retained": 6,
+      "discarded": 4
+    },
+    "High Rock Lake": {
+      "total": 105,
+      "retained": 75,
+      "discarded": 30
+    },
+    "Lake Pyszne": {
+      "total": 14,
+      "retained": 0,
+      "discarded": 14
+    },
+    "Lake Czarne": {
+      "total": 11,
+      "retained": 7,
+      "discarded": 4
+    },
+    "Lake Chotkowskie": {
+      "total": 22,
+      "retained": 20,
+      "discarded": 2
+    },
+    "Lake G\u0142\u0119bokie": {
+      "total": 11,
+      "retained": 9,
+      "discarded": 2
+    },
+    "Lake Ob\u0142\u0119\u017ce": {
+      "total": 21,
+      "retained": 19,
+      "discarded": 2
+    },
+    "Lake Niezabyszewskie": {
+      "total": 5,
+      "retained": 5,
+      "discarded": 0
+    },
+    "Lake Jasie\u0144 P\u00f3\u0142nocny": {
+      "total": 4,
+      "retained": 1,
+      "discarded": 3
+    },
+    "Lake Jasie\u0144 Po\u0142udniowy": {
+      "total": 23,
+      "retained": 11,
+      "discarded": 12
+    },
+    "Lake Jele\u0144": {
+      "total": 22,
+      "retained": 5,
+      "discarded": 17
+    },
+    "Lake Boruja Ma\u0142a": {
+      "total": 13,
+      "retained": 1,
+      "discarded": 12
+    },
+    "Lake Gardno": {
+      "total": 17,
+      "retained": 12,
+      "discarded": 5
+    },
+    "Lake \u0141ebsko": {
+      "total": 32,
+      "retained": 10,
+      "discarded": 22
+    },
+    "Lake Rybiec": {
+      "total": 5,
+      "retained": 2,
+      "discarded": 3
+    },
+    "Gaupnefjorden": {
+      "total": 4,
+      "retained": 0,
+      "discarded": 4
+    },
+    "Hardangerfjorden": {
+      "total": 5,
+      "retained": 4,
+      "discarded": 1
+    },
+    "Lurefjorden": {
+      "total": 5,
+      "retained": 4,
+      "discarded": 1
+    }
+  }
+}

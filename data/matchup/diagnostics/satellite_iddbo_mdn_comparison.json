@@ -1,0 +1,30 @@
+{
+  "space": "log10",
+  "bin": "1.0-5.0",
+  "n": 27,
+  "n_complete_7band_total": 88,
+  "iddbo_rmse_1p0_5p0": 0.7084167448983314,
+  "iddbo_rmse_global88": 0.5783079644587441,
+  "iddbo_checkpoint": "Full5_NoOWT_fold0 (fixed; single value)",
+  "mdn_rmse_mean": 0.9658929035422078,
+  "mdn_rmse_std": 0.3207835364113244,
+  "mdn_rmse_seeds": [
+    0.724447725112367,
+    1.1746729702724863,
+    1.1354262090806042,
+    0.7456806856979229,
+    0.5814143975302251,
+    1.0800298814623537,
+    0.5839142645091804,
+    1.6333318819145008,
+    0.7816707467364475,
+    1.2183402731059911
+  ],
+  "nlls_rmse_1p0_5p0": 1.0743778442834624,
+  "delta_mdn_minus_iddbo": 0.2574761586438764,
+  "bootstrap_ci_mdn_minus_iddbo_seed0": [
+    -0.01632532432841748,
+    0.04440263187708287
+  ],
+  "note": "All RMSE in log10 space on ACOLITE match-ups. ID-DBO is the fixed Full5_NoOWT_fold0 checkpoint (no seed variance); MDN trained on GLORIA fold0 train over 10 seeds; NLLS multi-start reference. Bootstrap on seed-0 MDN."
+}

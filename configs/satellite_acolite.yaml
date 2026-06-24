@@ -1,0 +1,109 @@
+# ACOLITE Satellite Validation Configuration
+# ==========================================
+# Scope: Real Sentinel-2 L1C → ACOLITE atmospheric correction → Rrs
+#        for B-track (real satellite validation) of JSTARS resubmission.
+#
+# Iron rule: GEE Sen2Cor data NEVER enters manuscript as validation evidence.
+#            Only ACOLITE (primary) + C2RCC (cross-check) Rrs go into the paper.
+
+acolite:
+  # ---- Domain decisions (confirmed 2026-06-03) ----
+  time_window_days: 1              # ±1 day around in-situ, same-day preferred
+  spatial_window: "3x3"            # 3×3 pixel window
+  cv_max: 0.15                     # max coefficient of variation in window
+  min_valid_pixels: 5              # min valid pixels in 3×3 window (=5 of 9)
+  lake_min_width_m: 300            # exclude lakes narrower than 300m
+
+  # ---- Atmospheric correction ----
+  primary_ac: "acolite"            # ACOLITE Python (water-optimised)
+  cross_check_ac: "c2rcc"          # C2RCC via SNAP (secondary; do NOT block on this)
+  ac_fallback: "acolite_alt_settings"  # if C2RCC unavailable, use alt ACOLITE aerosol settings
+
+  # ---- ACOLITE settings — TWO-TIER by lake width ----
+  # Rationale: DSF works best with dynamic AOT for wide lakes (>5 km) where
+  #   there are sufficient clean dark pixels inside the tile. Fixed AOT is
+  #   reserved for narrow lakes (<5 km) where SWIR pixels risk land adjacency
+  #   contamination and the per-tile aerosol estimate becomes unreliable.
+  #   dsf_wave_range=[400,900] excludes SWIR for ALL inland waters (standard
+  #   recommendation, Vanhellemont 2020).
+  #
+  # WIDE lakes (>5 km): High Rock, Liangzi, Burrinjuck, Peipsi, Constance,
+  #   Poyang, Lake Erie, Lake Hume — use dynamic per-tile DSF AOT.
+  # NARROW lakes (<5 km): Hou (~2 km), Kummerow (~3 km) — use fixed AOT.
+  #
+  acolite_settings:
+    aerosol_correction: "dark_spectrum_fitting"
+    dsf_wave_range: [400, 900]         # exclude SWIR — standard for inland waters
+    dsf_residual_glint_correction: true
+    dsf_path_reflectance: "fixed"
+    map_l2w_parameters: ["rrs_*"]      # R_rs in sr⁻¹ (NOT dimensionless rhow/ρ_s)
+                                        # R_rs = rhow/π for Lambertian surface
+  acolite_settings_wide:
+    dsf_aot_estimate: "tiled"          # dynamic per-tile AOT — DSF's core strength
+  acolite_settings_narrow:
+    dsf_aot_estimate: "fixed"          # avoid land-adjacency AOT bias in SWIR
+
+  # ---- Sensor bands (Sentinel-2 MSI) ----
+  sensor: "S2A_MSI"
+  bands: ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]
+  center_wavelengths: [443, 490, 560, 665, 705, 740, 783]
+  visible_bands: ["B1", "B2", "B3", "B4", "B5"]
+
+  # ---- QC screening (pre-ACOLITE, on L1C browse / metadata) ----
+  pre_screening:
+    cloud_max_pct: 70              # initial STAC filter (final QC is stricter)
+    tile_edge_buffer_m: 1000       # exclude scenes where site is near tile edge
+
+  # ---- QC screening (post-ACOLITE, on Rrs) ----
+  post_screening:
+    negative_rrs_policy: "discard"  # discard if any visible band Rrs < 0
+    rrs_max: 0.15                   # sr⁻¹, inland upper bound
+    qwip_check: false               # QWIP needs hyperspectral; skip for 7-band
+
+  # ---- Match-up thresholds ----
+  matchup:
+    min_matchups_total: 20         # second go/no-go floor
+    min_matchups_per_lake: 3       # need ≥3 per lake for per-lake stats
+
+# ---- Stratified lake sample (2026-06-03) ----
+stratified_sample:
+  source: "data/matchup/download/acolite_stratified_candidates.csv"
+  n_primary: 6
+  n_buffer: 3
+  selection_criteria:
+    - "S2 era (≥2015-07-01)"
+    - "Water_body_type == 1 (lake)"
+    - "Has coordinates and date"
+    - "Lake width > 300m (lat or lon range ≥ 0.01° or known large)"
+    - "Must cover 1.0-5.0 m⁻¹ aCDOM bin (primary)"
+    - "OWT diversity (all 4 clusters)"
+    - "Geographic diversity"
+  notes:
+    - "OWT=3 (clear Alpine/Italian/NZ lakes) has ZERO samples in 1.0-5.0 bin"
+    - "Lake Constance included as OWT=3 buffer for OWT coverage"
+    - "Curuai Lake DEPRECATED (3 samples on 1 date, 60% cloud, Amazon AC failure risk)"
+    - "Poyang Lake REPLACES Curuai as OWT=2 primary (China, 16 samples, large)"
+    - "Lake Hume added as OWT=1 buffer (Australia, 31 samples)"
+    - "Lake Erie added as OWT=0 buffer (North America, 11 samples, well-covered)"
+    - "Lake Kummerow: Element84 STAC returned 0 scenes → querying CDSE API instead"
+
+# ---- C2RCC cross-check (secondary, do not block) ----
+c2rcc:
+  enabled: true
+  priority: "low"                  # do NOT let C2RCC block ACOLITE
+  fallback: "acolite_multiple_aerosol"  # alt: run ACOLITE with 2+ aerosol settings
+  note: "C2RCC requires SNAP GPT (Java). If unavailable, skip and use ACOLITE alt settings for AC sensitivity estimate."
+
+# ---- Pipeline integration ----
+pipeline:
+  steps:
+    - "build_acolite_stratified_sample"
+    - "build_satellite_download_requests (L1C, ±1 day)"
+    - "fetch_satellite_catalog_candidates (STAC earth-search)"
+    - "download_satellite_products (L1C .SAFE)"
+    - "run_acolite (Python API)"
+    - "run_c2rcc (SNAP GPT, optional)"
+    - "extract_matchup_rrs (3×3 + CV + QC)"
+    - "run_satellite_diagnostic_sweep (ACOLITE Rrs → NLLS → Jacobian)"
+    - "run_satellite_inference (ID-DBO + baselines on ACOLITE Rrs)"
+    - "generate_gonogo_report (second go/no-go)"

@@ -1,0 +1,31 @@
+experiment_id: exp_02_e0_forward_consistency
+title: E0 forward-model consistency verification
+paper_refs:
+  main_sections:
+  - sec:methods
+  supplementary:
+  - E0 forward model consistency verification
+depends_on: []
+dataset:
+  name: GLORIA diagnostic subset for forward model checks
+model:
+  family: differentiable_forward_model
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.data_core:run_exp_02_e0_forward_consistency
+parameters:
+  n_random_vectors: 1000
+  jacobian_pairs: 35000
+  relative_error_targets:
+    numpy_vs_torch: 0.001
+    autograd_vs_fd: 0.01
+input_contract:
+  required_paths: []
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/consistency_summary.json
+  - outputs/intermediate/latest/gradient_per_parameter.csv
+  - outputs/intermediate/latest/gradient_eps_sensitivity.csv
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *id001

@@ -1,0 +1,64 @@
+experiment_id: exp_19_auxiliary_realism
+title: Auxiliary-parameter realism check
+paper_refs:
+  main_sections:
+  - sec:results:auxiliary
+  - sec:disc:design
+  figures:
+  - fig_11_auxiliary_realism.png
+  supplementary:
+  - fig:supp_auxiliary_realism
+  tables:
+  - tab:supp_auxiliary_realism
+depends_on:
+- exp_05_e1_main_benchmark
+dataset:
+  name: GLORIA pooled five-repeat test predictions with observed Chl-a and TSS proxy labels
+model:
+  family: posthoc_diagnostic
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.posthoc:run_exp_19_auxiliary_realism
+parameters:
+  repeats: 5
+  checkpoints_source: Full5_OWT
+  targets:
+  - Chla
+  - TSS
+input_contract:
+  required_paths:
+  - data/processed/gloria_v1/samples.csv
+  - splits/lake_holdout_nested
+  - experiments/exp_05_e1_main_benchmark/outputs/checkpoints/latest/iddbo_main_checkpoints
+  named_paths:
+    samples_table: data/processed/gloria_v1/samples.csv
+    lake_holdout_nested: splits/lake_holdout_nested
+    iddbo_main_checkpoints: experiments/exp_05_e1_main_benchmark/outputs/checkpoints/latest/iddbo_main_checkpoints
+output_contract:
+  required_files: &auxiliary_realism_outputs
+  - outputs/results/latest/auxiliary_realism_summary.json
+  - outputs/intermediate/latest/auxiliary_metrics.csv
+  - outputs/intermediate/latest/auxiliary_metrics_by_fold.csv
+  - outputs/intermediate/latest/auxiliary_predictions.csv
+figure_specs:
+- figure_type: auxiliary_realism
+  builder: auxiliary_realism
+  output_name: fig_11_auxiliary_realism.png
+  style_profile: double_column
+  layout: pooled
+  inputs:
+  - outputs/intermediate/latest/auxiliary_predictions.csv
+  - outputs/intermediate/latest/auxiliary_metrics.csv
+- figure_type: auxiliary_realism_by_fold
+  builder: auxiliary_realism
+  output_name: fig_s04_auxiliary_realism_by_repeat.png
+  style_profile: supplementary_grid
+  figure_size_inches: [7.48, 4.45]
+  layout: by_fold
+  by_fold_axis_mode: per_panel_equal
+  by_fold_xlabel_column: 2
+  inputs:
+  - outputs/intermediate/latest/auxiliary_predictions.csv
+  - outputs/intermediate/latest/auxiliary_metrics_by_fold.csv
+verification_plan:
+  mode: full_run
+  checks: *auxiliary_realism_outputs

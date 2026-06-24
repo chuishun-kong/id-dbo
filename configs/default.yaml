@@ -1,0 +1,189 @@
+# ID-DBO Default Configuration
+# ================================
+
+project:
+  name: "ID-DBO"
+  version: "0.1.0"
+
+# Data paths
+data:
+  raw_gloria: "data/raw/gloria/GLORIA_2022"
+  processed: "data/processed/gloria_v1"
+  splits_dir: "splits"
+  srf_dir: "assets/srf"
+
+# Sentinel-2 bands used for inversion (7 bands)
+sensor:
+  name: "S2A_MSI"
+  bands: ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]
+  center_wavelengths: [443, 490, 560, 665, 705, 740, 783]
+
+# Physical parameter bounds
+physics:
+  params:
+    a_CDOM_440:
+      min: 0.01
+      max: 50.0
+      scale: "log"
+    Chl:
+      min: 0.1
+      max: 500.0
+      scale: "log"
+    TSM:
+      min: 0.1
+      max: 500.0
+      scale: "log"
+    S_CDOM:
+      min: 0.010
+      max: 0.025
+      scale: "linear"
+    eta:
+      min: 0.0
+      max: 2.5
+      scale: "linear"
+
+  # Gordon model coefficients
+  gordon:
+    g0: 0.0895
+    g1: 0.1247
+
+# QC thresholds
+qc:
+  qwip_threshold: 0.4  # Relaxed from 0.2 for inland waters (Dierssen 2022 calibrated for ocean)
+  negative_strategy: "clip"  # "clip" or "discard"
+  max_discard_rate: 0.30
+
+# Data splitting
+splitting:
+  groupkfold_k: 5
+  lake_holdout_test_size: 0.2
+  n_seeds: 5
+  random_seeds: [42, 123, 456, 789, 1024]
+
+# Training
+training:
+  batch_size: 256
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  max_epochs: 200
+  early_stopping_patience: 30
+  scheduler: "cosine"
+
+# Loss weights
+# lambda_spec: spectral closure weight (manuscript: 10^-3)
+loss:
+  lambda_spec: 0.001
+  lambda_prior: 0.1
+  lambda_id: 0.01
+  lambda_map: 0.01
+
+# Noise scales (dual-track sigma)
+# sigma_instrument: from GLORIA_Rrs_std, for Jacobian whitening in L_id
+# sigma_warmup: from OOF modeling residuals, for L_spec during warmup
+noise:
+  sigma_instrument_file: "data/processed/gloria_v1/noise/sigma_instrument.npy"
+  sigma_warmup_file: "data/processed/gloria_v1/noise/sigma_lambda.npy"
+  # Sigma annealing schedule: linearly interpolate from sigma_warmup to sigma_instrument
+  # over [anneal_start_epoch, anneal_end_epoch]
+  anneal_start_epoch: 0       # warmup uses sigma_warmup
+  anneal_end_epoch: 50        # by epoch 50, fully switched to sigma_instrument
+  # L_id is disabled during warmup (weight=0), enabled after anneal_start_epoch
+  id_warmup_epochs: 50        # L_id weight ramps from 0 to lambda_id over this many epochs
+
+# Identifiability regularization
+# Use loss_form: "log_kappa" for numerical stability (kappa ~ 1e3–1e4)
+# theta_scale must match J3/J1 whitening (run_j3_kappa_diagnosis.py) for comparable kappa
+identifiability:
+  kappa_low: 50.0
+  kappa_ref: 1000.0           # for log(kappa/kappa_ref) scaling
+  eps_svd: 1.0e-8
+  loss_form: "log_kappa"      # "log_kappa" | "log_kappa_ref" | "softplus" (legacy)
+  n_id_subsample: 64           # max samples per batch for L_id (subsample if batch larger)
+  # Same as J3: [log10 range aCDOM, Chl, TSM; S range; eta range]
+  theta_scale: [3.699, 3.699, 3.699, 0.015, 2.5]
+
+# Masked training (Phase 4 ablation E4-mask, NOT default)
+masked_training:
+  enabled: false              # default: off, use only labeled samples
+  unlabeled_spec_weight: 0.5  # weight for L_spec on unlabeled samples (when enabled)
+  ablation_fractions: [0.25, 0.5, 1.0]  # fraction of unlabeled to add in ablation
+
+# Baseline configs
+baselines:
+  mlp:
+    hidden_dims: [256, 128, 64]
+    dropout: 0.1
+  rf:
+    n_estimators: 500
+    max_depth: null
+  svr:
+    kernel: "rbf"
+    C: 10.0
+  mdn:
+    n_components: 5
+    hidden_dims: [256, 128, 64]
+  nlls:
+    n_starts: 20
+    method: "trf"
+
+# Performance targets (calibrated against L1-MDN lake-holdout baselines)
+# MDN baseline: R2=0.365±0.127, RMSE=0.402±0.045 (5-seed mean±std); stratified: l3_vs_l1_stratified_comparison.json
+# L3 NLLS baseline: R2=-0.59 (complete failure, serves as motivation not target)
+# Full beat-this table and pre-registration: docs/plans/archive/L3v2诊断到设计决策.md Section 5
+beat_this:
+  # Primary target: beat best data-driven baseline (MDN/SVR)
+  primary_anchor: "L1_MDN"
+  global:
+    R2_min: 0.45                # MDN=0.365, need >0.08 absolute improvement
+    RMSE_max: 0.38              # MDN=0.402, need <0.38
+  stratified:
+    # Low-concentration (<0.2 m^-1): do NOT set absolute target; criterion = not worse than MDN (SAM/noise<1, zero information)
+    low_conc_criterion: "not_worse_than_MDN"  # MDN RMSE~0.598; no RMSE_max promise in zero-info regime
+    # 0.2-1.0: MDN RMSE~0.272
+    mid_conc_RMSE_max: 0.25
+    # 1.0-5.0: MDN RMSE~0.350, target ≥20% reduction
+    high_conc_RMSE_max: 0.30
+    # >5.0: n~5/seed, report only
+  high_kappa:
+    # On high-kappa (ill-conditioned) subset: R2 lift >0.15 vs MDN
+    R2_lift_vs_MDN: 0.15
+  # Sanity checks (must pass)
+  sanity:
+    R2_above_zero: true         # must beat mean predictor
+    convergence_rate: 0.95      # >95% samples produce valid predictions
+
+# Evaluation
+evaluation:
+  metrics: ["R2", "RMSE", "MAE", "MAPE", "SAM"]
+  log_space: true
+  epsilon: 0.01
+  bootstrap_n: 1000
+  confidence_level: 0.95
+
+# Phase 4 first step: L_data only then L_spec then L_id (single fold)
+# See docs/plans/archive/phase4_design_answers.md
+phase4_first_step:
+  hidden_dims: [64, 64]
+  lambda_prior: 0.0           # optional; keep 0 for pure L_data step
+  max_epochs: 100              # until val loss stable
+  n_id: 64                     # subsample size for L_id when enabled (step 5)
+  lambda_id_start: 0.01       # L_id weight when first enabled (log(kappa) form)
+
+# Phase 4 defaults (post–Checklist 1/2: unified L_id, no concentration stratification)
+# See docs/plans/archive/m3_5_dof_decision.md §3–§4
+phase4:
+  dof_config: "full_5_unified_lid"   # default: unified lambda_id for all samples
+  # Concentration-adaptive L_id: E2 ablation only (not default)
+  eta_strategy_ablation:
+    low_conc_threshold: 0.2
+    mid_conc_threshold: 1.0
+    eta_lid_weight_low: 10.0
+    eta_lid_weight_mid: 3.0
+    eta_lid_weight_high: 1.0
+  reduced_dof_ablation: true         # E4: also test Reduced-DOF-3
+
+# UQ
+uq:
+  ensemble_size: 5
+  conformal_alpha: [0.1, 0.05, 0.2]  # 90%, 95%, 80% CI
+
