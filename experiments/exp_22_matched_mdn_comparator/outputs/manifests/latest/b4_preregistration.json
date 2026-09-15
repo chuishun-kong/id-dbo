@@ -1,0 +1,193 @@
+{
+  "path": "experiments/exp_22_matched_mdn_comparator/config/b4_preregistration.yaml",
+  "sha256": "b4b12e55b7a4e9cc1224710f0529d9447f00c431f112d33a02aca963214e9cdd",
+  "content": {
+    "preregistration_id": "b4_matched_mdn_comparator_v1",
+    "created_utc": "2026-08-30T00:00:00+00:00",
+    "source_head": "94442257a3cb6e149b5bde10ab67746fba3d5039",
+    "matched_units": {
+      "fold0": {
+        "repeat_seed": 42,
+        "train_inner": {
+          "n": 1838,
+          "sha256": "bd297ac5d3100c322a249bd2f4f5259a9a5c5cda5f5f576c8b92fdddb7aef7ec"
+        },
+        "val_inner": {
+          "n": 502,
+          "sha256": "72388cc0554b9abb6271e79d902865295630e2c85d1e9283fb3b753302a40a1a"
+        },
+        "test": {
+          "n": 342,
+          "sha256": "7e8198113a4efc62b9afed74e1a5cbe9eacd1c26433e1c9f9594fb3f5c73f469"
+        }
+      },
+      "fold1": {
+        "repeat_seed": 123,
+        "train_inner": {
+          "n": 1735,
+          "sha256": "61f44e96b4fe2c9d2410346c785ce21b6aea77c59f4cdfee73ea89bf45dca66c"
+        },
+        "val_inner": {
+          "n": 601,
+          "sha256": "2387b585f1fbc8d65046ca0396c694f8b08a75446f9346c0d127540b1164a9c1"
+        },
+        "test": {
+          "n": 346,
+          "sha256": "a715d77ca1087dd26e04b07482b82f08950a91af9fcdb8ea12a7a2db2e97f9fa"
+        }
+      },
+      "fold2": {
+        "repeat_seed": 456,
+        "train_inner": {
+          "n": 1765,
+          "sha256": "7c004445a901114c50120bac0d28931fb3a6d48466d030f4e7e4aacb31a374be"
+        },
+        "val_inner": {
+          "n": 407,
+          "sha256": "e96eb5a396be9d480be2fa44ab53e60d1123f3ef743b1877a62fa613df6e87a2"
+        },
+        "test": {
+          "n": 510,
+          "sha256": "9ea7330a697af686c2d6f7a19469a9dae3ce7d2eafec63d265d091ea102a7fdc"
+        }
+      },
+      "fold3": {
+        "repeat_seed": 789,
+        "train_inner": {
+          "n": 1890,
+          "sha256": "7d9365fe2c8eda5b5f9a0902719b69ed0a045a91fc24f4050381ff5758dcdcd0"
+        },
+        "val_inner": {
+          "n": 313,
+          "sha256": "32761dab81e430e0910b2fbf879409dcd685bcc16103c86667c6c59996be3f2e"
+        },
+        "test": {
+          "n": 479,
+          "sha256": "a9672f42a1bb7e6beddf6e8f60d5ed8f5835a72601027b817e317e7731ca5387"
+        }
+      },
+      "fold4": {
+        "repeat_seed": 1024,
+        "train_inner": {
+          "n": 1903,
+          "sha256": "cee481b21b042d12798d1716a321b6f9f325170fc4b03e03027b4d2b17656f38"
+        },
+        "val_inner": {
+          "n": 483,
+          "sha256": "e9e3cb16d469da668d30e7d0931965321f1ba01184b65c17787106f078d14da8"
+        },
+        "test": {
+          "n": 296,
+          "sha256": "1134c8206da782f444638558fd3d06d0446a9ce3c7a525c38a5b1a2eff834de5"
+        }
+      }
+    },
+    "inputs": {
+      "rrs_bands": {
+        "path": "data/processed/gloria_v1/rrs_bands_s2a.npy",
+        "sha256": "29089918df0e2bae36b41a59fe1b2ce3a4229f6a0eea818347875a8ba9f3f60b",
+        "shape": [
+          2682,
+          7
+        ]
+      },
+      "y_log_acdom": {
+        "path": "data/processed/gloria_v1/y_log_acdom.npy",
+        "sha256": "9d8b8165a1e23e482e29c6b3544ab2c2c880cbc1d8d1f1ff7cb3c46cd840de5b",
+        "shape": [
+          2682
+        ]
+      },
+      "lake_ids": {
+        "path": "data/processed/gloria_v1/lake_ids.npy",
+        "sha256": "b5c17d8829915bad6a85615d1eea890c9cad63c8991448b81b06e90a66f12b33",
+        "shape": [
+          2682
+        ]
+      }
+    },
+    "mdn_definition": {
+      "class": "src.models.baselines.MDN",
+      "n_input": 7,
+      "n_components": 5,
+      "hidden_dims": [
+        256,
+        128,
+        64
+      ],
+      "dropout": 0.1,
+      "input": "raw seven-band Rrs, identical to B1 no-Lid input; no scaler",
+      "scaler": "none",
+      "training_loss": "MDN negative log-likelihood (Gaussian mixture)",
+      "point_prediction": "mixture expectation sum(pi_k * mu_k)",
+      "optimizer": {
+        "class": "AdamW",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001
+      },
+      "scheduler": {
+        "class": "CosineAnnealingLR",
+        "T_max": 200
+      },
+      "batch_size": 256,
+      "max_epochs": 200,
+      "early_stopping": {
+        "patience": 30,
+        "monitor": "val_RMSE_mixture_mean_log10"
+      },
+      "checkpoint_selection": "minimum validation RMSE of mixture-mean prediction",
+      "test_usage": "test set evaluated exactly once after restoring the selected validation checkpoint; never used for checkpoint, early stopping, epoch, or any selection",
+      "device": "cpu",
+      "numerical_failure_policy": "any non-finite loss, prediction, or sigma stops the run as MDN_NUMERICAL_FAILURE; NO rescue via learning-rate change, clamping, scaler, or seed change"
+    },
+    "seed_and_determinism": {
+      "unit_seed": "matched_units.<fold>.repeat_seed (42/123/456/789/1024); torch.manual_seed + np.random.seed immediately before constructing each fold's MDN",
+      "batch_order": "global torch RNG seeded by unit_seed; single-fold DataLoader construction identical across runs",
+      "evaluation": "test evaluated exactly once per fold at the validation-selected checkpoint"
+    },
+    "estimand": {
+      "definition": "Delta_RMSE = RMSE(B1 no-Lid ID-DBO) - RMSE(matched MDN); NEGATIVE favors ID-DBO",
+      "iddbo_side": "experiments/exp_06_e2_ident_reg_ablation per_sample_predictions.csv, arm_id == no_lid ONLY (B1 frozen; NOT retrained)",
+      "mdn_side": "this experiment's per_sample_predictions.csv"
+    },
+    "inference": {
+      "fold_level": "five per-fold Delta_RMSE values; report mean, median, range, direction consistency (descriptive)",
+      "formal": "lake-cluster paired bootstrap ONLY",
+      "n_boot": 1000,
+      "confidence": 0.95,
+      "seed": 42,
+      "cluster_unit": "global lake_id; ALL rows of the same lake across ALL folds form ONE cluster and are resampled together",
+      "pairing": "both models share identical cluster draws",
+      "ci_method": "percentile",
+      "pooled_row_ci": "FORBIDDEN as formal inference (descriptive at most)",
+      "bins": "predefined bins <0.2 / 0.2-1.0 / 1.0-5.0 / >5.0 are descriptive only; NO bin-level p-values; no single bin may support a global claim"
+    },
+    "decision_rule": {
+      "description": "the ONLY decision rule; sign, bootstrap unit, fold count, and thresholds are frozen",
+      "supported_requires_ALL": [
+        "lake-cluster paired 95% CI upper bound of Delta_RMSE < 0",
+        "at least 4/5 folds with Delta_RMSE < 0"
+      ],
+      "decision_if_all": "GLOBAL_PERFORMANCE_DECISION=SUPPORTED_NARROW_GLOBAL_ADVANTAGE",
+      "decision_otherwise": "GLOBAL_PERFORMANCE_DECISION=NO_GLOBAL_SUPERIORITY_CLAIM"
+    },
+    "expected_output_schema": {
+      "results_latest": [
+        "matched_mdn_summary.json"
+      ],
+      "intermediate_latest": [
+        "per_fold_metrics.csv",
+        "per_sample_predictions.csv",
+        "mdn_units/fold{0..4}.json"
+      ],
+      "manifests_latest": [
+        "b4_preregistration.json",
+        "training_provenance.json"
+      ],
+      "checkpoints_latest": [
+        "fold{0..4}/model.pt"
+      ],
+      "conventions": "every formal output written as dated file + latest/ alias; status.json + run_manifest.json updated by the pipeline runtime"
+    }
+  }
+}

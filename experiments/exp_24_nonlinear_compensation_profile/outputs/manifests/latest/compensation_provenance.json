@@ -1,0 +1,75 @@
+{
+  "batch": "B5.1",
+  "experiment_id": "exp_24_nonlinear_compensation_profile",
+  "preregistration_sha256": "58fbd56d2f17845a63b8bcaf71a00528d4cbeda4e268aff519daf7887c5ff590",
+  "addendum_sha256": "7d943d61ea8d1834b63a134dc13f8c495c6a43f508f3b0bef55138c39b87a7d7",
+  "input_hashes": {
+    "reference_states": "89cf8db1ee92c98fb4e18cf3c02ad884c41a8d4246ba67df24e29af64fc9c83e",
+    "sample_manifest": "a6a7f9d4cd0502a55fa1fd9b646958144998d4d9cffa9f9cd8575d2f473555fd",
+    "coordinate_contract_manifest": "620ef32062955d0f690d05241cb2d0edea923fab93c36393ebc2c4dc7ba3b459",
+    "lake_identity": "b5c17d8829915bad6a85615d1eea890c9cad63c8991448b81b06e90a66f12b33",
+    "sigma_instrument": "ca8347a4c10056385486587bbb7750ba9a0346e99214f9de9b8ae66219ded7e0",
+    "physics_config": "f314712074c90b03f6bab2930f3da0717b8c0b5fb3970ada869dd9da0970b9bb",
+    "coordinate_contract_implementation": "fd4f5b877462912e2817a2d3330cade979fb134adbe4cf327af4fdf13bc6ecdb",
+    "jacobian_implementation": "e7fe390cb19d6f2fda59fa73dfa98677db88bdf946c62acb2220828b6b0bd5c5",
+    "forward_model_torch": "a7cfa1ac2b2b604b1ee1c4b4837b950b37a758604494ce50783b239b2737a073",
+    "forward_model_numpy": "1fd3584228309922a99b553307886ebacbbbe9abaf237923527577c13fa87f3e"
+  },
+  "contract": {
+    "physical_parameter_names": [
+      "a_CDOM_440",
+      "Chl",
+      "TSM",
+      "S_CDOM",
+      "eta"
+    ],
+    "analysis_parameter_names": [
+      "log10_a_CDOM_440",
+      "log10_Chl",
+      "log10_TSM",
+      "S_CDOM",
+      "eta"
+    ],
+    "physical_coordinates": "p=(a_CDOM_440, Chl, TSM, S_CDOM, eta)",
+    "analysis_coordinates": "q=(log10(a_CDOM_440), log10(Chl), log10(TSM), S_CDOM, eta)",
+    "normalized_coordinates": "u=(q-q_min)/delta_q",
+    "q_min": [
+      -2.0,
+      -1.0,
+      -1.0,
+      0.01,
+      0.0
+    ],
+    "q_max": [
+      1.6989700043360187,
+      2.6989700043360187,
+      2.6989700043360187,
+      0.025,
+      2.5
+    ],
+    "delta_q": [
+      3.6989700043360187,
+      3.6989700043360187,
+      3.6989700043360187,
+      0.015000000000000001,
+      2.5
+    ],
+    "role": "identifiability_analysis_normalization_box",
+    "clipping_policy": "never_clip_record_outside",
+    "is_encoder_latent": false,
+    "forward_model_input": "physical_parameters_only"
+  },
+  "optimizer": {
+    "implementation": "scipy.optimize.minimize",
+    "method": "L-BFGS-B",
+    "maxiter": 500,
+    "ftol": 1e-15,
+    "gtol": 1e-12,
+    "scipy_version": "1.17.1",
+    "numpy_version": "2.3.5",
+    "torch_version": "2.10.0+cu126"
+  },
+  "certification_verifier": "scipy.optimize.minimize_scalar(method='bounded', xatol=1e-12)",
+  "objective": "mean_b ((F_b(theta_perturbed) - F_b(theta_reference)) / sigma_b)^2",
+  "sample_selection": "all frozen states with finite parameters and finite forward spectrum; none removed for presentation"
+}

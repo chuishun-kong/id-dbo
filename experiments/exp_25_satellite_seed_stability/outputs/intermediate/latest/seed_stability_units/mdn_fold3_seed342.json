@@ -1,0 +1,251 @@
+{
+  "arm_id": "mdn",
+  "fold": 3,
+  "seed": 342,
+  "preregistration_sha256": "b462b221cf6566cd388f434c96d53ef0182acfd5456341669dd9f46b3498048a",
+  "upstream_preregistration_sha256": {
+    "b4": "b4b12e55b7a4e9cc1224710f0529d9447f00c431f112d33a02aca963214e9cdd"
+  },
+  "config_sha256": "f46dcac378d29cf1c51ff468d603c6a1cd1df5461ab10d7c83fb201ceb9e4d5f",
+  "init_state_sha256": "93c6777e7233d06f46f47a35fcdba92874882ba0f2eeab39ab897591f3b41e47",
+  "split_sha256": {
+    "train_inner": "7d9365fe2c8eda5b5f9a0902719b69ed0a045a91fc24f4050381ff5758dcdcd0",
+    "val_inner": "32761dab81e430e0910b2fbf879409dcd685bcc16103c86667c6c59996be3f2e",
+    "test": "a9672f42a1bb7e6beddf6e8f60d5ed8f5835a72601027b817e317e7731ca5387"
+  },
+  "source_head": "94442257a3cb6e149b5bde10ab67746fba3d5039",
+  "selected_epoch": 13,
+  "best_val_RMSE": 0.3214921170043715,
+  "epochs_ran": 44,
+  "history": [
+    {
+      "epoch": 0,
+      "train_nll": 1.056745007634163,
+      "val_rmse": 0.49111621080555085
+    },
+    {
+      "epoch": 1,
+      "train_nll": 0.8701523765921593,
+      "val_rmse": 0.48873477395554593
+    },
+    {
+      "epoch": 2,
+      "train_nll": 0.7754606083035469,
+      "val_rmse": 0.48834110272920866
+    },
+    {
+      "epoch": 3,
+      "train_nll": 0.6804091259837151,
+      "val_rmse": 0.4918249207039885
+    },
+    {
+      "epoch": 4,
+      "train_nll": 0.6302666515111923,
+      "val_rmse": 0.4885656122421304
+    },
+    {
+      "epoch": 5,
+      "train_nll": 0.5976928174495697,
+      "val_rmse": 0.4867925213232061
+    },
+    {
+      "epoch": 6,
+      "train_nll": 0.5844242461025715,
+      "val_rmse": 0.48487386407336797
+    },
+    {
+      "epoch": 7,
+      "train_nll": 0.520490400493145,
+      "val_rmse": 0.4650611891667425
+    },
+    {
+      "epoch": 8,
+      "train_nll": 0.526888620108366,
+      "val_rmse": 0.4481560340591025
+    },
+    {
+      "epoch": 9,
+      "train_nll": 0.49760545790195465,
+      "val_rmse": 0.4145652943815603
+    },
+    {
+      "epoch": 10,
+      "train_nll": 0.45930931717157364,
+      "val_rmse": 0.39852785093157905
+    },
+    {
+      "epoch": 11,
+      "train_nll": 0.4705162085592747,
+      "val_rmse": 0.4284480395932021
+    },
+    {
+      "epoch": 12,
+      "train_nll": 0.47333457693457603,
+      "val_rmse": 0.4458663479649577
+    },
+    {
+      "epoch": 13,
+      "train_nll": 0.48498522490262985,
+      "val_rmse": 0.3214921170043715
+    },
+    {
+      "epoch": 14,
+      "train_nll": 0.447959553450346,
+      "val_rmse": 0.3231221379611748
+    },
+    {
+      "epoch": 15,
+      "train_nll": 0.43722715973854065,
+      "val_rmse": 0.37485176153597416
+    },
+    {
+      "epoch": 16,
+      "train_nll": 0.39886317029595375,
+      "val_rmse": 0.3802683124077111
+    },
+    {
+      "epoch": 17,
+      "train_nll": 0.39697717502713203,
+      "val_rmse": 0.33351683578409286
+    },
+    {
+      "epoch": 18,
+      "train_nll": 0.39595987275242805,
+      "val_rmse": 0.3766840013228955
+    },
+    {
+      "epoch": 19,
+      "train_nll": 0.38619402050971985,
+      "val_rmse": 0.4013298303129592
+    },
+    {
+      "epoch": 20,
+      "train_nll": 0.39396554976701736,
+      "val_rmse": 0.4066795948856215
+    },
+    {
+      "epoch": 21,
+      "train_nll": 0.4229993000626564,
+      "val_rmse": 0.36829044303577213
+    },
+    {
+      "epoch": 22,
+      "train_nll": 0.38370589911937714,
+      "val_rmse": 0.3708277655800379
+    },
+    {
+      "epoch": 23,
+      "train_nll": 0.3861611820757389,
+      "val_rmse": 0.3680477721013048
+    },
+    {
+      "epoch": 24,
+      "train_nll": 0.35489625111222267,
+      "val_rmse": 0.3498191179697398
+    },
+    {
+      "epoch": 25,
+      "train_nll": 0.3657965771853924,
+      "val_rmse": 0.3954679808259042
+    },
+    {
+      "epoch": 26,
+      "train_nll": 0.3469555117189884,
+      "val_rmse": 0.4432665882757021
+    },
+    {
+      "epoch": 27,
+      "train_nll": 0.3676830045878887,
+      "val_rmse": 0.4296090553451486
+    },
+    {
+      "epoch": 28,
+      "train_nll": 0.36003967747092247,
+      "val_rmse": 0.40044591548165664
+    },
+    {
+      "epoch": 29,
+      "train_nll": 0.3198501579463482,
+      "val_rmse": 0.3450709451903143
+    },
+    {
+      "epoch": 30,
+      "train_nll": 0.33661899715662,
+      "val_rmse": 0.45432537899449954
+    },
+    {
+      "epoch": 31,
+      "train_nll": 0.3295954242348671,
+      "val_rmse": 0.6269754232222604
+    },
+    {
+      "epoch": 32,
+      "train_nll": 0.349482748657465,
+      "val_rmse": 0.6351847032338857
+    },
+    {
+      "epoch": 33,
+      "train_nll": 0.3114524371922016,
+      "val_rmse": 0.47375410011188424
+    },
+    {
+      "epoch": 34,
+      "train_nll": 0.3101427797228098,
+      "val_rmse": 0.3684234902003447
+    },
+    {
+      "epoch": 35,
+      "train_nll": 0.30429414100944996,
+      "val_rmse": 0.3615721641323777
+    },
+    {
+      "epoch": 36,
+      "train_nll": 0.300235228613019,
+      "val_rmse": 0.4099695810035941
+    },
+    {
+      "epoch": 37,
+      "train_nll": 0.31123368814587593,
+      "val_rmse": 0.41187857616613177
+    },
+    {
+      "epoch": 38,
+      "train_nll": 0.28749861754477024,
+      "val_rmse": 0.38374339530570195
+    },
+    {
+      "epoch": 39,
+      "train_nll": 0.28060339391231537,
+      "val_rmse": 0.3570992994047308
+    },
+    {
+      "epoch": 40,
+      "train_nll": 0.26616722345352173,
+      "val_rmse": 0.39825709196753695
+    },
+    {
+      "epoch": 41,
+      "train_nll": 0.2665424793958664,
+      "val_rmse": 0.4111583148185087
+    },
+    {
+      "epoch": 42,
+      "train_nll": 0.24700292758643627,
+      "val_rmse": 0.36433372576293616
+    },
+    {
+      "epoch": 43,
+      "train_nll": 0.307826679199934,
+      "val_rmse": 0.4250727880519825
+    }
+  ],
+  "gloria_fold_test_descriptive_only": {
+    "rmse": 0.3387562312163512,
+    "r2": 0.3681311769340633,
+    "n": 479,
+    "note": "single post-selection evaluation; provenance only, NOT an estimand of exp_25"
+  },
+  "checkpoint_sha256": "a05816d6703a45107cb36a9dc17712da64ab79991e8c3bf6355c58035503775e",
+  "checkpoint_path": "experiments/exp_25_satellite_seed_stability/outputs/checkpoints/latest/seed_stability_mdn/fold3/seed342/model.pt",
+  "trained_utc": "2026-08-30T21:16:34+00:00"
+}

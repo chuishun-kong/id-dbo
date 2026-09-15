@@ -1,0 +1,8 @@
+section,metric,p02_5,p50,p97_5,count,frequency
+metric_interval,kappa_median,363.0764825934439,392.8958286101925,464.1034896344572,,
+metric_interval,low_over_rest_kappa_median_ratio,2.788534835002999,6.515966197183246,9.704016418457915,,
+metric_interval,gram_first_two_energy,0.9956445599397674,0.996329931451025,0.9969074164964757,,
+metric_interval,r99_le2_proportion,1.0,1.0,1.0,,
+metric_interval,low_concentration_acdom_eta_abs_cosine,0.5258638452234659,0.6891921181400302,0.8040527209631757,,
+weak_top3_set_frequency,eta|S_CDOM|Chl,,,,1580.0,0.79
+weak_top3_set_frequency,eta|Chl|S_CDOM,,,,420.0,0.21

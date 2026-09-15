@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "generated_utc": "2026-03-21T08:27:37+00:00",
+  "input_csv": "data/matchup/satellite_rrs_gee_full_with_pred.csv",
+  "model_source": "e6_ensemble",
+  "counts": {
+    "n_total": 397,
+    "n_valid_rrs": 397,
+    "n_predicted": 397
+  },
+  "summary": {
+    "pred_log_acdom_mean": -0.444750928388315,
+    "pred_log_acdom_std": 0.9600913735822787,
+    "pred_unc_mean": 0.4829072661754166
+  },
+  "qc_reference": {
+    "label": "Recommended QC",
+    "time_window_days": 3,
+    "cloud_max_pct": 20,
+    "cv_max": 0.2,
+    "min_valid_pixels": 12,
+    "n": 279,
+    "n_clean": 277,
+    "R2": 0.22874977501235094,
+    "RMSE": 0.5362334169797022,
+    "MAE": 0.4206905055324253,
+    "Bias": -0.24914357993391428
+  }
+}

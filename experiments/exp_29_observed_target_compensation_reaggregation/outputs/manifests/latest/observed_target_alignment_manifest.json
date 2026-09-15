@@ -1,0 +1,45 @@
+{
+  "status": "post_hoc_not_preregistered",
+  "reason": "Align the existing exp_24/27 sample rows with the observed y_aCDOM bins used by Table I, Jacobian stratification, and retrieval reporting.",
+  "no_optimizer_no_training": true,
+  "registered_inputs_preserved_by_sha256": {
+    "observed_acdom": "9c5140682cce6b0a89781eee3e1bbd7b81801ea3a9dc96d2fb221d5c2a14b532",
+    "reference_states": "89cf8db1ee92c98fb4e18cf3c02ad884c41a8d4246ba67df24e29af64fc9c83e",
+    "sample_manifest": "a6a7f9d4cd0502a55fa1fd9b646958144998d4d9cffa9f9cd8575d2f473555fd",
+    "registered_profiles": "3e37cc8990415f9057c25158c5d6ba585ffb11c77d0c69fed3c6c22586ef3836",
+    "registered_spectra": "f74f967f6f7da720ab1bae3b8f17bb9509d9a7bf72251ec5691093e9f96cb236",
+    "exp24_preregistration": "58fbd56d2f17845a63b8bcaf71a00528d4cbeda4e268aff519daf7887c5ff590",
+    "exp27_preregistration": "7742ed1ee7630fee4c8651002c6300ea63764f54273417e1c7c6f2841d312e17"
+  },
+  "bin_definitions_linear_m_inverse": [
+    {
+      "label": "<0.2",
+      "lo": 0.0,
+      "hi": 0.2
+    },
+    {
+      "label": "0.2-1.0",
+      "lo": 0.2,
+      "hi": 1.0
+    },
+    {
+      "label": "1.0-5.0",
+      "lo": 1.0,
+      "hi": 5.0
+    },
+    {
+      "label": ">5.0",
+      "lo": 5.0,
+      "hi": null
+    }
+  ],
+  "mapping_checks": {
+    "join_key": "sample_index",
+    "n_frozen_rows": 2682,
+    "profile_sample_index_complete": true,
+    "spectral_sample_index_complete": true,
+    "max_abs_reference_aCDOM_vs_theta_column_0": 3.552713678800501e-15,
+    "sample_manifest_sha256": "a6a7f9d4cd0502a55fa1fd9b646958144998d4d9cffa9f9cd8575d2f473555fd",
+    "observed_aCDOM_sha256": "9c5140682cce6b0a89781eee3e1bbd7b81801ea3a9dc96d2fb221d5c2a14b532"
+  }
+}

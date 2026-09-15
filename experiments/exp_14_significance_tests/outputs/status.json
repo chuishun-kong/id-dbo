@@ -1,0 +1,75 @@
+{
+  "experiment_id": "exp_14_significance_tests",
+  "title": "Formal ID-DBO(no-Lid) vs matched-MDN paired comparison (Batch B4 rebuild)",
+  "generated_utc": "2026-09-12T09:15:46+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_14_significance_tests/config/config_exp_14_significance_tests.yaml",
+  "runner": "src.experiment_system.runners.posthoc:run_exp_14_significance_tests",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "paired_rows_present",
+        "observed": 1973,
+        "expected": ">0",
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "bootstrap_lakes_match_counts",
+        "observed": 171,
+        "expected": 171,
+        "difference": 0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "decision_present",
+        "observed": "NO_GLOBAL_SUPERIORITY_CLAIM",
+        "expected": "one of SUPPORTED_NARROW_GLOBAL_ADVANTAGE/NO_GLOBAL_SUPERIORITY_CLAIM",
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "stale_diagnostics_ignored",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_14_significance_tests/outputs/intermediate/latest/paired_predictions.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/latest/significance_summary.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/paired_predictions_20260830T160131Z.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/paired_predictions_20260830T161159Z.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/paired_predictions_20260912T091546Z.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/significance_summary_20260321.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/significance_summary_20260830T160131Z.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/significance_summary_20260830T161159Z.csv",
+    "experiments/exp_14_significance_tests/outputs/intermediate/significance_summary_20260912T091546Z.csv",
+    "experiments/exp_14_significance_tests/outputs/manifests/comparison_provenance_20260830T160131Z.json",
+    "experiments/exp_14_significance_tests/outputs/manifests/comparison_provenance_20260830T161159Z.json",
+    "experiments/exp_14_significance_tests/outputs/manifests/comparison_provenance_20260912T091546Z.json",
+    "experiments/exp_14_significance_tests/outputs/manifests/latest/comparison_provenance.json",
+    "experiments/exp_14_significance_tests/outputs/results/latest/significance_tests.json",
+    "experiments/exp_14_significance_tests/outputs/results/significance_tests_20260321.json",
+    "experiments/exp_14_significance_tests/outputs/results/significance_tests_20260830T160131Z.json",
+    "experiments/exp_14_significance_tests/outputs/results/significance_tests_20260830T161159Z.json",
+    "experiments/exp_14_significance_tests/outputs/results/significance_tests_20260912T091546Z.json",
+    "experiments/exp_14_significance_tests/outputs/run_manifest.json",
+    "experiments/exp_14_significance_tests/outputs/status.json"
+  ],
+  "verified_utc": "2026-09-12T17:12:02.386905+00:00"
+}

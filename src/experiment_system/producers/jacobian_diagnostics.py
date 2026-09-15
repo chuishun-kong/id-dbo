@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 import torch
 
+from src.physics.parameter_coordinates import ParameterCoordinateContract
+
 PARAM_NAMES = ["aCDOM_440", "Chl", "TSM", "S_CDOM", "eta"]
 CONC_BINS = {
     "<0.2": (0.0, 0.2),
@@ -34,6 +36,125 @@ def compute_jacobian_f64(model, theta_np: np.ndarray) -> np.ndarray:
         jacobian[:, band_idx, :] = grads
 
     return jacobian.detach().numpy()
+
+
+def compute_physical_jacobian_f64(model, physical: np.ndarray) -> np.ndarray:
+    """Return ``J_p = dRrs/dp`` in float64 physical coordinates."""
+    return compute_jacobian_f64(model, physical)
+
+
+def compute_normalized_jacobian_f64(
+    model,
+    physical: np.ndarray,
+    contract: ParameterCoordinateContract,
+) -> np.ndarray:
+    """Return ``J_u`` using physical autograd and the analytic chain rule."""
+    physical = np.asarray(physical, dtype=np.float64)
+    J_p = compute_physical_jacobian_f64(model, physical)
+    return J_p * contract.dp_du(physical)[:, np.newaxis, :]
+
+
+def compute_normalized_jacobian_direct_f64(
+    model,
+    u: np.ndarray,
+    contract: ParameterCoordinateContract,
+) -> np.ndarray:
+    """Return ``J_u`` by direct autograd through ``u -> q -> p -> Rrs``."""
+    u_tensor = torch.as_tensor(u, dtype=torch.float64).requires_grad_(True)
+    physical = contract.u_to_physical_torch(u_tensor)
+    rrs = model(physical)["Rrs"]
+    rows = []
+    for band in range(rrs.shape[1]):
+        grad = torch.autograd.grad(
+            rrs[:, band].sum(),
+            u_tensor,
+            create_graph=False,
+            retain_graph=True,
+        )[0]
+        rows.append(grad)
+    return torch.stack(rows, dim=1).detach().numpy()
+
+
+def finite_difference_normalized_jacobian_f64(
+    model,
+    u: np.ndarray,
+    contract: ParameterCoordinateContract,
+    step: float = 1e-4,
+) -> np.ndarray:
+    """Finite-difference ``J_u`` without clipping boundary perturbations.
+
+    Interior coordinates use central differences. Coordinates near a box
+    boundary use an explicit second-order one-sided stencil. Outside-box states
+    remain outside and use central differences.
+    """
+    u = np.asarray(u, dtype=np.float64)
+    if step <= 0:
+        raise ValueError("step must be positive")
+
+    def evaluate(u_eval: np.ndarray) -> np.ndarray:
+        tensor = torch.as_tensor(contract.u_to_physical(u_eval), dtype=torch.float64)
+        with torch.no_grad():
+            return model(tensor)["Rrs"].detach().numpy()
+
+    base = evaluate(u)
+    jacobian = np.empty((u.shape[0], base.shape[1], u.shape[1]), dtype=np.float64)
+    for sample in range(u.shape[0]):
+        for parameter in range(u.shape[1]):
+            direction = np.zeros_like(u)
+            direction[sample, parameter] = step
+            value = u[sample, parameter]
+            if 0.0 <= value < step:
+                f1 = evaluate(u + direction)[sample]
+                f2 = evaluate(u + 2.0 * direction)[sample]
+                jacobian[sample, :, parameter] = (
+                    -3.0 * base[sample] + 4.0 * f1 - f2
+                ) / (2.0 * step)
+            elif 1.0 - step < value <= 1.0:
+                f1 = evaluate(u - direction)[sample]
+                f2 = evaluate(u - 2.0 * direction)[sample]
+                jacobian[sample, :, parameter] = (
+                    3.0 * base[sample] - 4.0 * f1 + f2
+                ) / (2.0 * step)
+            else:
+                plus = evaluate(u + direction)[sample]
+                minus = evaluate(u - direction)[sample]
+                jacobian[sample, :, parameter] = (plus - minus) / (2.0 * step)
+    return jacobian
+
+
+def whiten_observation_jacobian(
+    J_u: np.ndarray, sigma_obs: np.ndarray
+) -> np.ndarray:
+    """Apply observation row whitening only: ``diag(1/sigma) @ J_u``."""
+    sigma_obs = np.asarray(sigma_obs, dtype=np.float64)
+    if sigma_obs.ndim != 1 or sigma_obs.shape[0] != J_u.shape[1]:
+        raise ValueError("sigma_obs must have one positive value per Jacobian row.")
+    if np.any(~np.isfinite(sigma_obs)) or np.any(sigma_obs <= 0):
+        raise ValueError("sigma_obs must be finite and strictly positive.")
+    return np.asarray(J_u, dtype=np.float64) / sigma_obs[np.newaxis, :, np.newaxis]
+
+
+def aggregate_gram_spectrum(J_u_whitened: np.ndarray) -> dict:
+    """Spectrum of mean per-sample Gram and its stacked-J equivalence audit."""
+    J_u_whitened = np.asarray(J_u_whitened, dtype=np.float64)
+    n_samples = J_u_whitened.shape[0]
+    if n_samples == 0:
+        raise ValueError("At least one Jacobian is required.")
+    gram = np.einsum("nbp,nbq->pq", J_u_whitened, J_u_whitened) / n_samples
+    eigenvalues = np.maximum(np.linalg.eigvalsh(gram)[::-1], 0.0)
+    normalized = eigenvalues / eigenvalues.sum()
+    cumulative = np.cumsum(normalized)
+    stacked = J_u_whitened.reshape(-1, J_u_whitened.shape[-1]) / np.sqrt(n_samples)
+    stacked_energy = np.linalg.svd(stacked, compute_uv=False) ** 2
+    return {
+        "gram_matrix": gram.tolist(),
+        "eigenvalues": eigenvalues.tolist(),
+        "normalized_energy": normalized.tolist(),
+        "cumulative_energy": cumulative.tolist(),
+        "r99_gram": int(np.searchsorted(cumulative, 0.99) + 1),
+        "stacked_singular_value_squared": stacked_energy.tolist(),
+        "stacked_max_abs_difference": float(np.max(np.abs(eigenvalues - stacked_energy))),
+    }
 
 
 def whiten_jacobian(J: np.ndarray, sigma_obs: np.ndarray, theta_scale: np.ndarray) -> np.ndarray:
@@ -98,7 +219,13 @@ def column_cosine_similarity(J: np.ndarray, col_a: int, col_b: int) -> np.ndarra
     dot = np.sum(a * b, axis=1)
     norm_a = np.linalg.norm(a, axis=1)
     norm_b = np.linalg.norm(b, axis=1)
-    cos_sim = dot / (norm_a * norm_b + 1e-15)
+    denominator = norm_a * norm_b
+    cos_sim = np.divide(
+        dot,
+        denominator,
+        out=np.zeros_like(dot, dtype=np.float64),
+        where=denominator > 0,
+    )
     return np.clip(cos_sim, -1, 1)
 
 

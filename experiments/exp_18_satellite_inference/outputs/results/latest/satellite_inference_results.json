@@ -1,0 +1,69 @@
+{
+  "phase": "M6.2",
+  "scope": "gee_full_matchup",
+  "counts": {
+    "n_insitu_candidates": 2650,
+    "n_satellite_rows_input": 397,
+    "n_matched": 397,
+    "n_valid": 397,
+    "n_excluded": 2241,
+    "n_predicted": 397
+  },
+  "metrics": {
+    "global": {
+      "R2": -1.4670003673955865,
+      "RMSE": 1.0158987626449145,
+      "MAE": 0.6080183304344392,
+      "MAPE": 230.29762325642852,
+      "Bias": -0.2051665591689976
+    },
+    "stratified": {
+      "<0.2": {
+        "n": 99,
+        "RMSE": 1.3841916243372514,
+        "R2": -21.60747005796824,
+        "MAE": 0.6639259573960439,
+        "Bias": 0.24857816970131688
+      },
+      "0.2-1.0": {
+        "n": 161,
+        "RMSE": 0.42773370355134477,
+        "R2": -3.7565445189439624,
+        "MAE": 0.3226277857522161,
+        "Bias": -0.09926052614434118
+      },
+      "1.0-5.0": {
+        "n": 93,
+        "RMSE": 1.2973793894278083,
+        "R2": -33.20440779066795,
+        "MAE": 0.9410161714958073,
+        "Bias": -0.5793805175939386
+      },
+      ">5.0": {
+        "n": 44,
+        "RMSE": 0.8796745020141119,
+        "R2": -340.61812619231387,
+        "MAE": 0.8226597714783455,
+        "Bias": -0.8226597714783455
+      }
+    },
+    "recommended_qc": {
+      "label": "Recommended QC",
+      "time_window_days": 3,
+      "cloud_max_pct": 20,
+      "cv_max": 0.2,
+      "min_valid_pixels": 12,
+      "n": 279,
+      "n_clean": 277,
+      "R2": 0.22874977501235094,
+      "RMSE": 0.5362334169797022,
+      "MAE": 0.4206905055324253,
+      "Bias": -0.24914357993391428
+    }
+  },
+  "artifacts": {
+    "matchup_table": "data/matchup/satellite_matchup_table_full.csv",
+    "predictions_csv": "data/matchup/satellite_rrs_gee_full_with_pred.csv",
+    "qc_reference": "experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_best_results.json"
+  }
+}

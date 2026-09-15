@@ -1,0 +1,120 @@
+{
+  "experiment_id": "exp_28_split_overlap_audit",
+  "definition": "Jaccard = |test lakes of fold a INTERSECT test lakes of fold b| / |UNION|, over the five lake-holdout test-lake sets",
+  "input_sha256": {
+    "lake_ids": "b5c17d8829915bad6a85615d1eea890c9cad63c8991448b81b06e90a66f12b33",
+    "fold0_test": "7e8198113a4efc62b9afed74e1a5cbe9eacd1c26433e1c9f9594fb3f5c73f469",
+    "fold1_test": "a715d77ca1087dd26e04b07482b82f08950a91af9fcdb8ea12a7a2db2e97f9fa",
+    "fold2_test": "9ea7330a697af686c2d6f7a19469a9dae3ce7d2eafec63d265d091ea102a7fdc",
+    "fold3_test": "a9672f42a1bb7e6beddf6e8f60d5ed8f5835a72601027b817e317e7731ca5387",
+    "fold4_test": "1134c8206da782f444638558fd3d06d0446a9ce3c7a525c38a5b1a2eff834de5"
+  },
+  "n_test_lakes_per_fold": {
+    "0": 50,
+    "1": 50,
+    "2": 50,
+    "3": 50,
+    "4": 50
+  },
+  "pairwise": [
+    {
+      "fold_a": 0,
+      "fold_b": 1,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 9,
+      "union_lakes": 91,
+      "jaccard": 0.0989010989010989
+    },
+    {
+      "fold_a": 0,
+      "fold_b": 2,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 5,
+      "union_lakes": 95,
+      "jaccard": 0.05263157894736842
+    },
+    {
+      "fold_a": 0,
+      "fold_b": 3,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 10,
+      "union_lakes": 90,
+      "jaccard": 0.1111111111111111
+    },
+    {
+      "fold_a": 0,
+      "fold_b": 4,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 12,
+      "union_lakes": 88,
+      "jaccard": 0.13636363636363635
+    },
+    {
+      "fold_a": 1,
+      "fold_b": 2,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 6,
+      "union_lakes": 94,
+      "jaccard": 0.06382978723404255
+    },
+    {
+      "fold_a": 1,
+      "fold_b": 3,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 13,
+      "union_lakes": 87,
+      "jaccard": 0.14942528735632185
+    },
+    {
+      "fold_a": 1,
+      "fold_b": 4,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 10,
+      "union_lakes": 90,
+      "jaccard": 0.1111111111111111
+    },
+    {
+      "fold_a": 2,
+      "fold_b": 3,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 5,
+      "union_lakes": 95,
+      "jaccard": 0.05263157894736842
+    },
+    {
+      "fold_a": 2,
+      "fold_b": 4,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 11,
+      "union_lakes": 89,
+      "jaccard": 0.12359550561797752
+    },
+    {
+      "fold_a": 3,
+      "fold_b": 4,
+      "n_test_lakes_a": 50,
+      "n_test_lakes_b": 50,
+      "intersection_lakes": 11,
+      "union_lakes": 89,
+      "jaccard": 0.12359550561797752
+    }
+  ],
+  "min_jaccard": 0.05263157894736842,
+  "max_jaccard": 0.14942528735632185,
+  "manuscript_range_under_review": [
+    0.053,
+    0.149
+  ],
+  "manuscript_range_consistent_with_recompute": true,
+  "consistency_rule": "min/max within 0.005 absolute of the manuscript endpoints",
+  "note": "recomputed deterministically from current frozen splits and lake-ID mapping; no archive CSV used as a source"
+}

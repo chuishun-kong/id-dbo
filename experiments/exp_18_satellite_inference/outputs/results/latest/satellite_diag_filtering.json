@@ -1,0 +1,50 @@
+{
+  "n_total": 397,
+  "unfiltered": {
+    "n": 397,
+    "RMSE": 1.0158987626449145,
+    "MAE": 0.6080183304344393,
+    "Bias": -0.2051665591689976
+  },
+  "diag_filter": {
+    "cos_lt_0.5": {
+      "n": 245,
+      "RMSE": 0.9832655189029322,
+      "MAE": 0.6669633828091382,
+      "Bias": -0.30890834632021796
+    },
+    "cos_lt_0.3": {
+      "n": 146,
+      "RMSE": 0.9120359682041413,
+      "MAE": 0.7643625572963559,
+      "Bias": -0.4934718183152357
+    },
+    "cos_lt_0.2": {
+      "n": 114,
+      "RMSE": 0.9997529373804643,
+      "MAE": 0.8672215080885919,
+      "Bias": -0.552443384254482
+    }
+  },
+  "unc_filter": {
+    "unc_lt_median": {
+      "n": 198,
+      "RMSE": 0.5409616403912229,
+      "MAE": 0.4096411451840142,
+      "Bias": -0.25985891207162165
+    },
+    "unc_lt_1.0": {
+      "n": 372,
+      "RMSE": 0.6262904623143329,
+      "MAE": 0.4839659732413878,
+      "Bias": -0.2652601326552093
+    },
+    "unc_lt_0.7": {
+      "n": 344,
+      "RMSE": 0.5800144304401147,
+      "MAE": 0.4449518411927372,
+      "Bias": -0.23611798375518803
+    }
+  },
+  "interpretation": "diag_filter keeps match-ups whose Jacobian columns for aCDOM and eta are near-orthogonal (low |cos|), i.e. identifiability-resolvable. unc_filter keeps match-ups whose ID-DBO conformal prediction interval is narrow. The two filters test whether the diagnostic metric and the operational uncertainty metric give consistent filtering."
+}

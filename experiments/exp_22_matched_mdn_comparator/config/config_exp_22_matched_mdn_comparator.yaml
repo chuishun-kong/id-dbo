@@ -1,0 +1,47 @@
+experiment_id: exp_22_matched_mdn_comparator
+title: matched MDN comparator for the formal ID-DBO vs MDN statistical inference (Batch B4)
+paper_refs:
+  main_sections:
+  - sec:results:benchmark
+  tables: []
+depends_on:
+- exp_06_e2_ident_reg_ablation
+dataset:
+  name: 5-fold matched lake-holdout MDN comparator, protocol-identical to B1 no-Lid
+model:
+  family: benchmark_comparator
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.benchmarks:run_exp_22_matched_mdn_comparator
+parameters:
+  model_class: src.models.baselines.MDN
+  n_input: 7
+  n_components: 5
+  hidden_dims: [256, 128, 64]
+  dropout: 0.1
+  primary_metric: rmse_log10_mixture_mean
+  preregistration: config/b4_preregistration.yaml
+  notes: matched to B1 no-Lid splits/seeds/budget; validation-only checkpoint
+    selection; test evaluated exactly once; no hyperparameter search.
+input_contract:
+  required_paths:
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_log_acdom.npy
+  - data/processed/gloria_v1/lake_ids.npy
+  - splits/lake_holdout_nested
+  - experiments/exp_22_matched_mdn_comparator/config/b4_preregistration.yaml
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/matched_mdn_summary.json
+  - outputs/intermediate/latest/per_fold_metrics.csv
+  - outputs/intermediate/latest/per_sample_predictions.csv
+  - outputs/manifests/latest/b4_preregistration.json
+  - outputs/manifests/latest/training_provenance.json
+  - outputs/checkpoints/latest/fold0/model.pt
+  - outputs/checkpoints/latest/fold1/model.pt
+  - outputs/checkpoints/latest/fold2/model.pt
+  - outputs/checkpoints/latest/fold3/model.pt
+  - outputs/checkpoints/latest/fold4/model.pt
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *id001

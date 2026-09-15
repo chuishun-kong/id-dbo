@@ -1,0 +1,44 @@
+{
+  "physical_parameter_names": [
+    "a_CDOM_440",
+    "Chl",
+    "TSM",
+    "S_CDOM",
+    "eta"
+  ],
+  "analysis_parameter_names": [
+    "log10_a_CDOM_440",
+    "log10_Chl",
+    "log10_TSM",
+    "S_CDOM",
+    "eta"
+  ],
+  "physical_coordinates": "p=(a_CDOM_440, Chl, TSM, S_CDOM, eta)",
+  "analysis_coordinates": "q=(log10(a_CDOM_440), log10(Chl), log10(TSM), S_CDOM, eta)",
+  "normalized_coordinates": "u=(q-q_min)/delta_q",
+  "q_min": [
+    -2.0,
+    -1.0,
+    -1.0,
+    0.01,
+    0.0
+  ],
+  "q_max": [
+    1.6989700043360187,
+    2.6989700043360187,
+    2.6989700043360187,
+    0.025,
+    2.5
+  ],
+  "delta_q": [
+    3.6989700043360187,
+    3.6989700043360187,
+    3.6989700043360187,
+    0.015000000000000001,
+    2.5
+  ],
+  "role": "identifiability_analysis_normalization_box",
+  "clipping_policy": "never_clip_record_outside",
+  "is_encoder_latent": false,
+  "forward_model_input": "physical_parameters_only"
+}

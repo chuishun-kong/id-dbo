@@ -1,0 +1,23 @@
+[
+  {
+    "configuration": "Full-DOF-5",
+    "R2_mean": 0.05390307090242012,
+    "RMSE_mean": 0.5405572034169394,
+    "MAE_mean": 0.4232517013113051,
+    "kappa_median_mean": 14908.079858398438
+  },
+  {
+    "configuration": "Reduced-DOF-4",
+    "R2_mean": 0.06286895167514299,
+    "RMSE_mean": 0.536033887656899,
+    "MAE_mean": 0.4208742122534123,
+    "kappa_median_mean": 30968.5005859375
+  },
+  {
+    "configuration": "Reduced-DOF-3",
+    "R2_mean": 0.2571882681677061,
+    "RMSE_mean": 0.4788210653378373,
+    "MAE_mean": 0.35428529810406517,
+    "kappa_median_mean": 41518.744140625
+  }
+]

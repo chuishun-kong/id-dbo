@@ -34,11 +34,17 @@ ROOT_RELATIVE_PREFIXES = (
     "README",
     "configs/",
     "data/",
+    "docs/",
     "environment.yml",
+    "experiment_log.md",
     "experiment_manager.py",
     "experiments/",
+    "figure_generator.py",
+    "figures/",
+    "paper/",
     "splits/",
     "src/",
+    "tests/",
     "tools/",
 )
 EXPERIMENT_GROUPS = {
@@ -96,7 +102,13 @@ def utc_now_iso() -> str:
 
 
 def date_tag_utc() -> str:
-    return datetime.now(timezone.utc).strftime("%Y%m%d")
+    """Collision-proof run tag (UTC second resolution).
+
+    Same-day reruns must never overwrite earlier dated artifacts; the tag
+    therefore carries the UTC time, e.g. 20260830T153012Z. The ``latest/``
+    aliases remain the stable consumption path.
+    """
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
 def _repo_rel(path: Path) -> str:
@@ -397,6 +409,13 @@ def sync_experiment_log() -> None:
             status.get("notes", ""),
         ]
         lines.append("| " + " | ".join(str(item) for item in row) + " |")
+
+    # Durable revision change records: appended verbatim from the active
+    # fragment so regeneration never loses them (see AGENTS.md doc rules).
+    change_records = ROOT / "docs" / "plans" / "active" / "revision_change_records.md"
+    if change_records.exists():
+        lines.append("")
+        lines.append(change_records.read_text(encoding="utf-8").rstrip())
 
     LOG_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

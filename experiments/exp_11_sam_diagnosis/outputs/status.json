@@ -1,0 +1,45 @@
+{
+  "experiment_id": "exp_11_sam_diagnosis",
+  "title": "SAM diagnosis for forward-model compensation",
+  "generated_utc": "2026-03-21T08:27:04+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_11_sam_diagnosis/config/config_exp_11_sam_diagnosis.yaml",
+  "runner": "src.experiment_system.runners.benchmarks:run_exp_11_sam_diagnosis",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "pooled_samples",
+        "observed": 1973,
+        "expected": 1973,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "bin_count",
+        "observed": 4,
+        "expected": 4,
+        "difference": 0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_11_sam_diagnosis/outputs/intermediate/latest/sam_by_bin.csv",
+    "experiments/exp_11_sam_diagnosis/outputs/intermediate/sam_by_bin_20260321.csv",
+    "experiments/exp_11_sam_diagnosis/outputs/results/latest/sam_summary.json",
+    "experiments/exp_11_sam_diagnosis/outputs/results/sam_summary_20260321.json",
+    "experiments/exp_11_sam_diagnosis/outputs/run_manifest.json",
+    "experiments/exp_11_sam_diagnosis/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:46:55.783951+00:00"
+}

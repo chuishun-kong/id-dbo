@@ -14,20 +14,38 @@ model:
   execution_mode: pipeline
   runner: src.experiment_system.runners.data_core:run_exp_03_j3_condition_number
 parameters:
-  diagnosis_metric: whitened_condition_number
+  physical_coordinates: p=(a_CDOM_440, Chl, TSM, S_CDOM, eta)
+  analysis_coordinates: q=(log10(a_CDOM_440), log10(Chl), log10(TSM), S_CDOM, eta)
+  normalized_coordinates: u=(q-q_min)/Delta_q
+  diagnosis_metric: row_whitened_dimensionless_J_u
   eval_domain: nlls_converged_fold0
 input_contract:
   required_paths:
   - configs/default.yaml
   - data/processed/gloria_v1/rrs_bands_s2a.npy
   - data/processed/gloria_v1/y_acdom.npy
+  - data/processed/gloria_v1/samples.csv
   - data/processed/gloria_v1/noise/sigma_instrument.npy
   - splits/lake_holdout/lake_holdout_fold0_test.npy
 output_contract:
   required_files: &id001
   - outputs/results/latest/condition_number_summary.json
-  - outputs/intermediate/latest/kappa_whitened_stratified.csv
-  - outputs/intermediate/latest/singular_value_ratios.csv
+  - outputs/manifests/latest/coordinate_contract.json
+  - outputs/manifests/latest/jacobian_consistency_report.json
+  - outputs/manifests/latest/sample_provenance.json
+  - outputs/manifests/latest/j3_diagnosis.json
+  - outputs/intermediate/latest/sample_manifest.csv
+  - outputs/intermediate/latest/nlls_state_audit.csv
+  - outputs/intermediate/latest/per_sample_spectrum.csv
+  - outputs/intermediate/latest/mean_normalized_per_sample_energy.csv
+  - outputs/intermediate/latest/aggregate_gram_spectrum.csv
+  - outputs/intermediate/latest/kappa_J_u_stratified.csv
+  - outputs/intermediate/latest/kappa_J_u_whitened_stratified.csv
+  - outputs/checkpoints/latest/theta_nlls_fold0.npy
+  - outputs/checkpoints/latest/y_acdom_fold0.npy
+  - outputs/checkpoints/latest/sample_ids_fold0.npy
+  - outputs/checkpoints/latest/global_row_indices_fold0.npy
+  - outputs/checkpoints/latest/valid_mask_fold0.npy
 figure_specs: []
 verification_plan:
   mode: full_run

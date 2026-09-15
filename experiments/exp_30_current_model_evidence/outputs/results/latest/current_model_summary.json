@@ -1,0 +1,496 @@
+{
+  "analysis_status": "post_hoc_descriptive_only",
+  "training_performed": false,
+  "inversion_performed": false,
+  "architecture": {
+    "class": "IDDBOEncoder",
+    "n_input": 7,
+    "hidden_dims": [
+      64,
+      64
+    ],
+    "n_owt": 6,
+    "use_owt": true,
+    "fix_S": null,
+    "fix_eta": null
+  },
+  "loss_weights": {
+    "lambda_spec": 0.001,
+    "lambda_prior": 0.1,
+    "lambda_map": 0.01,
+    "use_physics_decoder": true,
+    "use_owt_conditioning": true
+  },
+  "forward_mapping": "fixed-default coefficients for reference Jacobians; predicted SIOP for current-model closure",
+  "report_binning": {
+    "basis": "original linear aCDOM440 from data/processed/gloria_v1/samples.csv",
+    "reference_source": "data/processed/gloria_v1/samples.csv",
+    "reference_sha256": "8c399a0d10ebcacc7c1645e507988b200c051af580d1d600baa00f0784d1bc3d",
+    "endpoint_convention": "half-open bins [-inf,0.2) [0.2,1.0) [1.0,5.0) [5.0,+inf); '>5.0' means >=5.0; exact 0.2 -> '0.2-1.0'; exact 1.0 -> '1.0-5.0'",
+    "frame_name": "exp_30_no_lid_rows",
+    "n_rows": 1973,
+    "n_membership_changed": 0,
+    "n_membership_kept": 1973,
+    "gloria_id_check": {
+      "performed": false
+    },
+    "note": "Report bins only; predictions, observed log targets, loss weights, training splits, error targets, and checkpoints are unchanged."
+  },
+  "checkpoint_checks": [
+    {
+      "fold": 0,
+      "max_saved_prediction_difference": 2.086162567138672e-07,
+      "shapes": {
+        "backbone.0.weight": [
+          64,
+          7
+        ],
+        "owt_classifier.classifier.2.weight": [
+          6,
+          64
+        ],
+        "hierarchical_siop.delta_k": [
+          6,
+          3
+        ]
+      },
+      "siop_min": [
+        0.08943472802639008,
+        0.0034678149968385696,
+        0.03458337485790253
+      ],
+      "siop_max": [
+        0.08944636583328247,
+        0.0034721889533102512,
+        0.03459058701992035
+      ]
+    },
+    {
+      "fold": 1,
+      "max_saved_prediction_difference": 3.576278687078549e-07,
+      "shapes": {
+        "backbone.0.weight": [
+          64,
+          7
+        ],
+        "owt_classifier.classifier.2.weight": [
+          6,
+          64
+        ],
+        "hierarchical_siop.delta_k": [
+          6,
+          3
+        ]
+      },
+      "siop_min": [
+        0.08234961330890656,
+        0.0008683966589160264,
+        0.047469612210989
+      ],
+      "siop_max": [
+        0.08236096799373627,
+        0.0008694212301634252,
+        0.04747438803315163
+      ]
+    },
+    {
+      "fold": 2,
+      "max_saved_prediction_difference": 3.5762786865234375e-07,
+      "shapes": {
+        "backbone.0.weight": [
+          64,
+          7
+        ],
+        "owt_classifier.classifier.2.weight": [
+          6,
+          64
+        ],
+        "hierarchical_siop.delta_k": [
+          6,
+          3
+        ]
+      },
+      "siop_min": [
+        0.09508447349071503,
+        0.002120430115610361,
+        0.037442825734615326
+      ],
+      "siop_max": [
+        0.09510478377342224,
+        0.002124374732375145,
+        0.03745373338460922
+      ]
+    },
+    {
+      "fold": 3,
+      "max_saved_prediction_difference": 1.1920928955078125e-07,
+      "shapes": {
+        "backbone.0.weight": [
+          64,
+          7
+        ],
+        "owt_classifier.classifier.2.weight": [
+          6,
+          64
+        ],
+        "hierarchical_siop.delta_k": [
+          6,
+          3
+        ]
+      },
+      "siop_min": [
+        0.0937066376209259,
+        0.004371010698378086,
+        0.036771271377801895
+      ],
+      "siop_max": [
+        0.09376300871372223,
+        0.004404283128678799,
+        0.03680606186389923
+      ]
+    },
+    {
+      "fold": 4,
+      "max_saved_prediction_difference": 2.384185791015625e-07,
+      "shapes": {
+        "backbone.0.weight": [
+          64,
+          7
+        ],
+        "owt_classifier.classifier.2.weight": [
+          6,
+          64
+        ],
+        "hierarchical_siop.delta_k": [
+          6,
+          3
+        ]
+      },
+      "siop_min": [
+        0.09761089831590652,
+        0.002792502986267209,
+        0.056246042251586914
+      ],
+      "siop_max": [
+        0.10055803507566452,
+        0.004200815688818693,
+        0.05811221897602081
+      ]
+    }
+  ],
+  "auxiliary": [
+    {
+      "target_key": "chl",
+      "target_label": "Chl-a",
+      "unit": "ug L^-1",
+      "n_pooled": 1486,
+      "n_unique_samples": 1052,
+      "n_folds_present": 5,
+      "observed_median": 13.9,
+      "predicted_median": 5.1752495765686035,
+      "median_pred_over_obs": 0.4434561011850256,
+      "pearson_linear": 0.4167087862960496,
+      "spearman_linear": 0.2526893440643874,
+      "rmse_linear": 189.74780013144155,
+      "r2_linear": 0.0960642480187005,
+      "n_log": 1486,
+      "pearson_log": 0.31276580315350655,
+      "spearman_log": 0.2526893440643874,
+      "rmse_log": 0.7409531681401895,
+      "r2_log": -0.17686960774654037
+    },
+    {
+      "target_key": "tsm",
+      "target_label": "TSS proxy for modeled TSM",
+      "unit": "g m^-3",
+      "n_pooled": 1684,
+      "n_unique_samples": 1198,
+      "n_folds_present": 5,
+      "observed_median": 9.333333334,
+      "predicted_median": 1.7290602922439575,
+      "median_pred_over_obs": 0.21999521475167366,
+      "pearson_linear": 0.45035359452297985,
+      "spearman_linear": 0.7856527583975228,
+      "rmse_linear": 81.10623300789817,
+      "r2_linear": -3.414053562142052,
+      "n_log": 1682,
+      "pearson_log": 0.7737752483319,
+      "spearman_log": 0.7849109441747478,
+      "rmse_log": 0.7468944310871469,
+      "r2_log": -0.7042170009912427
+    }
+  ],
+  "closure": {
+    "global": {
+      "n": 1973,
+      "SAM_mean": 12.12979507446289,
+      "SAM_median": 11.746249198913574,
+      "SAM_p10": 5.543278694152832,
+      "SAM_p90": 19.157766342163086,
+      "normalized_mse_mean": 199.64872320962166
+    },
+    "<0.2": {
+      "n": 316,
+      "SAM_mean": 9.199663162231445,
+      "SAM_median": 8.744220733642578,
+      "SAM_p10": 3.9210634231567383,
+      "SAM_p90": 15.54092788696289,
+      "normalized_mse_mean": 41.70897164298152
+    },
+    "0.2-1.0": {
+      "n": 952,
+      "SAM_mean": 11.92100715637207,
+      "SAM_median": 11.759653091430664,
+      "SAM_p10": 6.138285160064697,
+      "SAM_p90": 17.875913619995117,
+      "normalized_mse_mean": 223.8770517596483
+    },
+    "1.0-5.0": {
+      "n": 685,
+      "SAM_mean": 13.735307693481445,
+      "SAM_median": 13.102925300598145,
+      "SAM_p10": 6.683931827545166,
+      "SAM_p90": 21.14997673034668,
+      "normalized_mse_mean": 235.2035002219872
+    },
+    ">5.0": {
+      "n": 20,
+      "SAM_mean": 13.375478744506836,
+      "SAM_median": 11.87159538269043,
+      "SAM_p10": 3.9379496574401855,
+      "SAM_p90": 22.981840133666992,
+      "normalized_mse_mean": 324.07724630774675
+    }
+  },
+  "n_paired_rows": 1973,
+  "n_unique_test_samples": 1429,
+  "cohort_r99": 2,
+  "cohort_r999": 4,
+  "chl_intervention": {
+    "experiment": "masked-Chl anchor ablation (Batch B2)",
+    "preregistration_sha256": "c2b343b7d4f002ebaee6cf27b50c23f204df9939203cb8398244363d026a0d51",
+    "arms": {
+      "cdom_only_no_lid": {
+        "pooled_RMSE_aCDOM_descriptive": 0.4007248511964811,
+        "pooled_R2_aCDOM_descriptive": 0.4044431874806782,
+        "pooled_RMSE_Chl_descriptive": 0.7409531695834367,
+        "per_fold_RMSE_aCDOM": [
+          0.3791265675677048,
+          0.4468267189259409,
+          0.4470093302649406,
+          0.3353704723023996,
+          0.3802790516746902
+        ],
+        "per_fold_R2_aCDOM": [
+          0.49158084195760354,
+          0.4533222379171382,
+          0.2944163700483622,
+          0.38069870615424617,
+          0.3047330342808634
+        ],
+        "per_fold_RMSE_Chl": [
+          0.87545674975254,
+          0.7786027039440105,
+          0.6518130246672762,
+          0.6708973447677149,
+          0.8038586593429474
+        ],
+        "valid_chl_test_rows": 1486
+      },
+      "masked_chl_no_lid": {
+        "pooled_RMSE_aCDOM_descriptive": 0.408475235620528,
+        "pooled_R2_aCDOM_descriptive": 0.38118318218493286,
+        "pooled_RMSE_Chl_descriptive": 0.464234236608721,
+        "per_fold_RMSE_aCDOM": [
+          0.38263147115778307,
+          0.47000753562579756,
+          0.4563896555840519,
+          0.33655290821240813,
+          0.377626216740131
+        ],
+        "per_fold_R2_aCDOM": [
+          0.48213704608286556,
+          0.3951289759067914,
+          0.26449284043381194,
+          0.37632399174948317,
+          0.3143995941440081
+        ],
+        "per_fold_RMSE_Chl": [
+          0.43061413844679314,
+          0.4186781625703613,
+          0.515869676349597,
+          0.44584515113463685,
+          0.49309386797358584
+        ],
+        "valid_chl_test_rows": 1486
+      }
+    },
+    "paired_delta_rmse_acdom": {
+      "per_fold": [
+        0.0035049035900782677,
+        0.023180816699856666,
+        0.009380325319111316,
+        0.0011824359100085502,
+        -0.0026528349345592006
+      ],
+      "mean": 0.006919129316899119,
+      "median": 0.0035049035900782677,
+      "range": [
+        -0.0026528349345592006,
+        0.023180816699856666
+      ]
+    },
+    "paired_delta_rmse_chl": {
+      "per_fold": [
+        -0.4448426113057468,
+        -0.35992454137364926,
+        -0.13594334831767918,
+        -0.22505219363307805,
+        -0.3107647913693616
+      ],
+      "mean": -0.295305497199903,
+      "median": -0.3107647913693616,
+      "range": [
+        -0.4448426113057468,
+        -0.13594334831767918
+      ]
+    },
+    "chl_label_domain": {
+      "field": "samples.csv:Chla",
+      "unit": "ug/L == mg/m3",
+      "valid_rule": "finite AND Chla > 0",
+      "valid_total": 2024,
+      "n_total": 2682,
+      "per_fold": {
+        "fold0": {
+          "train_valid": 1381,
+          "val_valid": 399,
+          "test_valid": 244,
+          "train_total": 1838,
+          "val_total": 502,
+          "test_total": 342
+        },
+        "fold1": {
+          "train_valid": 1355,
+          "val_valid": 398,
+          "test_valid": 271,
+          "train_total": 1735,
+          "val_total": 601,
+          "test_total": 346
+        },
+        "fold2": {
+          "train_valid": 1449,
+          "val_valid": 188,
+          "test_valid": 387,
+          "train_total": 1765,
+          "val_total": 407,
+          "test_total": 510
+        },
+        "fold3": {
+          "train_valid": 1433,
+          "val_valid": 197,
+          "test_valid": 394,
+          "train_total": 1890,
+          "val_total": 313,
+          "test_total": 479
+        },
+        "fold4": {
+          "train_valid": 1494,
+          "val_valid": 340,
+          "test_valid": 190,
+          "train_total": 1903,
+          "val_total": 483,
+          "test_total": 296
+        }
+      }
+    },
+    "lake_cluster_paired_bootstrap_acdom": {
+      "estimand": "Delta_RMSE_aCDOM = RMSE(masked_chl) - RMSE(cdom_only) on all test rows; negative favors masked_chl",
+      "n_rows": 1973,
+      "n_lakes": 171,
+      "n_boot": 1000,
+      "confidence": 0.95,
+      "seed": 42,
+      "delta_rmse_mean": 0.006792266133641304,
+      "ci_lower": -0.017447237390111038,
+      "ci_upper": 0.037854107823778356,
+      "note": "lakes resampled in pairs across both arms; pooled-row CIs are descriptive only"
+    },
+    "lake_cluster_paired_bootstrap_chl": {
+      "estimand": "Delta_RMSE_Chl = RMSE_Chl(masked_chl) - RMSE_Chl(cdom_only) on valid-label rows; negative favors masked_chl",
+      "n_rows": 1486,
+      "n_lakes": 94,
+      "n_boot": 1000,
+      "confidence": 0.95,
+      "seed": 42,
+      "delta_rmse_mean": -0.27448229224278564,
+      "ci_lower": -0.39814745930341655,
+      "ci_upper": -0.14784004729491979,
+      "note": "lakes resampled in pairs across both arms; pooled-row CIs are descriptive only"
+    },
+    "adoption_gates": {
+      "technical_and_sample_parity": {
+        "passed": true
+      },
+      "acdom_bootstrap_ci95_upper_below_ni": {
+        "passed": false,
+        "observed": 0.037854107823778356,
+        "threshold": 0.01
+      },
+      "at_least_4_of_5_delta_acdom_below_ni": {
+        "passed": true,
+        "observed": 4
+      },
+      "chl_bootstrap_ci95_upper_below_0": {
+        "passed": true,
+        "observed": -0.14784004729491979
+      },
+      "at_least_4_of_5_delta_chl_below_0": {
+        "passed": true,
+        "observed": 5
+      },
+      "no_nonfinite_leakage_test_selection_or_mask_asymmetry": {
+        "passed": true
+      }
+    },
+    "chl_decision": "RENAME_CHL_AS_NUISANCE_COORDINATE"
+  },
+  "satellite_lake_membership": [
+    {
+      "lake_id": "Burrinjuck Dam",
+      "n_matchups": 6,
+      "fold0": "test",
+      "fold1": "train",
+      "fold2": "test",
+      "fold3": "test",
+      "fold4": "train"
+    },
+    {
+      "lake_id": "High Rock Lake",
+      "n_matchups": 2,
+      "fold0": "val",
+      "fold1": "train",
+      "fold2": "train",
+      "fold3": "train",
+      "fold4": "train"
+    },
+    {
+      "lake_id": "Lake Pamamaroo",
+      "n_matchups": 3,
+      "fold0": "train",
+      "fold1": "val",
+      "fold2": "test",
+      "fold3": "train",
+      "fold4": "test"
+    },
+    {
+      "lake_id": "Lake Peipsi",
+      "n_matchups": 16,
+      "fold0": "train",
+      "fold1": "val",
+      "fold2": "val",
+      "fold3": "val",
+      "fold4": "train"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "experiment_id": "exp_18_satellite_inference",
+  "title": "Satellite inference and matchup evaluation",
+  "generated_utc": "2026-03-21T08:27:37+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_18_satellite_inference/config/config_exp_18_satellite_inference.yaml",
+  "runner": "src.experiment_system.runners.satellite:run_exp_18_satellite_inference",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "predicted_rows",
+        "observed": 397,
+        "expected": 397,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_18_satellite_inference/outputs/logs/latest/satellite_inference_report.md",
+    "experiments/exp_18_satellite_inference/outputs/logs/satellite_inference_report_20260320.md",
+    "experiments/exp_18_satellite_inference/outputs/logs/satellite_inference_report_20260321.md",
+    "experiments/exp_18_satellite_inference/outputs/manifests/latest/satellite_inference_manifest.json",
+    "experiments/exp_18_satellite_inference/outputs/manifests/satellite_inference_manifest_20260320.json",
+    "experiments/exp_18_satellite_inference/outputs/manifests/satellite_inference_manifest_20260321.json",
+    "experiments/exp_18_satellite_inference/outputs/results/latest/satellite_inference_results.json",
+    "experiments/exp_18_satellite_inference/outputs/results/satellite_inference_manifest_20260318.json",
+    "experiments/exp_18_satellite_inference/outputs/results/satellite_inference_results_20260320.json",
+    "experiments/exp_18_satellite_inference/outputs/results/satellite_inference_results_20260321.json",
+    "experiments/exp_18_satellite_inference/outputs/run_manifest.json",
+    "experiments/exp_18_satellite_inference/outputs/status.json"
+  ],
+  "verified_utc": "2026-06-21T12:56:06.305023+00:00"
+}

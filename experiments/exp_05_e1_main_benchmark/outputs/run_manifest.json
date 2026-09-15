@@ -1,0 +1,260 @@
+{
+  "experiment_id": "exp_05_e1_main_benchmark",
+  "generated_utc": "2026-09-12T09:16:16+00:00",
+  "config_path": "experiments/exp_05_e1_main_benchmark/config/config_exp_05_e1_main_benchmark.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_05_e1_main_benchmark",
+    "title": "E1 lake-holdout main benchmark",
+    "paper_refs": {
+      "main_sections": [
+        "sec:results:main",
+        "sec:discussion"
+      ],
+      "tables": [
+        "tab:main"
+      ],
+      "figures": [
+        "fig_05_stratified_rmse_comparison.png",
+        "fig_06_main_benchmark_results.png"
+      ],
+      "supplementary": [
+        "app:scatter"
+      ]
+    },
+    "depends_on": [
+      "exp_01_data_gloria_prep",
+      "exp_03_j3_condition_number",
+      "exp_04_j1_cosine_compensation"
+    ],
+    "dataset": {
+      "name": "5-repeat grouped lake-holdout benchmark"
+    },
+    "model": {
+      "family": "supervised_benchmark_suite",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.benchmarks:run_exp_05_e1_main_benchmark"
+    },
+    "parameters": {
+      "repeats": 5,
+      "methods": [
+        "ID-DBO_Full5_OWT",
+        "MDN",
+        "MLP",
+        "NLLS_reference"
+      ],
+      "metrics": [
+        "r2_log10",
+        "rmse_log10",
+        "mae_log10",
+        "bias_log10"
+      ]
+    },
+    "input_contract": {
+      "required_paths": [
+        "data/processed/gloria_v1/rrs_bands_s2a.npy",
+        "data/processed/gloria_v1/y_log_acdom.npy",
+        "splits/lake_holdout_nested",
+        "outputs/manifests/latest/baselines/l0_l1_summary.json",
+        "outputs/manifests/latest/baselines/l0_l1_per_seed.csv",
+        "outputs/manifests/latest/baselines/l0_l1_concentration_stratified.csv",
+        "outputs/manifests/latest/baselines/l3_nlls_trf_results.json",
+        "outputs/manifests/latest/baselines/l3_stratified_metrics.json",
+        "outputs/manifests/latest/benchmark/id_dbo_main_results.json",
+        "outputs/checkpoints/latest/iddbo_main_checkpoints"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/method_summary.json",
+        "outputs/results/latest/stratified_metrics.json",
+        "outputs/intermediate/latest/per_sample_predictions.csv",
+        "outputs/intermediate/latest/residuals.csv",
+        "outputs/intermediate/latest/method_summary.csv",
+        "outputs/intermediate/latest/stratified_metrics.csv"
+      ]
+    },
+    "figure_specs": [
+      {
+        "figure_type": "stratified_rmse",
+        "builder": "stratified_rmse",
+        "output_name": "fig_05_stratified_rmse_comparison.png",
+        "style_profile": "one_and_half_column",
+        "inputs": [
+          "outputs/intermediate/latest/stratified_metrics.csv",
+          "outputs/manifests/latest/baselines/l0_l1_concentration_stratified.csv",
+          "outputs/intermediate/latest/per_sample_predictions.csv"
+        ]
+      },
+      {
+        "figure_type": "main_benchmark",
+        "builder": "main_benchmark",
+        "output_name": "fig_06_main_benchmark_results.png",
+        "style_profile": "double_column",
+        "inputs": [
+          "outputs/intermediate/latest/method_summary.csv",
+          "outputs/intermediate/latest/stratified_metrics.csv"
+        ]
+      },
+      {
+        "figure_type": "graphical_abstract",
+        "builder": "graphical_abstract",
+        "output_name": "graphical_abstract_submission.png",
+        "style_profile": "single_column",
+        "inputs": [
+          "experiments/exp_03_j3_condition_number/outputs/results/latest/condition_number_summary.json",
+          "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/cosine_by_concentration.csv",
+          "outputs/intermediate/latest/method_summary.csv",
+          "outputs/intermediate/latest/stratified_metrics.csv"
+        ]
+      },
+      {
+        "figure_type": "scatter_density",
+        "builder": "scatter_density",
+        "output_name": "fig_s01_iddbo_scatter_density.png",
+        "style_profile": "single_column",
+        "inputs": [
+          "outputs/intermediate/latest/per_sample_predictions.csv"
+        ]
+      },
+      {
+        "figure_type": "scatter_by_concentration",
+        "builder": "scatter_by_concentration",
+        "output_name": "fig_s02_iddbo_scatter_by_concentration.png",
+        "style_profile": "supplementary_half_width",
+        "inputs": [
+          "outputs/intermediate/latest/per_sample_predictions.csv"
+        ]
+      }
+    ],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/method_summary.json",
+        "outputs/results/latest/stratified_metrics.json",
+        "outputs/intermediate/latest/per_sample_predictions.csv",
+        "outputs/intermediate/latest/residuals.csv",
+        "outputs/intermediate/latest/method_summary.csv",
+        "outputs/intermediate/latest/stratified_metrics.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_05_e1_main_benchmark/outputs/results/method_summary_20260912T091616Z.json",
+      "experiments/exp_05_e1_main_benchmark/outputs/results/latest/method_summary.json",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/method_summary_20260912T091616Z.csv",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/latest/method_summary.csv",
+      "experiments/exp_05_e1_main_benchmark/outputs/results/stratified_metrics_20260912T091616Z.json",
+      "experiments/exp_05_e1_main_benchmark/outputs/results/latest/stratified_metrics.json",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/stratified_metrics_20260912T091616Z.csv",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/latest/stratified_metrics.csv",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/per_sample_predictions_20260912T091616Z.csv",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/latest/per_sample_predictions.csv",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/residuals_20260912T091616Z.csv",
+      "experiments/exp_05_e1_main_benchmark/outputs/intermediate/latest/residuals.csv"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "fold_0_rmse",
+          "observed": 0.34634214353512527,
+          "expected": 0.3463421165943146,
+          "difference": 2.6940810693432127e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_0_r2",
+          "observed": 0.5757086771722486,
+          "expected": 0.5757087469100952,
+          "difference": 6.973784660857518e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_1_rmse",
+          "observed": 0.48279579208629997,
+          "expected": 0.482795774936676,
+          "difference": 1.714962394316899e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_1_r2",
+          "observed": 0.3617657726851701,
+          "expected": 0.3617658019065857,
+          "difference": 2.9221415620561686e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_2_rmse",
+          "observed": 0.4669992763379366,
+          "expected": 0.46699926257133484,
+          "difference": 1.3766601747455809e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_2_r2",
+          "observed": 0.2298989150105265,
+          "expected": 0.22989898920059204,
+          "difference": 7.419006553543994e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_3_rmse",
+          "observed": 0.34965299465681626,
+          "expected": 0.3496530055999756,
+          "difference": 1.0943159323151264e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_3_r2",
+          "observed": 0.3268267551231786,
+          "expected": 0.32682669162750244,
+          "difference": 6.349567616137364e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_4_rmse",
+          "observed": 0.3337238214069913,
+          "expected": 0.3337238132953644,
+          "difference": 8.11162692571088e-09,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "fold_4_r2",
+          "observed": 0.4645471842505411,
+          "expected": 0.46454721689224243,
+          "difference": 3.2641701341873386e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "rmse_mean",
+          "observed": 0.3959028056046339,
+          "expected": 0.3959027945995331,
+          "difference": 1.1005100830629999e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        {
+          "label": "r2_mean",
+          "observed": 0.391749460848333,
+          "expected": 0.39174948930740355,
+          "difference": 2.845907054460639e-08,
+          "tolerance": 0.0001,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

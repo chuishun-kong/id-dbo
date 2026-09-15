@@ -1,0 +1,45 @@
+{
+  "experiment_id": "exp_17_satellite_matchup_qc",
+  "title": "Satellite matchup QC sweep",
+  "generated_utc": "2026-03-21T08:27:36+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_17_satellite_matchup_qc/config/config_exp_17_satellite_matchup_qc.yaml",
+  "runner": "src.experiment_system.runners.satellite:run_exp_17_satellite_matchup_qc",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "pending",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "sweep_rows",
+        "observed": 144,
+        "expected": 144,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_17_satellite_matchup_qc/outputs/figures/_satellite_qc_heatmap_render.pdf",
+    "experiments/exp_17_satellite_matchup_qc/outputs/figures/latest/satellite_qc_sweep_heatmap.png",
+    "experiments/exp_17_satellite_matchup_qc/outputs/figures/satellite_qc_sweep_heatmap_20260320.png",
+    "experiments/exp_17_satellite_matchup_qc/outputs/figures/satellite_qc_sweep_heatmap_20260321.png",
+    "experiments/exp_17_satellite_matchup_qc/outputs/intermediate/latest/qc_sweep_matrix.csv",
+    "experiments/exp_17_satellite_matchup_qc/outputs/intermediate/qc_sweep_matrix_20260320.csv",
+    "experiments/exp_17_satellite_matchup_qc/outputs/intermediate/qc_sweep_matrix_20260321.csv",
+    "experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_best_results.json",
+    "experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_sweep_results.json",
+    "experiments/exp_17_satellite_matchup_qc/outputs/results/qc_best_results_20260320.json",
+    "experiments/exp_17_satellite_matchup_qc/outputs/results/qc_best_results_20260321.json",
+    "experiments/exp_17_satellite_matchup_qc/outputs/results/qc_sweep_results_20260320.json",
+    "experiments/exp_17_satellite_matchup_qc/outputs/results/qc_sweep_results_20260321.json",
+    "experiments/exp_17_satellite_matchup_qc/outputs/run_manifest.json",
+    "experiments/exp_17_satellite_matchup_qc/outputs/status.json"
+  ]
+}

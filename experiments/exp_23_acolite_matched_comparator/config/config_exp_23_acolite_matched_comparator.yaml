@@ -1,0 +1,59 @@
+experiment_id: exp_23_acolite_matched_comparator
+title: ACOLITE matched zero-shot comparator (Batch B5)
+paper_refs:
+  main_sections:
+  - sec:results:satellite
+  tables: []
+depends_on:
+- exp_06_e2_ident_reg_ablation
+- exp_22_matched_mdn_comparator
+- exp_18_satellite_inference
+dataset:
+  name: Frozen 27-row targeted ACOLITE cohort (aCDOM440 in [1.0, 5.0) m^-1, 4 lakes)
+model:
+  family: zero_shot_matched_comparison
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.satellite:run_exp_23_acolite_matched_comparator
+parameters:
+  compared_families:
+  - exp_06 e2_no_lid fold0..4 (B1 frozen)
+  - exp_22 matched MDN fold0..4 (B4 frozen)
+  pairing_rule: fold k pairs only with fold k
+  aggregation: equal-weight mean of five unit log10-space predictions, both sides
+  estimand: Delta_RMSE_sat on TARGETED_ACOLITE_1_TO_5_COHORT_ONLY
+  inference: lake-cluster paired bootstrap (n_boot=10000, confidence=0.95,
+    seed=42, percentile), no p-values
+  preregistration: config/b5_satellite_preregistration.yaml
+  training_performed: false
+input_contract:
+  required_paths:
+  - experiments/exp_23_acolite_matched_comparator/config/b5_satellite_preregistration.yaml
+  - experiments/exp_23_acolite_matched_comparator/config/cohort_roster_27.csv
+  - experiments/exp_23_acolite_matched_comparator/config/acolite_input_matrix_27.csv
+  - experiments/exp_23_acolite_matched_comparator/config/observed_target_27.csv
+  - data/matchup/acolite_matchup_table.csv
+  - data/processed/gloria_v1/samples.csv
+  - experiments/exp_06_e2_ident_reg_ablation/config/e2_preregistration.yaml
+  - experiments/exp_22_matched_mdn_comparator/config/b4_preregistration.yaml
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold0/model.pt
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold1/model.pt
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold2/model.pt
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold3/model.pt
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold4/model.pt
+  - experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold0/model.pt
+  - experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold1/model.pt
+  - experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold2/model.pt
+  - experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold3/model.pt
+  - experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold4/model.pt
+output_contract:
+  required_files: &b5_satellite_outputs
+  - outputs/results/latest/acolite_matched_comparison.json
+  - outputs/intermediate/latest/per_unit_predictions.csv
+  - outputs/intermediate/latest/ensemble_paired_predictions.csv
+  - outputs/intermediate/latest/leave_one_lake_out.csv
+  - outputs/manifests/latest/b5_satellite_preregistration.json
+  - outputs/manifests/latest/satellite_comparison_provenance.json
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *b5_satellite_outputs

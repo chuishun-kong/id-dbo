@@ -1,0 +1,31 @@
+{
+  "source": "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/latest/ensemble_paired_predictions.csv",
+  "source_sha256": "c2ccab8111443290ff9f732a30e4d1bcd7cbe77401ae53c0f490d78bfee1555b",
+  "role": "frozen 5-unit ensemble sensitivity annex only; NOT the formal Table IV source",
+  "space": "log10",
+  "residual_definition": "prediction - observation",
+  "per_arm": {
+    "iddbo_no_lid": {
+      "residual_definition": "residual = prediction - observation, log10 space",
+      "n": 27,
+      "rmse": 0.6566134319786997,
+      "mean_bias": -0.5472148470742629,
+      "median_signed_error": -0.6938365594804676,
+      "medae": 0.6938365594804676,
+      "proportion_positive": 0.14814814814814814,
+      "proportion_zero": 0.0,
+      "proportion_negative": 0.8518518518518519
+    },
+    "mdn": {
+      "residual_definition": "residual = prediction - observation, log10 space",
+      "n": 27,
+      "rmse": 0.6862698920960117,
+      "mean_bias": -0.5697889291601947,
+      "median_signed_error": -0.6925066189229878,
+      "medae": 0.6925066189229878,
+      "proportion_positive": 0.07407407407407407,
+      "proportion_zero": 0.0,
+      "proportion_negative": 0.9259259259259259
+    }
+  }
+}

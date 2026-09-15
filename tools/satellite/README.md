@@ -32,4 +32,3 @@ packages already cover them:
 - `run_satellite_matchup_qc_sweep.py`
 - `run_satellite_inference.py`
 
-Those archived entrypoints now live under `docs/archive/scripts/legacy/`.

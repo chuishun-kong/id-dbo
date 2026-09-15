@@ -125,11 +125,13 @@ baselines:
   nlls:
     n_starts: 20
     method: "trf"
+    # Parallelism across samples only; per-sample seeds keep results
+    # bitwise-identical to sequential execution (Batch A2.5 certification).
+    n_jobs: 10
 
 # Performance targets (calibrated against L1-MDN lake-holdout baselines)
 # MDN baseline: R2=0.365±0.127, RMSE=0.402±0.045 (5-seed mean±std); stratified: l3_vs_l1_stratified_comparison.json
 # L3 NLLS baseline: R2=-0.59 (complete failure, serves as motivation not target)
-# Full beat-this table and pre-registration: docs/plans/archive/L3v2诊断到设计决策.md Section 5
 beat_this:
   # Primary target: beat best data-driven baseline (MDN/SVR)
   primary_anchor: "L1_MDN"
@@ -161,7 +163,6 @@ evaluation:
   confidence_level: 0.95
 
 # Phase 4 first step: L_data only then L_spec then L_id (single fold)
-# See docs/plans/archive/phase4_design_answers.md
 phase4_first_step:
   hidden_dims: [64, 64]
   lambda_prior: 0.0           # optional; keep 0 for pure L_data step
@@ -170,7 +171,6 @@ phase4_first_step:
   lambda_id_start: 0.01       # L_id weight when first enabled (log(kappa) form)
 
 # Phase 4 defaults (post–Checklist 1/2: unified L_id, no concentration stratification)
-# See docs/plans/archive/m3_5_dof_decision.md §3–§4
 phase4:
   dof_config: "full_5_unified_lid"   # default: unified lambda_id for all samples
   # Concentration-adaptive L_id: E2 ablation only (not default)

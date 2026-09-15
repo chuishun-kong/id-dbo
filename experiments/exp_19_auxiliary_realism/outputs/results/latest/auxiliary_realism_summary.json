@@ -1,0 +1,50 @@
+{
+  "protocol": "Protocol-S pooled 5-repeat lake-holdout test predictions",
+  "repeat_overlap_note": "Samples may appear more than once because the five grouped lake-holdout repeats use independent held-out lake draws with partial overlap.",
+  "target_note": {
+    "chl": "Predicted Chl is compared against GLORIA laboratory Chl-a.",
+    "tsm": "Predicted TSM is compared against GLORIA laboratory TSS as the closest available particulate-matter proxy."
+  },
+  "n_prediction_rows": 1973,
+  "n_unique_samples": 1429,
+  "targets": {
+    "chl": {
+      "target_label": "Chl-a",
+      "unit": "ug L^-1",
+      "n_pooled": 1486,
+      "n_unique_samples": 1052,
+      "n_folds_present": 5,
+      "observed_median": 13.9,
+      "predicted_median": 0.14375821501016617,
+      "median_pred_over_obs": 0.00793017199434639,
+      "pearson_linear": 0.06354810368317731,
+      "spearman_linear": 0.36727410559183377,
+      "rmse_linear": 53548.51930996146,
+      "r2_linear": -71990.1311862573,
+      "n_log": 1486,
+      "pearson_log": 0.31134329617998574,
+      "spearman_log": 0.36727410559183377,
+      "rmse_log": 2.2693317635512398,
+      "r2_log": -10.039332460175872
+    },
+    "tsm": {
+      "target_label": "TSS proxy for modeled TSM",
+      "unit": "g m^-3",
+      "n_pooled": 1684,
+      "n_unique_samples": 1198,
+      "n_folds_present": 5,
+      "observed_median": 9.333333334,
+      "predicted_median": 9.258946895599365,
+      "median_pred_over_obs": 1.08565160381018,
+      "pearson_linear": 0.5802802415651321,
+      "spearman_linear": 0.7604347859642988,
+      "rmse_linear": 36.188319771814605,
+      "r2_linear": 0.12124871062478049,
+      "n_log": 1682,
+      "pearson_log": 0.7670057625572059,
+      "spearman_log": 0.7595929224949618,
+      "rmse_log": 0.37888649882211356,
+      "r2_log": 0.5614443497124244
+    }
+  }
+}

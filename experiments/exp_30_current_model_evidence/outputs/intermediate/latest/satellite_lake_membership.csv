@@ -1,0 +1,5 @@
+lake_id,n_matchups,fold0,fold1,fold2,fold3,fold4
+Burrinjuck Dam,6,test,train,test,test,train
+High Rock Lake,2,val,train,train,train,train
+Lake Pamamaroo,3,train,val,test,train,test
+Lake Peipsi,16,train,val,val,val,train

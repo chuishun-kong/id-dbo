@@ -1,0 +1,19 @@
+{
+  "diagnostic_domain": "exp_03 fold-0 NLLS-converged diagnostic cohort",
+  "n_valid": 342,
+  "upstream_sample_manifest_sha256": "0844a85390bf36a374a8d310ff3e962100012ae080687b8e37a790feb44fc875",
+  "aCDOM_eta_J_u_global_mean": -0.23992761820645991,
+  "aCDOM_eta_J_u_global_abs_mean": 0.32007079563344387,
+  "aCDOM_eta_J_u_whitened_global_mean": -0.17870235854577118,
+  "aCDOM_eta_J_u_whitened_global_abs_mean": 0.3162777375449568,
+  "positive_column_scaling_invariance_max_abs_difference": 5.551115123125783e-16,
+  "weak_direction_sign_convention": "aCDOM component nonnegative; first nonzero component positive only if aCDOM is exactly zero",
+  "aggregate_gram_weakest_eigenvalue": 141.48350708918974,
+  "aggregate_gram_weak_direction": {
+    "aCDOM_440": 0.1764563132317371,
+    "Chl": 0.3919308316081693,
+    "TSM": 0.07254131638307265,
+    "S_CDOM": 0.4835160490316839,
+    "eta": 0.7590806152852236
+  }
+}

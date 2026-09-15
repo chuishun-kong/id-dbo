@@ -1,0 +1,74 @@
+{
+  "experiment": "E6_ensemble",
+  "description": "Deep Ensemble ID-DBO-lite regressors for E6 UQ",
+  "metadata": {
+    "split_scheme": "nested_train_cal_test",
+    "group_assignment": "kmeans_fit_on_cal_predict_on_test",
+    "ensemble_members_per_fold": 5,
+    "n_folds": 5,
+    "training_device": "cpu",
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "max_epochs": 300,
+    "patience": 30
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "n_train": 1838,
+      "n_cal": 502,
+      "n_test": 342,
+      "R2": 0.5158366652618529,
+      "RMSE": 0.369972288608551,
+      "MAE": 0.2650144696235657,
+      "Bias": 0.007475537713617086,
+      "member_best_train_loss_mean": 0.1413723305799067
+    },
+    {
+      "fold": 1,
+      "n_train": 1735,
+      "n_cal": 601,
+      "n_test": 346,
+      "R2": 0.3362115158656763,
+      "RMSE": 0.4923662841320038,
+      "MAE": 0.34571629762649536,
+      "Bias": 0.033507090061903,
+      "member_best_train_loss_mean": 0.12222027203866412
+    },
+    {
+      "fold": 2,
+      "n_train": 1765,
+      "n_cal": 407,
+      "n_test": 510,
+      "R2": 0.383032503217803,
+      "RMSE": 0.4179973006248474,
+      "MAE": 0.286365270614624,
+      "Bias": 0.0775139108300209,
+      "member_best_train_loss_mean": 0.08949350991419383
+    },
+    {
+      "fold": 3,
+      "n_train": 1890,
+      "n_cal": 313,
+      "n_test": 479,
+      "R2": 0.35551672133976997,
+      "RMSE": 0.3421209156513214,
+      "MAE": 0.2663419544696808,
+      "Bias": 0.007195908576250076,
+      "member_best_train_loss_mean": 0.1429472018033266
+    },
+    {
+      "fold": 4,
+      "n_train": 1903,
+      "n_cal": 483,
+      "n_test": 296,
+      "R2": 0.5530947893976847,
+      "RMSE": 0.30488377809524536,
+      "MAE": 0.22954125702381134,
+      "Bias": -0.07039880752563477,
+      "member_best_train_loss_mean": 0.10417650118470193
+    }
+  ],
+  "ensemble_size": 5
+}

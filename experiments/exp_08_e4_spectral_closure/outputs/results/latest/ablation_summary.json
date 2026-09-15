@@ -1,0 +1,17 @@
+[
+  {
+    "config": "A_NoPhysics",
+    "RMSE_mean": 0.3857921600341797,
+    "R2_mean": 0.4248798370361328
+  },
+  {
+    "config": "B_AbsMSE",
+    "RMSE_mean": 0.3860467731952667,
+    "R2_mean": 0.4240774750709534
+  },
+  {
+    "config": "C_sigma_weighted",
+    "RMSE_mean": 0.3802939236164093,
+    "R2_mean": 0.44052213430404663
+  }
+]

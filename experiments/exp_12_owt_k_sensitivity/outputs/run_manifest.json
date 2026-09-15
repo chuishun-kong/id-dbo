@@ -1,0 +1,110 @@
+{
+  "experiment_id": "exp_12_owt_k_sensitivity",
+  "generated_utc": "2026-03-21T08:27:17+00:00",
+  "config_path": "experiments/exp_12_owt_k_sensitivity/config/config_exp_12_owt_k_sensitivity.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_12_owt_k_sensitivity",
+    "title": "OWT K sensitivity and selection support",
+    "paper_refs": {
+      "supplementary": [
+        "OWT cluster centers",
+        "OWT K sensitivity"
+      ],
+      "figures": [
+        "fig_s03_owt_k_selection.png"
+      ],
+      "tables": [
+        "tab:owt_k_sensitivity"
+      ]
+    },
+    "depends_on": [
+      "exp_01_data_gloria_prep"
+    ],
+    "dataset": {
+      "name": "Repeat-0 training split OWT selection diagnostics"
+    },
+    "model": {
+      "family": "sensitivity_analysis",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.posthoc:run_exp_12_owt_k_sensitivity"
+    },
+    "parameters": {
+      "candidate_k": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "selected_k": 4
+    },
+    "input_contract": {
+      "required_paths": [
+        "configs/default.yaml",
+        "data/processed/gloria_v1/rrs_bands_s2a.npy",
+        "data/processed/gloria_v1/y_log_acdom.npy",
+        "splits/lake_holdout_nested"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/owt_selection.json",
+        "outputs/results/latest/owt_k_sensitivity.json",
+        "outputs/intermediate/latest/owt_k_sensitivity.csv"
+      ]
+    },
+    "figure_specs": [
+      {
+        "figure_type": "owt_k_selection",
+        "builder": "owt_k_selection",
+        "output_name": "fig_s03_owt_k_selection.png",
+        "style_profile": "double_column",
+        "inputs": [
+          "outputs/results/latest/owt_selection.json",
+          "outputs/intermediate/latest/owt_k_sensitivity.csv"
+        ]
+      }
+    ],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/owt_selection.json",
+        "outputs/results/latest/owt_k_sensitivity.json",
+        "outputs/intermediate/latest/owt_k_sensitivity.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_12_owt_k_sensitivity/outputs/results/owt_selection_20260321.json",
+      "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_selection.json",
+      "experiments/exp_12_owt_k_sensitivity/outputs/results/owt_k_sensitivity_20260321.json",
+      "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_k_sensitivity.json",
+      "experiments/exp_12_owt_k_sensitivity/outputs/intermediate/owt_k_sensitivity_20260321.csv",
+      "experiments/exp_12_owt_k_sensitivity/outputs/intermediate/latest/owt_k_sensitivity.csv"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "k4_present",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "unsupervised_k_count",
+          "observed": 5,
+          "expected": 5,
+          "difference": 0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

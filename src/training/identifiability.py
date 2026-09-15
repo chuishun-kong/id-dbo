@@ -16,6 +16,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from src.physics.parameter_coordinates import ParameterCoordinateContract
+
 
 class IdentifiabilityRegularizer(nn.Module):
     """Soft-barrier identifiability regularization based on Jacobian condition number.
@@ -49,6 +51,12 @@ class IdentifiabilityRegularizer(nn.Module):
     ) -> torch.Tensor:
         """Whiten Jacobian matrix for condition number computation.
 
+        Legacy compatibility only (Batch A3.2): this path applies a second
+        parameter-column scaling on top of physical coordinates. Active
+        runners, the trainer, and evaluation must use
+        ``compute_normalized_jacobian_batch`` + ``whiten_normalized_jacobian``
+        instead. Retained for archived phase scripts and their unit tests.
+
         J_tilde = diag(1/sigma_obs) @ J @ diag(theta_scale)
 
         Parameters
@@ -69,6 +77,22 @@ class IdentifiabilityRegularizer(nn.Module):
         J_whitened = J_scaled * theta_scale.unsqueeze(0).unsqueeze(0)  # (B, N_bands, N_params)
 
         return J_whitened
+
+    def whiten_normalized_jacobian(
+        self,
+        J_u: torch.Tensor,
+        sigma_obs: torch.Tensor,
+    ) -> torch.Tensor:
+        """Apply observation row whitening to an already normalized ``J_u``.
+
+        No parameter-column scale is accepted here, which prevents the legacy
+        ``theta_scale`` from being applied a second time.
+        """
+        if sigma_obs.ndim != 1 or sigma_obs.shape[0] != J_u.shape[1]:
+            raise ValueError("sigma_obs must have one value per Jacobian row")
+        if not torch.all(torch.isfinite(sigma_obs)) or torch.any(sigma_obs <= 0):
+            raise ValueError("sigma_obs must be finite and strictly positive")
+        return J_u / sigma_obs.unsqueeze(0).unsqueeze(-1)
 
     def compute_condition_number(self, J: torch.Tensor) -> torch.Tensor:
         """Compute condition number from SVD of Jacobian.
@@ -124,6 +148,10 @@ class IdentifiabilityRegularizer(nn.Module):
     ) -> dict:
         """Compute identifiability regularization loss.
 
+        Legacy compatibility only (Batch A3.2): consumes a physical Jacobian
+        plus ``theta_scale``. Active training and evaluation use
+        ``forward_normalized`` with a contract-normalized ``J_u``.
+
         Parameters
         ----------
         J : (B, N_bands, N_params) Jacobian matrix (B may be subsampled, e.g. n_id)
@@ -162,12 +190,50 @@ class IdentifiabilityRegularizer(nn.Module):
             "angle_penalty": angle_penalty.detach(),
         }
 
+    def forward_normalized(
+        self,
+        J_u: torch.Tensor,
+        sigma_obs: torch.Tensor,
+    ) -> dict:
+        """Compute ``L_id`` from corrected dimensionless-coordinate Jacobians."""
+        J_u_whitened = self.whiten_normalized_jacobian(J_u, sigma_obs)
+        kappa = self.compute_condition_number(J_u_whitened)
+
+        if self.loss_form == "log_kappa":
+            loss = self.lambda_id * torch.log(kappa + self.eps_svd).mean()
+            barrier_weight = torch.ones_like(kappa)
+            angle_penalty = torch.ones_like(kappa)
+        elif self.loss_form == "log_kappa_ref":
+            loss = self.lambda_id * torch.log(
+                kappa / self.kappa_ref + self.eps_svd
+            ).mean()
+            barrier_weight = torch.ones_like(kappa)
+            angle_penalty = torch.ones_like(kappa)
+        else:
+            barrier_weight = F.softplus(kappa - self.kappa_low) / (
+                self.kappa_low + 1e-10
+            )
+            angle_penalty = self.compute_column_angles(J_u_whitened)
+            loss = self.lambda_id * (barrier_weight * angle_penalty).mean()
+
+        return {
+            "loss": loss,
+            "kappa": kappa.detach(),
+            "barrier_weight": barrier_weight.detach(),
+            "angle_penalty": angle_penalty.detach(),
+        }
+
 
 def compute_jacobian_batch(
     model: nn.Module,
     theta: torch.Tensor,
 ) -> torch.Tensor:
     """Compute Jacobian dRrs/dtheta for a batch of parameters.
+
+    Legacy compatibility only (Batch A3.2): returns the physical-coordinate
+    Jacobian; callers used to apply a second hard-coded ``theta_scale`` column
+    scaling on top. Active code must use ``compute_normalized_jacobian_batch``
+    with a ``ParameterCoordinateContract`` instead.
 
     Uses torch.autograd.functional.jacobian with vectorized mode.
 
@@ -203,3 +269,30 @@ def compute_jacobian_batch(
         J[:, j, :] = grads
 
     return J
+
+
+def compute_normalized_jacobian_batch(
+    model: nn.Module,
+    physical: torch.Tensor,
+    contract: ParameterCoordinateContract,
+) -> torch.Tensor:
+    """Compute graph-preserving ``J_u`` for a batch of physical states.
+
+    The input is intentionally not detached: ``create_graph=True`` retains the
+    path from the encoder through the physical state, the analytic ``dp/du``
+    factor, and the identifiability loss.
+    """
+    if physical.ndim != 2 or physical.shape[1] != 5:
+        raise ValueError("physical must have shape (batch, 5)")
+    rrs = model(physical)["Rrs"]
+    rows = []
+    for band in range(rrs.shape[1]):
+        grad = torch.autograd.grad(
+            rrs[:, band].sum(),
+            physical,
+            create_graph=True,
+            retain_graph=True,
+        )[0]
+        rows.append(grad)
+    J_p = torch.stack(rows, dim=1)
+    return J_p * contract.dp_du_torch(physical).unsqueeze(1)

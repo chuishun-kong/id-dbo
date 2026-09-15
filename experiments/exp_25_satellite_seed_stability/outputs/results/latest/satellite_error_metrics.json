@@ -1,0 +1,29 @@
+{
+  "source": "exp_25 grand_ensemble_paired_predictions.csv (10 seeds x 5 folds grand ensemble)",
+  "space": "log10",
+  "residual_definition": "prediction - observation",
+  "per_arm": {
+    "iddbo_no_lid": {
+      "residual_definition": "residual = prediction - observation, log10 space",
+      "n": 27,
+      "rmse": 0.6303591601615228,
+      "mean_bias": -0.5367441739211076,
+      "median_signed_error": -0.6589493837714585,
+      "medae": 0.6589493837714585,
+      "proportion_positive": 0.1111111111111111,
+      "proportion_zero": 0.0,
+      "proportion_negative": 0.8888888888888888
+    },
+    "mdn": {
+      "residual_definition": "residual = prediction - observation, log10 space",
+      "n": 27,
+      "rmse": 0.7353287618916016,
+      "mean_bias": -0.6411249188688103,
+      "median_signed_error": -0.7817310614645872,
+      "medae": 0.7817310614645872,
+      "proportion_positive": 0.0,
+      "proportion_zero": 0.0,
+      "proportion_negative": 1.0
+    }
+  }
+}

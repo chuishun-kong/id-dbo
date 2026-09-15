@@ -1,0 +1,59 @@
+{
+  "experiment_id": "exp_15_satellite_catalog_queue",
+  "title": "Satellite catalog queue and download planning",
+  "generated_utc": "2026-03-21T08:27:35+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_15_satellite_catalog_queue/config/config_exp_15_satellite_catalog_queue.yaml",
+  "runner": "src.experiment_system.runners.satellite:run_exp_15_satellite_catalog_queue",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "pending",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "plan_requests_positive",
+        "observed": 2518,
+        "expected": 2518,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/catalog_queue_counts_20260320.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/catalog_queue_counts_20260321.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/catalog_queue_counts.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_download_manifest.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_download_queue.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_download_requests.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_unresolved_requests.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_download_manifest_20260320.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_download_manifest_20260321.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_download_queue_20260320.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_download_queue_20260321.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_download_requests_20260320.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_download_requests_20260321.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_unresolved_requests_20260320.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/satellite_unresolved_requests_20260321.csv",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/latest/satellite_download_execution_summary.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/latest/satellite_download_plan_summary.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/latest/satellite_download_queue_summary.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/satellite_download_execution_summary_20260320.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/satellite_download_execution_summary_20260321.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/satellite_download_plan_summary_20260320.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/satellite_download_plan_summary_20260321.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/satellite_download_queue_summary_20260320.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/manifests/satellite_download_queue_summary_20260321.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/results/catalog_queue_summary_20260320.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/results/catalog_queue_summary_20260321.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/results/latest/catalog_queue_summary.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/run_manifest.json",
+    "experiments/exp_15_satellite_catalog_queue/outputs/status.json"
+  ]
+}

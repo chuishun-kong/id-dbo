@@ -1,0 +1,91 @@
+{
+  "diagnostic_domain": "fold-0 certified NLLS-converged diagnostic cohort",
+  "n_fold0_total": 342,
+  "n_nlls_converged": 342,
+  "n_valid": 342,
+  "sample_manifest_sha256": "0844a85390bf36a374a8d310ff3e962100012ae080687b8e37a790feb44fc875",
+  "state_source": {
+    "n_total": 342,
+    "n_solver_converged": 342,
+    "solver_success_rate": 1.0,
+    "n_state_available": 342,
+    "n_formal_valid": 342,
+    "n_selected_from_failed_start_in_formal_cohort": 0,
+    "formal_valid_definition": "solver_converged (at least one start with result.success=True, finite theta/cost/optimality, theta within declared bounds) and aCDOM_440 > 0",
+    "nlls_objective": "unweighted_Rrs_NLLS_state_source",
+    "solver_settings": {
+      "method": "trf",
+      "n_starts": 20,
+      "max_nfev": 500,
+      "ftol": 1e-08,
+      "xtol": 1e-08,
+      "n_jobs": 10,
+      "parallelism_note": "n_jobs only parallelizes across samples; each sample result depends solely on its global-index seed and is bitwise-identical to sequential execution"
+    },
+    "seed_policy": "seed = 42 + global_row_index (subset/order invariant)"
+  },
+  "J_u_kappa_median": 573.6854588203028,
+  "J_u_whitened_kappa_median": 417.08929717346325,
+  "per_sample_r99": {
+    "frequency": {
+      "1": 39,
+      "2": 303,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "proportion": {
+      "1": 0.11403508771929824,
+      "2": 0.8859649122807017,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "median": 2.0,
+    "q25": 2.0,
+    "q75": 2.0,
+    "iqr": 0.0
+  },
+  "mean_normalized_per_sample_energy": [
+    0.95318593727111,
+    0.045619433473052584,
+    0.0009956611854731296,
+    0.00019402663961846312,
+    4.94143074613228e-06
+  ],
+  "aggregate_gram_r99": 2,
+  "aggregate_gram_normalized_energy": [
+    0.9502892994456739,
+    0.0456776901062127,
+    0.002809800406770939,
+    0.0009931062541560414,
+    0.00023010378718644385
+  ],
+  "normalization_box_audit": {
+    "n_states": 342,
+    "n_outside_box": 0,
+    "outside_fraction": 0.0,
+    "outside_by_parameter": {
+      "a_CDOM_440": 0,
+      "Chl": 0,
+      "TSM": 0,
+      "S_CDOM": 0,
+      "eta": 0
+    },
+    "u_min_observed": [
+      0.0,
+      3.001438301266913e-17,
+      8.957997308223247e-10,
+      1.1564823173178712e-16,
+      7.440110296107781e-37
+    ],
+    "u_max_observed": [
+      0.9097382113241629,
+      1.0,
+      1.0,
+      0.9999999999999998,
+      0.9999999999999998
+    ],
+    "clipped": false
+  }
+}

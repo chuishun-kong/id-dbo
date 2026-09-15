@@ -1,0 +1,43 @@
+experiment_id: exp_24_nonlinear_compensation_profile
+title: Finite-perturbation nonlinear compensation profile (Batch B5)
+paper_refs:
+  main_sections:
+  - sec:results:diagnosis
+  - sec:discussion
+  tables: []
+depends_on:
+- exp_20_j3_allqc_diagnostics
+dataset:
+  name: exp_20 frozen all-QC NLLS reference states (2682 samples)
+model:
+  family: jacobian_diagnosis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.compensation:run_exp_24_nonlinear_compensation_profile
+parameters:
+  profile_type: finite-perturbation compensation profile (aCDOM multiplicative
+    grid, eta-only bounded re-optimization, observation-whitened spectral misfit)
+  acdom_grid_multiplicative: [0.50, 0.67, 0.80, 1.00, 1.25, 1.50, 2.00]
+  preregistration: config/b5_compensation_preregistration.yaml
+  training_performed: false
+input_contract:
+  required_paths:
+  - experiments/exp_24_nonlinear_compensation_profile/config/b5_compensation_preregistration.yaml
+  - experiments/exp_24_nonlinear_compensation_profile/config/b5_1_optimizer_status_addendum.yaml
+  - experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/theta_nlls_allqc.npy
+  - experiments/exp_20_j3_allqc_diagnostics/outputs/intermediate/latest/sample_manifest.csv
+  - experiments/exp_20_j3_allqc_diagnostics/outputs/manifests/latest/coordinate_contract.json
+  - data/processed/gloria_v1/lake_ids.npy
+  - data/processed/gloria_v1/noise/sigma_instrument.npy
+  - configs/default.yaml
+output_contract:
+  required_files: &b5_compensation_outputs
+  - outputs/results/latest/nonlinear_compensation_summary.json
+  - outputs/intermediate/latest/nonlinear_compensation_profiles.csv
+  - outputs/intermediate/latest/bin_profile_summary.csv
+  - outputs/manifests/latest/b5_compensation_preregistration.json
+  - outputs/manifests/latest/b5_1_optimizer_status_addendum.json
+  - outputs/manifests/latest/compensation_provenance.json
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *b5_compensation_outputs

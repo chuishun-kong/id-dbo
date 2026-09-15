@@ -1,0 +1,157 @@
+{
+  "experiment_id": "exp_01_data_gloria_prep",
+  "generated_utc": "2026-04-02T08:42:05+00:00",
+  "config_path": "experiments/exp_01_data_gloria_prep/config/config_exp_01_data_gloria_prep.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_01_data_gloria_prep",
+    "title": "GLORIA preprocessing and dataset packaging",
+    "paper_refs": {
+      "main_sections": [
+        "sec:data",
+        "sec:methods"
+      ],
+      "figures": [
+        "fig_01_study_area_overview.png",
+        "fig_02_data_distribution.png",
+        "fig_03_iddbo_framework.png"
+      ],
+      "supplementary": [
+        "repeated lake-holdout split",
+        "OWT cluster centers"
+      ]
+    },
+    "depends_on": [],
+    "dataset": {
+      "name": "GLORIA v1 Sentinel-2A 7-band processed dataset"
+    },
+    "model": {
+      "family": "data_preparation",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.data_core:run_exp_01_data_gloria_prep"
+    },
+    "parameters": {
+      "split_protocol": "repeated_grouped_lake_holdout",
+      "repeat_seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "spectral_bands": 7
+    },
+    "input_contract": {
+      "required_paths": [
+        "data/processed/gloria_v1/samples.csv",
+        "data/processed/gloria_v1/rrs_bands_s2a.npy",
+        "data/processed/gloria_v1/y_log_acdom.npy",
+        "splits/lake_holdout/lake_holdout_fold0_train.npy"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/dataset_package.json",
+        "outputs/results/latest/dataset_package.csv",
+        "outputs/intermediate/latest/samples_geo.csv",
+        "outputs/intermediate/latest/acdom_distribution.csv",
+        "outputs/intermediate/latest/acdom_histogram.csv",
+        "outputs/intermediate/latest/owt_mean_spectra.csv"
+      ]
+    },
+    "figure_specs": [
+      {
+        "figure_type": "study_area_overview",
+        "builder": "study_area_overview",
+        "output_name": "fig_01_study_area_overview.png",
+        "style_profile": "double_column",
+        "inputs": [
+          "outputs/intermediate/latest/samples_geo.csv",
+          "outputs/results/latest/dataset_package.csv"
+        ]
+      },
+      {
+        "figure_type": "data_distribution",
+        "builder": "data_distribution",
+        "output_name": "fig_02_data_distribution.png",
+        "style_profile": "double_column",
+        "inputs": [
+          "outputs/intermediate/latest/acdom_distribution.csv",
+          "outputs/intermediate/latest/owt_mean_spectra.csv"
+        ]
+      },
+      {
+        "figure_type": "framework",
+        "builder": "framework_diagram",
+        "output_name": "fig_03_iddbo_framework.png",
+        "style_profile": "double_column",
+        "inputs": []
+      }
+    ],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/dataset_package.json",
+        "outputs/results/latest/dataset_package.csv",
+        "outputs/intermediate/latest/samples_geo.csv",
+        "outputs/intermediate/latest/acdom_distribution.csv",
+        "outputs/intermediate/latest/acdom_histogram.csv",
+        "outputs/intermediate/latest/owt_mean_spectra.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/samples_geo_20260402.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/samples_geo.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/acdom_distribution_20260402.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/acdom_distribution.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/acdom_histogram_20260402.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/acdom_histogram.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/owt_mean_spectra_20260402.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/owt_mean_spectra.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/results/dataset_package_20260402.json",
+      "experiments/exp_01_data_gloria_prep/outputs/results/latest/dataset_package.json",
+      "experiments/exp_01_data_gloria_prep/outputs/results/dataset_package_20260402.csv",
+      "experiments/exp_01_data_gloria_prep/outputs/results/latest/dataset_package.csv"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "sample_count_matches_rrs",
+          "observed": 2682.0,
+          "expected": 2682.0,
+          "difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        {
+          "label": "sample_count_matches_targets",
+          "observed": 2682.0,
+          "expected": 2682.0,
+          "difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        {
+          "label": "train_indices_in_bounds",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "all_owt_clusters_present",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

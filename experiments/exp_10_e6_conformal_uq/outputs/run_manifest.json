@@ -1,0 +1,185 @@
+{
+  "experiment_id": "exp_10_e6_conformal_uq",
+  "generated_utc": "2026-03-21T08:24:00+00:00",
+  "config_path": "experiments/exp_10_e6_conformal_uq/config/config_exp_10_e6_conformal_uq.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_10_e6_conformal_uq",
+    "title": "E6 conformal uncertainty quantification",
+    "paper_refs": {
+      "main_sections": [
+        "sec:results:uq"
+      ],
+      "figures": [
+        "fig_09_conformal_calibration.png"
+      ],
+      "supplementary": [
+        "E6 conformal-UQ details"
+      ]
+    },
+    "depends_on": [],
+    "dataset": {
+      "name": "5-repeat deep-ensemble conformal calibration benchmark"
+    },
+    "model": {
+      "family": "uncertainty_quantification",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.benchmarks:run_exp_10_e6_conformal_uq"
+    },
+    "parameters": {
+      "repeats": 5,
+      "ensemble_members_per_repeat": 5,
+      "calibration_mode": "mondrian_by_owt"
+    },
+    "input_contract": {
+      "required_paths": [
+        "data/processed/gloria_v1/rrs_bands_s2a.npy",
+        "data/processed/gloria_v1/y_log_acdom.npy",
+        "data/processed/gloria_v1/noise/sigma_instrument.npy",
+        "splits/lake_holdout_nested"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/manifests/latest/uq/conformal_metrics.json",
+        "outputs/manifests/latest/uq/ensemble_metrics.json",
+        "outputs/checkpoints/latest/uq_ensemble",
+        "outputs/results/latest/uq_summary.json",
+        "outputs/results/latest/ensemble_summary.json",
+        "outputs/intermediate/latest/reliability_curve.csv",
+        "outputs/intermediate/latest/coverage_by_owt.csv",
+        "outputs/intermediate/latest/width_vs_kappa.csv"
+      ]
+    },
+    "figure_specs": [
+      {
+        "figure_type": "conformal_calibration",
+        "builder": "conformal_calibration",
+        "output_name": "fig_09_conformal_calibration.png",
+        "style_profile": "single_column",
+        "inputs": [
+          "outputs/intermediate/latest/reliability_curve.csv"
+        ]
+      }
+    ],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/manifests/latest/uq/conformal_metrics.json",
+        "outputs/manifests/latest/uq/ensemble_metrics.json",
+        "outputs/checkpoints/latest/uq_ensemble",
+        "outputs/results/latest/uq_summary.json",
+        "outputs/results/latest/ensemble_summary.json",
+        "outputs/intermediate/latest/reliability_curve.csv",
+        "outputs/intermediate/latest/coverage_by_owt.csv",
+        "outputs/intermediate/latest/width_vs_kappa.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold0_member0/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold0_member0/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold0_member1/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold0_member1/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold0_member2/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold0_member2/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold0_member3/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold0_member3/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold0_member4/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold0_member4/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold1_member0/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold1_member0/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold1_member1/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold1_member1/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold1_member2/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold1_member2/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold1_member3/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold1_member3/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold1_member4/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold1_member4/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold2_member0/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold2_member0/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold2_member1/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold2_member1/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold2_member2/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold2_member2/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold2_member3/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold2_member3/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold2_member4/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold2_member4/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold3_member0/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold3_member0/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold3_member1/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold3_member1/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold3_member2/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold3_member2/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold3_member3/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold3_member3/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold3_member4/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold3_member4/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold4_member0/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold4_member0/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold4_member1/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold4_member1/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold4_member2/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold4_member2/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold4_member3/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold4_member3/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/uq_ensemble/fold4_member4/model_20260321.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/checkpoints/latest/uq_ensemble/fold4_member4/model.pt",
+      "experiments/exp_10_e6_conformal_uq/outputs/manifests/uq/conformal_metrics_20260321.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/manifests/latest/uq/conformal_metrics.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/manifests/uq/ensemble_metrics_20260321.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/manifests/latest/uq/ensemble_metrics.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/results/uq_summary_20260321.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/results/latest/uq_summary.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/results/ensemble_summary_20260321.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/results/latest/ensemble_summary.json",
+      "experiments/exp_10_e6_conformal_uq/outputs/intermediate/reliability_curve_20260321.csv",
+      "experiments/exp_10_e6_conformal_uq/outputs/intermediate/latest/reliability_curve.csv",
+      "experiments/exp_10_e6_conformal_uq/outputs/intermediate/coverage_by_owt_20260321.csv",
+      "experiments/exp_10_e6_conformal_uq/outputs/intermediate/latest/coverage_by_owt.csv",
+      "experiments/exp_10_e6_conformal_uq/outputs/intermediate/width_vs_kappa_20260321.csv",
+      "experiments/exp_10_e6_conformal_uq/outputs/intermediate/latest/width_vs_kappa.csv"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "fold_count",
+          "observed": 5,
+          "expected": 5,
+          "difference": 0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "summary_picp90_matches_fold_mean",
+          "observed": 0.9131436376260721,
+          "expected": 0.9131436376260721,
+          "difference": 0.0,
+          "tolerance": 1e-12,
+          "passed": true
+        },
+        {
+          "label": "summary_mpiw90_matches_fold_mean",
+          "observed": 2.01329639334824,
+          "expected": 2.01329639334824,
+          "difference": 0.0,
+          "tolerance": 1e-12,
+          "passed": true
+        },
+        {
+          "label": "width_vs_kappa_rows_match_fold0_test",
+          "observed": 342,
+          "expected": 342,
+          "difference": 0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

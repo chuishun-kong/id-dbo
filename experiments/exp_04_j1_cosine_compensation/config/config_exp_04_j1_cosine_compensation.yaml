@@ -8,7 +8,8 @@ paper_refs:
   - fig_04_identifiability_heatmap.png
   tables:
   - tab:diagnosis
-depends_on: []
+depends_on:
+- exp_03_j3_condition_number
 dataset:
   name: Fold-0 Jacobian cosine diagnostic domain
 model:
@@ -22,31 +23,36 @@ parameters:
   - 1.0-5.0
   - '>5.0'
   whitening: instrument_noise_weighted
+  jacobian_coordinate: normalized_u
+  upstream_fallback: forbidden
 input_contract:
   named_paths:
     fold0_theta_checkpoint: experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/theta_nlls_fold0.npy
     fold0_target_checkpoint: experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/y_acdom_fold0.npy
+    fold0_sample_ids_checkpoint: experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/sample_ids_fold0.npy
+    fold0_global_indices_checkpoint: experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/global_row_indices_fold0.npy
+    fold0_sample_manifest: experiments/exp_03_j3_condition_number/outputs/intermediate/latest/sample_manifest.csv
+    fold0_sample_provenance: experiments/exp_03_j3_condition_number/outputs/manifests/latest/sample_provenance.json
   required_paths:
   - configs/default.yaml
-  - data/processed/gloria_v1/rrs_bands_s2a.npy
-  - data/processed/gloria_v1/y_acdom.npy
   - data/processed/gloria_v1/noise/sigma_instrument.npy
-  - splits/lake_holdout/lake_holdout_fold0_test.npy
 output_contract:
   required_files: &id001
   - outputs/results/latest/cosine_compensation_summary.json
-  - outputs/intermediate/latest/cosine_matrix_raw.csv
-  - outputs/intermediate/latest/cosine_matrix_whitened.csv
-  - outputs/intermediate/latest/compensation_by_bin.csv
+  - outputs/intermediate/latest/cosine_matrix_raw_J_u.csv
+  - outputs/intermediate/latest/cosine_matrix_row_whitened_J_u.csv
+  - outputs/intermediate/latest/cosine_by_concentration.csv
+  - outputs/intermediate/latest/weak_singular_direction.csv
+  - outputs/manifests/latest/j1_diagnosis.json
 figure_specs:
 - figure_type: identifiability_heatmap
   builder: identifiability_heatmap
   output_name: fig_04_identifiability_heatmap.png
   style_profile: double_column
   inputs:
-  - outputs/intermediate/latest/cosine_matrix_raw.csv
-  - outputs/intermediate/latest/cosine_matrix_whitened.csv
-  - outputs/intermediate/latest/compensation_by_bin.csv
+  - outputs/intermediate/latest/cosine_matrix_raw_J_u.csv
+  - outputs/intermediate/latest/cosine_matrix_row_whitened_J_u.csv
+  - outputs/intermediate/latest/cosine_by_concentration.csv
 verification_plan:
   mode: full_run
   checks: *id001

@@ -1,0 +1,166 @@
+{
+  "experiment_id": "exp_04_j1_cosine_compensation",
+  "generated_utc": "2026-08-30T10:36:46+00:00",
+  "config_path": "experiments/exp_04_j1_cosine_compensation/config/config_exp_04_j1_cosine_compensation.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_04_j1_cosine_compensation",
+    "title": "J1 compensation-axis cosine diagnosis",
+    "paper_refs": {
+      "main_sections": [
+        "sec:results:diagnosis",
+        "sec:discussion"
+      ],
+      "figures": [
+        "fig_04_identifiability_heatmap.png"
+      ],
+      "tables": [
+        "tab:diagnosis"
+      ]
+    },
+    "depends_on": [
+      "exp_03_j3_condition_number"
+    ],
+    "dataset": {
+      "name": "Fold-0 Jacobian cosine diagnostic domain"
+    },
+    "model": {
+      "family": "jacobian_cosine_diagnosis",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.data_core:run_exp_04_j1_cosine_compensation"
+    },
+    "parameters": {
+      "concentration_bins": [
+        "<0.2",
+        "0.2-1.0",
+        "1.0-5.0",
+        ">5.0"
+      ],
+      "whitening": "instrument_noise_weighted",
+      "jacobian_coordinate": "normalized_u",
+      "upstream_fallback": "forbidden"
+    },
+    "input_contract": {
+      "named_paths": {
+        "fold0_theta_checkpoint": "experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/theta_nlls_fold0.npy",
+        "fold0_target_checkpoint": "experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/y_acdom_fold0.npy",
+        "fold0_sample_ids_checkpoint": "experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/sample_ids_fold0.npy",
+        "fold0_global_indices_checkpoint": "experiments/exp_03_j3_condition_number/outputs/checkpoints/latest/global_row_indices_fold0.npy",
+        "fold0_sample_manifest": "experiments/exp_03_j3_condition_number/outputs/intermediate/latest/sample_manifest.csv",
+        "fold0_sample_provenance": "experiments/exp_03_j3_condition_number/outputs/manifests/latest/sample_provenance.json"
+      },
+      "required_paths": [
+        "configs/default.yaml",
+        "data/processed/gloria_v1/noise/sigma_instrument.npy"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/cosine_compensation_summary.json",
+        "outputs/intermediate/latest/cosine_matrix_raw_J_u.csv",
+        "outputs/intermediate/latest/cosine_matrix_row_whitened_J_u.csv",
+        "outputs/intermediate/latest/cosine_by_concentration.csv",
+        "outputs/intermediate/latest/weak_singular_direction.csv",
+        "outputs/manifests/latest/j1_diagnosis.json"
+      ]
+    },
+    "figure_specs": [],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/cosine_compensation_summary.json",
+        "outputs/intermediate/latest/cosine_matrix_raw_J_u.csv",
+        "outputs/intermediate/latest/cosine_matrix_row_whitened_J_u.csv",
+        "outputs/intermediate/latest/cosine_by_concentration.csv",
+        "outputs/intermediate/latest/weak_singular_direction.csv",
+        "outputs/manifests/latest/j1_diagnosis.json"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_04_j1_cosine_compensation/outputs/results/cosine_compensation_summary_20260830T103646Z.json",
+      "experiments/exp_04_j1_cosine_compensation/outputs/results/latest/cosine_compensation_summary.json",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/cosine_matrix_raw_J_u_20260830T103646Z.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/cosine_matrix_raw_J_u.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/cosine_matrix_row_whitened_J_u_20260830T103646Z.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/cosine_matrix_row_whitened_J_u.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/cosine_by_concentration_20260830T103646Z.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/cosine_by_concentration.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/weak_singular_direction_20260830T103646Z.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/weak_singular_direction.csv",
+      "experiments/exp_04_j1_cosine_compensation/outputs/manifests/j1_diagnosis_20260830T103646Z.json",
+      "experiments/exp_04_j1_cosine_compensation/outputs/manifests/latest/j1_diagnosis.json"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "n_samples_positive",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "sample_order_and_ids_aligned",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "all_cosines_and_weak_vectors_finite",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "raw_diagonal_is_one",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "row_whitened_diagonal_is_one",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "positive_column_scaling_cosine_invariance",
+          "observed": 5.551115123125783e-16,
+          "expected": 0.0,
+          "difference": 5.551115123125783e-16,
+          "tolerance": 1e-10,
+          "passed": true
+        },
+        {
+          "label": "weak_direction_sign_convention",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "upstream_sample_manifest_hash_present",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

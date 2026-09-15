@@ -1,0 +1,47 @@
+{
+  "experiment_id": "exp_12_owt_k_sensitivity",
+  "title": "OWT K sensitivity and selection support",
+  "generated_utc": "2026-03-21T08:27:17+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_12_owt_k_sensitivity/config/config_exp_12_owt_k_sensitivity.yaml",
+  "runner": "src.experiment_system.runners.posthoc:run_exp_12_owt_k_sensitivity",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "k4_present",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "unsupervised_k_count",
+        "observed": 5,
+        "expected": 5,
+        "difference": 0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_12_owt_k_sensitivity/outputs/intermediate/latest/owt_k_sensitivity.csv",
+    "experiments/exp_12_owt_k_sensitivity/outputs/intermediate/owt_k_sensitivity_20260321.csv",
+    "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_k_sensitivity.json",
+    "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_selection.json",
+    "experiments/exp_12_owt_k_sensitivity/outputs/results/owt_k_sensitivity_20260321.json",
+    "experiments/exp_12_owt_k_sensitivity/outputs/results/owt_selection_20260321.json",
+    "experiments/exp_12_owt_k_sensitivity/outputs/run_manifest.json",
+    "experiments/exp_12_owt_k_sensitivity/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:45:55.993946+00:00"
+}

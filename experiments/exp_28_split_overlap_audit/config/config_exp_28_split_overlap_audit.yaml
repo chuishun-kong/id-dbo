@@ -1,0 +1,32 @@
+experiment_id: exp_28_split_overlap_audit
+title: current-link recompute of the ten pairwise test-lake Jaccard indices from the frozen nested splits (Batch C-R5)
+paper_refs:
+  main_sections:
+  - sec:methods:evaluation
+  tables: []
+depends_on:
+- exp_01_data_gloria_prep
+dataset:
+  name: frozen lake_holdout_nested test splits x current lake-ID mapping
+model:
+  family: revision_analysis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.revision_cr:run_exp_28_split_overlap_audit
+parameters:
+  manuscript_range_under_review: [0.053, 0.149]
+  notes: deterministic recompute; replaces archive-only provenance; if the
+    current chain disagrees, the recomputed values prevail in the manuscript.
+input_contract:
+  required_paths:
+  - data/processed/gloria_v1/lake_ids.npy
+  - splits/lake_holdout_nested
+output_contract:
+  required_files:
+  - outputs/intermediate/latest/pairwise_test_lake_jaccard.csv
+  - outputs/results/latest/split_overlap_summary.json
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks:
+  - outputs/intermediate/latest/pairwise_test_lake_jaccard.csv
+  - outputs/results/latest/split_overlap_summary.json

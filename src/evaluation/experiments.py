@@ -180,7 +180,23 @@ def _train_iddbo_variant(
     """
     from src.training.trainer import IDDBOTrainer
 
-    trainer = IDDBOTrainer(config, device=device)
+    # Batch A3.3: the trainer no longer reads configs/default.yaml implicitly,
+    # so this legacy caller loads the project config explicitly and passes the
+    # coordinate contract in.
+    coordinate_contract = None
+    if config.get("use_ident_reg", True):
+        import yaml
+
+        from src.physics.parameter_coordinates import ParameterCoordinateContract
+
+        default_cfg = yaml.safe_load(
+            (Path(__file__).resolve().parents[2] / "configs" / "default.yaml").read_text(
+                encoding="utf-8"
+            )
+        )
+        coordinate_contract = ParameterCoordinateContract.from_config(default_cfg)
+
+    trainer = IDDBOTrainer(config, device=device, coordinate_contract=coordinate_contract)
 
     # Build data loaders
     X_t = torch.tensor(X_train, dtype=torch.float32)
@@ -207,16 +223,20 @@ def _train_iddbo_variant(
         theta_val = enc_out["theta"].cpu().numpy()
         y_pred_val = np.log10(np.maximum(theta_val[:, 0], 1e-6))
 
-    # Compute kappa on val set
+    # Compute kappa on val set (canonical contract path, Batch A3.2)
     kappa_val = None
     if config.get("use_ident_reg", True):
-        from src.training.identifiability import compute_jacobian_batch, IdentifiabilityRegularizer
+        from src.training.identifiability import (
+            IdentifiabilityRegularizer,
+            compute_normalized_jacobian_batch,
+        )
+
         theta_t = torch.tensor(theta_val, dtype=torch.float32, device=device).requires_grad_(True)
-        J = compute_jacobian_batch(trainer.forward_model, theta_t)
-        sigma_obs = trainer.sigma_obs
-        theta_scale = trainer.theta_scale
+        J_u = compute_normalized_jacobian_batch(
+            trainer.forward_model, theta_t, trainer.coordinate_contract
+        )
         reg = IdentifiabilityRegularizer()
-        J_w = reg.whiten_jacobian(J, sigma_obs, theta_scale)
+        J_w = reg.whiten_normalized_jacobian(J_u, trainer.sigma_obs)
         kappa_val = reg.compute_condition_number(J_w).detach().cpu().numpy()
 
     return {

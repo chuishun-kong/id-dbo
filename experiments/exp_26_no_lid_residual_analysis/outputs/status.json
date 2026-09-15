@@ -1,0 +1,52 @@
+{
+  "experiment_id": "exp_26_no_lid_residual_analysis",
+  "title": "canonical residual analysis of the recommended no-Lid model from exp_06 per-sample predictions (Batch C-R3)",
+  "generated_utc": "2026-09-12T09:15:54+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_26_no_lid_residual_analysis/config/config_exp_26_no_lid_residual_analysis.yaml",
+  "runner": "src.experiment_system.runners.revision_cr:run_exp_26_no_lid_residual_analysis",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "input_hash_recorded",
+        "passed": true
+      },
+      {
+        "name": "arm_filter_no_lid_nonempty",
+        "passed": true
+      },
+      {
+        "name": "all_residuals_finite",
+        "passed": true
+      },
+      {
+        "name": "bin_labels_recomputed_consistent",
+        "passed": true,
+        "observed": 0
+      },
+      {
+        "name": "no_exp05_inputs_read",
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_26_no_lid_residual_analysis/outputs/intermediate/latest/no_lid_residuals.csv",
+    "experiments/exp_26_no_lid_residual_analysis/outputs/intermediate/no_lid_residuals_20260830T212218Z.csv",
+    "experiments/exp_26_no_lid_residual_analysis/outputs/intermediate/no_lid_residuals_20260912T091554Z.csv",
+    "experiments/exp_26_no_lid_residual_analysis/outputs/results/latest/no_lid_residual_summary.json",
+    "experiments/exp_26_no_lid_residual_analysis/outputs/results/no_lid_residual_summary_20260830T212218Z.json",
+    "experiments/exp_26_no_lid_residual_analysis/outputs/results/no_lid_residual_summary_20260912T091554Z.json",
+    "experiments/exp_26_no_lid_residual_analysis/outputs/run_manifest.json",
+    "experiments/exp_26_no_lid_residual_analysis/outputs/status.json"
+  ],
+  "verified_utc": "2026-09-12T17:12:03.572141+00:00"
+}

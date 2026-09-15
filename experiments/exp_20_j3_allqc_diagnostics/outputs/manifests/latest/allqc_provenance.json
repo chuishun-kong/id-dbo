@@ -1,0 +1,128 @@
+{
+  "git_head_at_run": "94442257a3cb6e149b5bde10ab67746fba3d5039",
+  "git_dirty": true,
+  "git_tracked_changed_files": [
+    "configs/default.yaml",
+    "experiment_log.md",
+    "experiments/exp_03_j3_condition_number/config/config_exp_03_j3_condition_number.yaml",
+    "experiments/exp_03_j3_condition_number/outputs/manifests/latest/j3_diagnosis.json",
+    "experiments/exp_03_j3_condition_number/outputs/results/latest/condition_number_summary.json",
+    "experiments/exp_03_j3_condition_number/outputs/run_manifest.json",
+    "experiments/exp_03_j3_condition_number/outputs/status.json",
+    "experiments/exp_04_j1_cosine_compensation/config/config_exp_04_j1_cosine_compensation.yaml",
+    "experiments/exp_04_j1_cosine_compensation/outputs/manifests/latest/j1_diagnosis.json",
+    "experiments/exp_04_j1_cosine_compensation/outputs/results/latest/cosine_compensation_summary.json",
+    "experiments/exp_04_j1_cosine_compensation/outputs/run_manifest.json",
+    "experiments/exp_04_j1_cosine_compensation/outputs/status.json",
+    "experiments/exp_05_e1_main_benchmark/outputs/status.json",
+    "src/experiment_system/producers/__init__.py",
+    "src/experiment_system/producers/jacobian_diagnostics.py",
+    "src/experiment_system/runners/__init__.py",
+    "src/experiment_system/runners/base.py",
+    "src/experiment_system/runners/benchmarks.py",
+    "src/experiment_system/runners/data_core.py",
+    "src/experiment_system/runtime.py",
+    "src/models/nlls_physics.py",
+    "src/training/identifiability.py",
+    "src/training/trainer.py",
+    "tests/test_experiment_system.py"
+  ],
+  "uncommitted_source_notice": "This run was generated from uncommitted source changes on top of the submission-baseline HEAD; hashes below identify the exact files.",
+  "run_tag": "20260830T103702Z",
+  "generated_utc": "2026-08-30T10:37:02+00:00",
+  "files": {
+    "configs/default.yaml": {
+      "sha256": "f314712074c90b03f6bab2930f3da0717b8c0b5fb3970ada869dd9da0970b9bb",
+      "size_bytes": 6394
+    },
+    "data/processed/gloria_v1/rrs_bands_s2a.npy": {
+      "sha256": "29089918df0e2bae36b41a59fe1b2ce3a4229f6a0eea818347875a8ba9f3f60b",
+      "size_bytes": 150320
+    },
+    "data/processed/gloria_v1/y_acdom.npy": {
+      "sha256": "9c5140682cce6b0a89781eee3e1bbd7b81801ea3a9dc96d2fb221d5c2a14b532",
+      "size_bytes": 21584
+    },
+    "data/processed/gloria_v1/samples.csv": {
+      "sha256": "8c399a0d10ebcacc7c1645e507988b200c051af580d1d600baa00f0784d1bc3d",
+      "size_bytes": 923521
+    },
+    "data/processed/gloria_v1/lake_ids.npy": {
+      "sha256": "b5c17d8829915bad6a85615d1eea890c9cad63c8991448b81b06e90a66f12b33",
+      "size_bytes": 43394
+    },
+    "data/processed/gloria_v1/noise/sigma_instrument.npy": {
+      "sha256": "ca8347a4c10056385486587bbb7750ba9a0346e99214f9de9b8ae66219ded7e0",
+      "size_bytes": 184
+    },
+    "splits/lake_holdout/lake_holdout_fold0_test.npy": {
+      "sha256": "7e8198113a4efc62b9afed74e1a5cbe9eacd1c26433e1c9f9594fb3f5c73f469",
+      "size_bytes": 2864
+    },
+    "splits/lake_holdout/lake_holdout_fold1_test.npy": {
+      "sha256": "a715d77ca1087dd26e04b07482b82f08950a91af9fcdb8ea12a7a2db2e97f9fa",
+      "size_bytes": 2896
+    },
+    "splits/lake_holdout/lake_holdout_fold2_test.npy": {
+      "sha256": "9ea7330a697af686c2d6f7a19469a9dae3ce7d2eafec63d265d091ea102a7fdc",
+      "size_bytes": 4208
+    },
+    "splits/lake_holdout/lake_holdout_fold3_test.npy": {
+      "sha256": "a9672f42a1bb7e6beddf6e8f60d5ed8f5835a72601027b817e317e7731ca5387",
+      "size_bytes": 3960
+    },
+    "splits/lake_holdout/lake_holdout_fold4_test.npy": {
+      "sha256": "1134c8206da782f444638558fd3d06d0446a9ce3c7a525c38a5b1a2eff834de5",
+      "size_bytes": 2496
+    },
+    "src/physics/parameter_coordinates.py": {
+      "sha256": "fd4f5b877462912e2817a2d3330cade979fb134adbe4cf327af4fdf13bc6ecdb",
+      "size_bytes": 6236
+    },
+    "src/experiment_system/producers/jacobian_diagnostics.py": {
+      "sha256": "e7fe390cb19d6f2fda59fa73dfa98677db88bdf946c62acb2220828b6b0bd5c5",
+      "size_bytes": 11835
+    },
+    "src/experiment_system/producers/state_audit.py": {
+      "sha256": "e92dbc8115e0ac71ad19b4c88ab902b662b88f16c09513ad08ec46dc8359eb31",
+      "size_bytes": 18461
+    },
+    "src/experiment_system/runners/data_core.py": {
+      "sha256": "caeb5b4bff43d7627aa9c0a13f1c16f3b2e930bd9c696c64f9b9c19da1f759e6",
+      "size_bytes": 80963
+    },
+    "src/physics/forward_model.py": {
+      "sha256": "a7cfa1ac2b2b604b1ee1c4b4837b950b37a758604494ce50783b239b2737a073",
+      "size_bytes": 10104
+    },
+    "src/models/nlls_physics.py": {
+      "sha256": "d8396258bc852b08bc4860e3d4a223c6cf4b4f2f0f6cc2f03fa440ca68b15e40",
+      "size_bytes": 15437
+    },
+    "experiments/exp_20_j3_allqc_diagnostics/config/config_exp_20_j3_allqc_diagnostics.yaml": {
+      "sha256": "904f85aa8cdbdc5edc4bd7f845198a9800dd8575abcb56d0b0b77f922beec052",
+      "size_bytes": 2976
+    }
+  },
+  "srf_provenance_note": "rrs_bands_s2a.npy is the current canonical processed input; Batch 0 found its traceability to an official Sentinel-2A SRF file incomplete.",
+  "sample_manifest_sha256": "60ae43e300ae4af62ca19c8bb1cf4a49fa92251c2bfb2e793171143212e54e81",
+  "sample_hash_definition": "sha256 of ordered identity columns in all-QC sample_manifest.csv",
+  "nlls_elapsed_seconds": 46.20651029999863,
+  "state_source": {
+    "nlls_objective": "unweighted_Rrs_NLLS_state_source",
+    "solver_settings": {
+      "method": "trf",
+      "n_starts": 20,
+      "max_nfev": 500,
+      "ftol": 1e-08,
+      "xtol": 1e-08,
+      "n_jobs": 10,
+      "parallelism_note": "n_jobs only parallelizes across samples; each sample result depends solely on its global-index seed and is bitwise-identical to sequential execution"
+    },
+    "seed_policy": "seed = 42 + global_row_index (subset/order invariant)",
+    "formal_valid_definition": "solver_converged (at least one start with result.success=True, finite theta/cost/optimality, theta within declared bounds) and aCDOM_440 > 0",
+    "verdict": "STATE_SOURCE_CERTIFIED",
+    "solver_success_rate": 1.0
+  },
+  "training_performed": false
+}

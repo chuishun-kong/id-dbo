@@ -1,0 +1,44 @@
+{
+  "experiment_id": "exp_28_split_overlap_audit",
+  "title": "current-link recompute of the ten pairwise test-lake Jaccard indices from the frozen nested splits (Batch C-R5)",
+  "generated_utc": "2026-08-30T21:26:24+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_28_split_overlap_audit/config/config_exp_28_split_overlap_audit.yaml",
+  "runner": "src.experiment_system.runners.revision_cr:run_exp_28_split_overlap_audit",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "ten_pairwise_values",
+        "passed": true,
+        "observed": 10
+      },
+      {
+        "name": "all_jaccard_finite",
+        "passed": true
+      },
+      {
+        "name": "input_hashes_recorded",
+        "passed": true
+      },
+      {
+        "name": "current_link_recompute_only",
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_28_split_overlap_audit/outputs/intermediate/latest/pairwise_test_lake_jaccard.csv",
+    "experiments/exp_28_split_overlap_audit/outputs/intermediate/pairwise_test_lake_jaccard_20260830T212624Z.csv",
+    "experiments/exp_28_split_overlap_audit/outputs/results/latest/split_overlap_summary.json",
+    "experiments/exp_28_split_overlap_audit/outputs/results/split_overlap_summary_20260830T212624Z.json"
+  ],
+  "verified_utc": "2026-08-30T22:21:12.327678+00:00"
+}

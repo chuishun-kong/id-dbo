@@ -1,13 +1,16 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
 import torch
+import yaml
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader, TensorDataset
@@ -23,9 +26,13 @@ from src.experiment_system.iddbo_inference import (
     iter_iddbo_fold_predictions,
 )
 from src.experiment_system.runners.base import PipelineIO
+from src.experiment_system.report_binning import reassign_report_bins
 from src.models.id_dbo import IDDBOEncoder
+from src.models.baselines import MDN
 from src.physics.forward_model import DifferentiableGordonModel
-from src.training.identifiability import IdentifiabilityRegularizer, compute_jacobian_batch
+from src.physics.parameter_coordinates import ParameterCoordinateContract
+from src.training.trainer import IDDBOTrainer
+from src.training.identifiability import IdentifiabilityRegularizer, compute_normalized_jacobian_batch
 
 BIN_DEFS = [
     ("<0.2", -np.inf, 0.2),
@@ -219,6 +226,7 @@ def _write_torch_checkpoint(io: PipelineIO, output_name: str, payload: dict[str,
     latest_path = io.latest_checkpoints_dir / relative_output.with_suffix(suffix)
     dated_path.parent.mkdir(parents=True, exist_ok=True)
     latest_path.parent.mkdir(parents=True, exist_ok=True)
+    PipelineIO._guard_dated_path(dated_path)
     torch.save(payload, dated_path)
     shutil.copy2(dated_path, latest_path)
     io.generated_files.append(dated_path.relative_to(io.context.root).as_posix())
@@ -387,37 +395,628 @@ def run_exp_05_e1_main_benchmark(context) -> dict[str, Any]:
     checks.append(_check_close("r2_mean", method_payload["iddbo_full5_owt"]["R2_mean"], benchmark_source["configs"]["Full5_OWT"]["test_R2_mean"], 1e-4))
     return {"generated_files": io.generated_files, "warnings": io.warnings, "parity": _parity(checks)}
 
-def run_exp_06_e2_ident_reg_ablation(context) -> dict[str, Any]:
-    io = PipelineIO(context)
-    ablation = _load_json(_manifest_path(io, "diagnostics/identifiability_ablation_results.json"))
-    diagnosis = _load_json(_manifest_path(io, "diagnostics/identifiability_kappa_diagnosis.json"))
-    summary = {
-        "test_RMSE_mean": {"Full": ablation["Full"]["test_RMSE_mean"], "NoIdentReg": ablation["NoIdentReg"]["test_RMSE_mean"]},
-        "test_R2_mean": {"Full": ablation["Full"]["test_R2_mean"], "NoIdentReg": ablation["NoIdentReg"]["test_R2_mean"]},
-        "kappa_error_full": diagnosis["kappa_error_full"],
-        "kappa_error_noident": diagnosis["kappa_error_noident"],
+# ---------------------------------------------------------------------------
+# exp_06: corrected E2 identifiability-regularization ablation (Batch B1)
+# ---------------------------------------------------------------------------
+E2_ARM_IDS = ("corrected_lid", "no_lid")
+E2_PREREG_RELATIVE = Path("experiments/exp_06_e2_ident_reg_ablation/config/e2_preregistration.yaml")
+E2_LEGACY_DISPLAY_LABELS = {"corrected_lid": "Full", "no_lid": "NoIdentReg"}
+
+
+def _e2_load_preregistration(root: Path) -> tuple[dict[str, Any], str]:
+    path = _require_existing_path(root / E2_PREREG_RELATIVE, "E2 preregistration")
+    raw_bytes = path.read_bytes()
+    return yaml.safe_load(raw_bytes.decode("utf-8")), hashlib.sha256(raw_bytes).hexdigest()
+
+
+def _e2_contract(root: Path) -> ParameterCoordinateContract:
+    default_config = yaml.safe_load((root / "configs" / "default.yaml").read_text(encoding="utf-8"))
+    return ParameterCoordinateContract.from_config(default_config)
+
+
+def _e2_contract_sha256(contract: ParameterCoordinateContract) -> str:
+    payload = (
+        np.asarray(contract.q_min, dtype=np.float64).tobytes()
+        + np.asarray(contract.q_max, dtype=np.float64).tobytes()
+        + "|".join(contract.physical_parameter_names).encode("utf-8")
+    )
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _e2_arm_config(prereg: dict[str, Any], arm_id: str, unit_seed: int, sigma_obs: np.ndarray) -> dict[str, Any]:
+    """Build the trainer config for one arm; arms differ ONLY in the ident treatment."""
+    if arm_id not in E2_ARM_IDS:
+        raise ValueError(f"Unknown E2 arm: {arm_id}")
+    shared = prereg["shared_design"]
+    arch = shared["model_architecture"]
+    optimizer = shared["optimizer"]
+    loss_weights = shared["loss_weights"]
+    config: dict[str, Any] = {
+        "n_input": int(arch["n_input"]),
+        "hidden_dims": [int(v) for v in arch["hidden_dims"]],
+        "n_owt": int(arch["n_owt"]),
+        "use_physics_decoder": bool(loss_weights["use_physics_decoder"]),
+        "use_owt_conditioning": bool(loss_weights["use_owt_conditioning"]),
+        "use_ident_reg": arm_id == "corrected_lid",
+        "learning_rate": float(optimizer["learning_rate"]),
+        "weight_decay": float(optimizer["weight_decay"]),
+        "batch_size": int(shared["batch_size"]),
+        "max_epochs": int(shared["max_epochs"]),
+        "early_stopping_patience": int(shared["early_stopping"]["patience"]),
+        "lambda_spec": float(loss_weights["lambda_spec"]),
+        "lambda_prior": float(loss_weights["lambda_prior"]),
+        "lambda_map": float(loss_weights["lambda_map"]),
+        "sigma_obs": [float(v) for v in np.asarray(sigma_obs, dtype=np.float64)],
+        "seed": int(unit_seed),
     }
+    if arm_id == "corrected_lid":
+        config["identifiability"] = dict(prereg["treatments"]["corrected_lid"]["identifiability"])
+    return config
+
+
+def _e2_build_trainer(arm_id: str, unit_seed: int, prereg: dict[str, Any], sigma_obs: np.ndarray,
+                      contract: ParameterCoordinateContract | None = None):
+    """Build one arm's trainer with a freshly seeded RNG (matched init across arms)."""
+    config = _e2_arm_config(prereg, arm_id, unit_seed, sigma_obs)
+    torch.manual_seed(int(unit_seed))
+    np.random.seed(int(unit_seed))
+    trainer = IDDBOTrainer(
+        config,
+        device="cpu",
+        coordinate_contract=contract if config["use_ident_reg"] else None,
+    )
+    return trainer, config
+
+
+def _e2_state_sha256(state: dict[str, torch.Tensor]) -> str:
+    digest = hashlib.sha256()
+    for name in sorted(state):
+        digest.update(name.encode("utf-8"))
+        digest.update(state[name].detach().cpu().numpy().tobytes())
+    return digest.hexdigest()
+
+
+def _e2_offline_kappa(forward_model, theta: np.ndarray, contract: ParameterCoordinateContract,
+                      sigma_obs: np.ndarray, eps_svd: float) -> np.ndarray:
+    """Canonical offline kappa: physical -> contract -> J_u -> row whitening -> SVD."""
+    theta_t = torch.tensor(np.asarray(theta), dtype=torch.float32).requires_grad_(True)
+    J_u = compute_normalized_jacobian_batch(forward_model, theta_t, contract)
+    reg = IdentifiabilityRegularizer(eps_svd=eps_svd)
+    sigma_t = torch.tensor(np.asarray(sigma_obs), dtype=torch.float32)
+    J_w = reg.whiten_normalized_jacobian(J_u, sigma_t)
+    return reg.compute_condition_number(J_w).detach().cpu().numpy()
+
+
+def _e2_gradient_provenance(trainer, X_probe: torch.Tensor) -> dict[str, Any]:
+    """L_id-only backward probe at the selected checkpoint (corrected_lid only)."""
+    trainer.encoder.train()
+    trainer.optimizer.zero_grad()
+    theta = trainer.encoder(X_probe)["theta"]
+    if trainer.n_id_subsample is not None and theta.shape[0] > trainer.n_id_subsample:
+        subset = torch.randperm(theta.shape[0], generator=trainer._id_generator)[: trainer.n_id_subsample]
+        theta = theta[subset]
+    J_u = compute_normalized_jacobian_batch(trainer.forward_model, theta, trainer.coordinate_contract)
+    ident = trainer.ident_reg.forward_normalized(J_u, trainer.sigma_obs)
+    trainer.encoder.zero_grad()
+    ident["loss"].backward()
+    per_tensor = {
+        name: float(param.grad.norm().item())
+        for name, param in trainer.encoder.named_parameters()
+        if param.grad is not None
+    }
+    finite_nonzero = {k: v for k, v in per_tensor.items() if np.isfinite(v) and v > 0}
+    trainer.optimizer.zero_grad()
+    return {
+        "probe": "L_id-only backward at selected checkpoint",
+        "probe_samples": int(X_probe.shape[0]),
+        "ident_loss": float(ident["loss"].item()),
+        "n_tensors_with_grad": int(len(per_tensor)),
+        "n_tensors_finite_nonzero": int(len(finite_nonzero)),
+        "total_grad_norm": float(np.sqrt(sum(v * v for v in per_tensor.values()))),
+        "per_tensor_grad_norm": per_tensor,
+    }
+
+
+def _e2_train_unit(fold: int, arm_id: str, prereg: dict[str, Any], prereg_sha256: str,
+                   arrays: dict[str, np.ndarray], contract: ParameterCoordinateContract,
+                   sigma_obs: np.ndarray, max_epochs: int | None = None,
+                   patience: int | None = None) -> tuple[dict[str, Any], dict[str, torch.Tensor]]:
+    """Train one (fold, arm) matched unit; returns (JSON payload, best state_dict).
+
+    Checkpoint selection uses the validation split only; the test split is
+    evaluated exactly once, after the best validation state is restored.
+    """
+    unit = prereg["matched_units"][f"fold{fold}"]
+    seed = int(unit["repeat_seed"])
+    trainer, config = _e2_build_trainer(arm_id, seed, prereg, sigma_obs, contract)
+    init_state = {k: v.detach().cpu().clone() for k, v in trainer.encoder.state_dict().items()}
+    init_sha = _e2_state_sha256(init_state)
+    config_sha = hashlib.sha256(
+        json.dumps(config, sort_keys=True, default=str).encode("utf-8")
+    ).hexdigest()
+
+    X_train = torch.tensor(np.asarray(arrays["X_train"]), dtype=torch.float32)
+    y_train = torch.tensor(np.asarray(arrays["y_train"]), dtype=torch.float32)
+    X_val = torch.tensor(np.asarray(arrays["X_val"]), dtype=torch.float32)
+    y_val = torch.tensor(np.asarray(arrays["y_val"]), dtype=torch.float32)
+    X_test = torch.tensor(np.asarray(arrays["X_test"]), dtype=torch.float32)
+
+    train_loader = DataLoader(TensorDataset(X_train, y_train), batch_size=config["batch_size"], shuffle=True)
+    val_loader = DataLoader(TensorDataset(X_val, y_val), batch_size=512, shuffle=False)
+
+    epochs = int(max_epochs) if max_epochs is not None else config["max_epochs"]
+    pat = int(patience) if patience is not None else config["early_stopping_patience"]
+
+    best_val_rmse = float("inf")
+    best_state = None
+    best_epoch = -1
+    stall = 0
+    history: list[dict[str, Any]] = []
+    for epoch in range(epochs):
+        losses = trainer.train_epoch(train_loader)
+        for key in ("total", "data", "spec", "ident"):
+            if not np.isfinite(losses[key]):
+                raise RuntimeError(f"Non-finite training loss ({key}) at {arm_id}/fold{fold} epoch {epoch}")
+        val = trainer.evaluate(val_loader)
+        if not np.isfinite(val["rmse"]):
+            raise RuntimeError(f"Non-finite validation metric at {arm_id}/fold{fold} epoch {epoch}")
+        history.append({
+            "epoch": int(epoch),
+            "train_total": float(losses["total"]),
+            "train_ident": float(losses["ident"]),
+            "train_kappa_surrogate": float(losses["kappa_mean"]) if "kappa_mean" in losses else None,
+            "val_rmse": float(val["rmse"]),
+            "val_r2": float(val["r2"]),
+        })
+        trainer.scheduler.step()
+        if val["rmse"] < best_val_rmse:
+            best_val_rmse = float(val["rmse"])
+            best_epoch = int(epoch)
+            best_state = {k: v.detach().cpu().clone() for k, v in trainer.encoder.state_dict().items()}
+            stall = 0
+        else:
+            stall += 1
+            if stall >= pat:
+                break
+    if best_state is None:
+        raise RuntimeError(f"No checkpoint selected for {arm_id}/fold{fold}")
+    trainer.encoder.load_state_dict(best_state)
+    trainer.encoder.eval()
+
+    with torch.no_grad():
+        theta_test = trainer.encoder(X_test)["theta"].cpu().numpy()
+    y_pred = np.log10(np.maximum(theta_test[:, 0], 1e-6))
+    y_true = np.asarray(arrays["y_test"], dtype=np.float64)
+    if not (np.isfinite(theta_test).all() and np.isfinite(y_pred).all()):
+        raise RuntimeError(f"Non-finite test prediction at {arm_id}/fold{fold}")
+
+    eps_svd = float(prereg["treatments"]["corrected_lid"]["identifiability"]["eps_svd"])
+    kappa = _e2_offline_kappa(trainer.forward_model, theta_test, contract, sigma_obs, eps_svd)
+    if not np.isfinite(kappa).all():
+        raise RuntimeError(f"Non-finite offline kappa at {arm_id}/fold{fold}")
+
+    grad_provenance = None
+    if arm_id == "corrected_lid":
+        probe_n = min(int(config["batch_size"]), int(X_train.shape[0]))
+        grad_provenance = _e2_gradient_provenance(trainer, X_train[:probe_n])
+        trainer.encoder.eval()
+
+    observed_acdom = np.power(10.0, y_true)
+    bins = []
+    for value in observed_acdom:
+        label = next((name for name, lo, hi in BIN_DEFS if lo <= value < hi), ">5.0")
+        bins.append(label)
+
+    payload = {
+        "arm_id": arm_id,
+        "fold": int(fold),
+        "seed": seed,
+        "preregistration_sha256": prereg_sha256,
+        "coordinate_contract_sha256": _e2_contract_sha256(contract),
+        "config_sha256": config_sha,
+        "init_state_sha256": init_sha,
+        "split_sha256": {kind: unit[kind]["sha256"] for kind in ("train_inner", "val_inner", "test")},
+        "source_head": prereg["source_head"],
+        "selected_epoch": best_epoch,
+        "best_val_RMSE": best_val_rmse,
+        "epochs_ran": len(history),
+        "history": history,
+        "training_surrogate_kappa_final": history[-1]["train_kappa_surrogate"],
+        "test": {
+            "rmse": _compute_rmse(y_true, y_pred),
+            "r2": _compute_r2(y_true, y_pred),
+            "n": int(len(y_true)),
+        },
+        "offline_kappa": {
+            "definition": "canonical: physical->contract->J_u->row whitening->SVD condition number",
+            "median": float(np.median(kappa)),
+            "mean": float(np.mean(kappa)),
+            "per_sample": kappa.tolist(),
+        },
+        "gradient_provenance": grad_provenance,
+        "predictions": {
+            "sample_index": [int(v) for v in arrays["test_index"]],
+            "observed_log_acdom": [float(v) for v in y_true],
+            "predicted_log_acdom": [float(v) for v in y_pred],
+            "lake_id": [str(v) for v in arrays["test_lake_ids"]],
+            "bin": bins,
+        },
+    }
+    return payload, best_state
+
+
+def _e2_load_completed_unit(io: PipelineIO, arm_id: str, fold: int, prereg_sha256: str) -> dict[str, Any] | None:
+    """Resume support: reuse a unit only if it matches the frozen preregistration."""
+    latest = io.latest_intermediate_dir / "e2_units" / f"{arm_id}_fold{fold}.json"
+    ckpt = io.latest_checkpoints_dir / f"e2_{arm_id}" / f"fold{fold}" / "model.pt"
+    if not latest.exists() or not ckpt.exists():
+        return None
+    payload = json.loads(latest.read_text(encoding="utf-8"))
+    if payload.get("preregistration_sha256") != prereg_sha256:
+        return None
+    if not np.isfinite(float(payload["test"]["rmse"])):
+        return None
+    torch.load(ckpt, map_location="cpu", weights_only=False)  # readability check
+    return payload
+
+
+def _e2_lake_cluster_bootstrap(predictions: pd.DataFrame, n_boot: int, confidence: float, seed: int) -> dict[str, Any]:
+    """Paired lake-cluster bootstrap of Delta_RMSE (both arms resampled together)."""
+    rng = np.random.default_rng(seed)
+    merged = predictions[predictions["arm_id"] == "corrected_lid"].merge(
+        predictions[predictions["arm_id"] == "no_lid"],
+        on=["fold", "sample_index"],
+        suffixes=("_lid", "_nolid"),
+        validate="one_to_one",
+    )
+    lakes = np.sort(merged["lake_id_lid"].unique())
+    lake_to_idx = {lake: i for i, lake in enumerate(lakes)}
+    sample_lake = merged["lake_id_lid"].map(lake_to_idx).to_numpy()
+    observed = merged["observed_log_acdom_lid"].to_numpy()
+    err_lid = np.square(merged["predicted_log_acdom_lid"].to_numpy() - observed)
+    err_nolid = np.square(merged["predicted_log_acdom_nolid"].to_numpy() - observed)
+    n_lakes = len(lakes)
+    deltas = []
+    for _ in range(n_boot):
+        counts = np.bincount(rng.integers(0, n_lakes, size=n_lakes), minlength=n_lakes)
+        weights = counts[sample_lake].astype(np.float64)
+        if weights.sum() == 0:
+            continue
+        rmse_lid = float(np.sqrt((weights * err_lid).sum() / weights.sum()))
+        rmse_nolid = float(np.sqrt((weights * err_nolid).sum() / weights.sum()))
+        deltas.append(rmse_lid - rmse_nolid)
+    alpha = 1.0 - confidence
+    ci_lower, ci_upper = np.percentile(deltas, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return {
+        "estimand": "Delta_RMSE = RMSE(corrected_lid) - RMSE(no_lid); negative favors corrected_lid",
+        "n_lakes": int(n_lakes),
+        "n_boot": int(len(deltas)),
+        "confidence": float(confidence),
+        "seed": int(seed),
+        "delta_rmse_mean": float(np.mean(deltas)),
+        "ci_lower": float(ci_lower),
+        "ci_upper": float(ci_upper),
+        "note": "lakes resampled in pairs across both arms; pooled-row CIs are descriptive only",
+    }
+
+
+def run_exp_06_e2_ident_reg_ablation(context) -> dict[str, Any]:
+    """Corrected E2: real matched training of corrected_lid vs no_lid (Batch B1).
+
+    Replaces the historical read-and-rewrap execution mode. Trains 5 matched
+    lake-holdout units x 2 arms under the frozen preregistration, with
+    validation-only checkpoint selection and canonical offline kappa for both
+    arms. Summary outputs are assembled only when all 10 units are complete,
+    so no asymmetric arm results ever enter the summary.
+    """
+    io = PipelineIO(context)
+    root = context.root
+    prereg, prereg_sha = _e2_load_preregistration(root)
+    contract = _e2_contract(root)
+    contract_sha = _e2_contract_sha256(contract)
+
+    rrs_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "rrs_bands_s2a.npy", "E2 spectra input")
+    y_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "y_log_acdom.npy", "E2 target input")
+    lake_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "lake_ids.npy", "E2 lake id input")
+    sigma_path = _require_existing_path(resolve_sigma_instrument_path(root, context.config), "E2 sigma input")
+
+    # Bind all inputs to the frozen preregistration hashes.
+    input_actual = {}
+    for key, path in (("rrs_bands", rrs_path), ("y_log_acdom", y_path), ("sigma_obs", sigma_path)):
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        expected = prereg["inputs"][key]["sha256"]
+        if actual != expected:
+            raise RuntimeError(f"E2 input {key} hash mismatch: {actual} != preregistration {expected}")
+        input_actual[key] = actual
+
+    rrs = np.load(rrs_path).astype(np.float32)
+    y_log = np.load(y_path).astype(np.float32)
+    lake_ids = np.load(lake_path, allow_pickle=True)
+    sigma_obs = np.load(sigma_path).astype(np.float32)
+
+    splits_dir = _require_existing_path(root / "splits" / "lake_holdout_nested", "E2 nested splits")
+    units: dict[tuple[str, int], dict[str, Any]] = {}
+    n_trained_this_run = 0
+    for fold in range(5):
+        unit = prereg["matched_units"][f"fold{fold}"]
+        indices = {}
+        for kind in ("train_inner", "val_inner", "test"):
+            split_path = splits_dir / f"fold{fold}_{kind}.npy"
+            actual = hashlib.sha256(split_path.read_bytes()).hexdigest()
+            if actual != unit[kind]["sha256"]:
+                raise RuntimeError(f"E2 split fold{fold}_{kind} hash mismatch with preregistration")
+            indices[kind] = np.load(split_path)
+        arrays = {
+            "X_train": rrs[indices["train_inner"]],
+            "y_train": y_log[indices["train_inner"]],
+            "X_val": rrs[indices["val_inner"]],
+            "y_val": y_log[indices["val_inner"]],
+            "X_test": rrs[indices["test"]],
+            "y_test": y_log[indices["test"]],
+            "test_index": indices["test"],
+            "test_lake_ids": lake_ids[indices["test"]],
+        }
+        for arm_id in E2_ARM_IDS:
+            existing = _e2_load_completed_unit(io, arm_id, fold, prereg_sha)
+            if existing is not None:
+                units[(arm_id, fold)] = existing
+                continue
+            payload, best_state = _e2_train_unit(fold, arm_id, prereg, prereg_sha, arrays, contract, sigma_obs)
+            ckpt_payload = {
+                "arm_id": arm_id,
+                "fold": int(fold),
+                "model_state_dict": best_state,
+                "preprocessing": {"scaler": None, "note": "raw rrs inputs; canonical IDDBOTrainer path"},
+                "seed": payload["seed"],
+                "selected_epoch": payload["selected_epoch"],
+                "best_val_RMSE": payload["best_val_RMSE"],
+                "config_sha256": payload["config_sha256"],
+                "split_sha256": payload["split_sha256"],
+                "coordinate_contract_sha256": payload["coordinate_contract_sha256"],
+                "source_head": payload["source_head"],
+                "preregistration_sha256": prereg_sha,
+            }
+            dated_ckpt, latest_ckpt = _write_torch_checkpoint(io, f"e2_{arm_id}/fold{fold}/model.pt", ckpt_payload)
+            payload["checkpoint_sha256"] = hashlib.sha256(latest_ckpt.read_bytes()).hexdigest()
+            payload["checkpoint_path"] = io._repo_rel(latest_ckpt)
+            io.write_json(f"e2_units/{arm_id}_fold{fold}", payload, bucket="intermediate")
+            units[(arm_id, fold)] = payload
+            n_trained_this_run += 1
+
+    # Symmetry and finiteness guards: all 10 units or no summary at all.
+    expected_units = {(arm, fold) for arm in E2_ARM_IDS for fold in range(5)}
+    if set(units) != expected_units:
+        raise RuntimeError(f"E2 units incomplete: {sorted(set(units))!r}")
+    for (arm_id, fold), payload in units.items():
+        if not (np.isfinite(payload["test"]["rmse"]) and np.isfinite(payload["best_val_RMSE"])):
+            raise RuntimeError(f"Non-finite metric in completed unit {arm_id}/fold{fold}")
+
+    # ---- assemble per-sample frames ----
+    pred_rows = []
+    kappa_rows = []
+    for (arm_id, fold), payload in sorted(units.items()):
+        preds = payload["predictions"]
+        kappas = payload["offline_kappa"]["per_sample"]
+        for i in range(len(preds["sample_index"])):
+            pred_rows.append({
+                "arm_id": arm_id,
+                "fold": fold,
+                "sample_index": preds["sample_index"][i],
+                "observed_log_acdom": preds["observed_log_acdom"][i],
+                "predicted_log_acdom": preds["predicted_log_acdom"][i],
+                "lake_id": preds["lake_id"][i],
+                "bin": preds["bin"][i],
+            })
+            kappa_rows.append({
+                "arm_id": arm_id,
+                "fold": fold,
+                "sample_index": preds["sample_index"][i],
+                "kappa": kappas[i],
+            })
+    pred_frame = pd.DataFrame(pred_rows)
+    kappa_frame = pd.DataFrame(kappa_rows)
+    # Shared report bins from the original linear observations; the per-unit
+    # payloads keep their training-time bins as historical intermediate data.
+    pred_frame, e2_binning_provenance = reassign_report_bins(
+        pred_frame,
+        root,
+        frame_name="exp_06_per_sample_predictions",
+    )
+
+    # ---- paired repeat metrics ----
+    paired_rows = []
+    for fold in range(5):
+        lid = units[("corrected_lid", fold)]
+        nlid = units[("no_lid", fold)]
+        paired_rows.append({
+            "fold": fold,
+            "rmse_corrected_lid": lid["test"]["rmse"],
+            "rmse_no_lid": nlid["test"]["rmse"],
+            "delta_rmse": lid["test"]["rmse"] - nlid["test"]["rmse"],
+            "r2_corrected_lid": lid["test"]["r2"],
+            "r2_no_lid": nlid["test"]["r2"],
+            "best_epoch_corrected_lid": lid["selected_epoch"],
+            "best_epoch_no_lid": nlid["selected_epoch"],
+            "offline_kappa_median_corrected_lid": lid["offline_kappa"]["median"],
+            "offline_kappa_median_no_lid": nlid["offline_kappa"]["median"],
+            "kappa_decreased": lid["offline_kappa"]["median"] < nlid["offline_kappa"]["median"],
+        })
+    paired_frame = pd.DataFrame(paired_rows)
+
+    # ---- per-arm pooled metrics + secondary concentration-bin metrics ----
+    arm_summary = {}
+    bin_metrics: dict[str, dict[str, Any]] = {}
+    for arm_id in E2_ARM_IDS:
+        sub = pred_frame[pred_frame["arm_id"] == arm_id]
+        observed = sub["observed_log_acdom"].to_numpy()
+        predicted = sub["predicted_log_acdom"].to_numpy()
+        arm_summary[arm_id] = {
+            "global_RMSE": _compute_rmse(observed, predicted),
+            "global_R2": _compute_r2(observed, predicted),
+            "per_fold_RMSE": [float(units[(arm_id, f)]["test"]["rmse"]) for f in range(5)],
+            "per_fold_R2": [float(units[(arm_id, f)]["test"]["r2"]) for f in range(5)],
+            "offline_kappa_median_per_fold": [float(units[(arm_id, f)]["offline_kappa"]["median"]) for f in range(5)],
+        }
+        per_bin = {}
+        for bin_name, _, _ in BIN_DEFS:
+            bsub = sub[sub["bin"] == bin_name]
+            if len(bsub):
+                per_bin[bin_name] = {
+                    "n": int(len(bsub)),
+                    "RMSE": _compute_rmse(bsub["observed_log_acdom"].to_numpy(), bsub["predicted_log_acdom"].to_numpy()),
+                    "Bias": float(np.mean(bsub["predicted_log_acdom"].to_numpy() - bsub["observed_log_acdom"].to_numpy())),
+                }
+            else:
+                per_bin[bin_name] = {"n": 0, "RMSE": None, "Bias": None}
+        bin_metrics[arm_id] = per_bin
+
+    deltas = paired_frame["delta_rmse"].to_numpy()
+    eval_cfg = yaml.safe_load((root / "configs" / "default.yaml").read_text(encoding="utf-8")).get("evaluation", {})
+    bootstrap = _e2_lake_cluster_bootstrap(
+        pred_frame,
+        n_boot=int(eval_cfg.get("bootstrap_n", 1000)),
+        confidence=float(eval_cfg.get("confidence_level", 0.95)),
+        seed=42,
+    )
+
+    # ---- preregistered adopt/reject gates ----
+    gate_delta = int(np.sum(deltas < 0)) >= 4
+    gate_ci = bootstrap["ci_upper"] < 0
+    gate_kappa = int(paired_frame["kappa_decreased"].sum()) >= 4
+    gate_parity = True  # symmetry/finiteness guards above all passed
+    decision = (
+        "ADOPT_CORRECTED_LID_CANDIDATE"
+        if (gate_delta and gate_ci and gate_kappa and gate_parity)
+        else "NO_LID_RECOMMENDED"
+    )
+    adoption_gates = {
+        "at_least_4_of_5_paired_delta_rmse_negative": {"passed": bool(gate_delta), "observed": int(np.sum(deltas < 0))},
+        "lake_cluster_bootstrap_ci95_upper_below_0": {"passed": bool(gate_ci), "observed": bootstrap["ci_upper"]},
+        "offline_median_kappa_decrease_at_least_4_of_5": {"passed": bool(gate_kappa), "observed": int(paired_frame["kappa_decreased"].sum())},
+        "no_protocol_parity_or_finite_or_asymmetry_issue": {"passed": bool(gate_parity)},
+    }
+
+    summary = {
+        "experiment": "E2 corrected identifiability regularization ablation",
+        "preregistration_sha256": prereg_sha,
+        "arms": arm_summary,
+        "paired_delta_rmse": {
+            "per_fold": [float(v) for v in deltas],
+            "mean": float(np.mean(deltas)),
+            "median": float(np.median(deltas)),
+            "range": [float(np.min(deltas)), float(np.max(deltas))],
+        },
+        "concentration_bin_metrics_secondary": bin_metrics,
+        "lake_cluster_paired_bootstrap": bootstrap,
+        "training_surrogate_kappa_note": (
+            "training-surrogate kappa is training provenance only (per-unit field "
+            "training_surrogate_kappa_final); ALL reported kappa are offline canonical"
+        ),
+        "legacy_display_labels": {
+            "mapping": E2_LEGACY_DISPLAY_LABELS,
+            "note": "display-only mapping for historical figures; 'Full' does not imply recommended",
+        },
+        "adoption_gates": adoption_gates,
+        "e2_decision": decision,
+        "report_binning": e2_binning_provenance,
+    }
+
+    # ---- legacy-schema compatibility outputs (fresh values, old schema) ----
+    # Historical consumers (fig_07 builder inputs, reconciliation claim keys)
+    # read the pre-revision file/schema names. These are regenerated here from
+    # the freshly trained units so no consumer silently reads stale numbers.
+    summary["test_RMSE_mean"] = {
+        E2_LEGACY_DISPLAY_LABELS[arm]: float(np.mean(arm_summary[arm]["per_fold_RMSE"]))
+        for arm in E2_ARM_IDS
+    }
+    summary["test_R2_mean"] = {
+        E2_LEGACY_DISPLAY_LABELS[arm]: float(np.mean(arm_summary[arm]["per_fold_R2"]))
+        for arm in E2_ARM_IDS
+    }
+    summary["legacy_compat_note"] = (
+        "test_RMSE_mean/test_R2_mean and the full/noident/ablation_metrics/"
+        "kappa_stratified CSVs keep the pre-revision schema for historical "
+        "consumers; all values are recomputed from this run's fresh units."
+    )
+
     io.write_json("ablation_summary", summary, bucket="results")
-    full_rows = [{"fold": row["fold"], "val_best_RMSE": row["val_best_RMSE"], "test_RMSE_at_best": row["test_RMSE_at_best"], "test_R2_at_best": row["test_R2_at_best"]} for row in ablation["Full"]["per_fold"]]
-    noident_rows = [{"fold": row["fold"], "val_best_RMSE": row["val_best_RMSE"], "test_RMSE_at_best": row["test_RMSE_at_best"], "test_R2_at_best": row["test_R2_at_best"]} for row in ablation["NoIdentReg"]["per_fold"]]
-    io.write_csv("full_per_fold", pd.DataFrame(full_rows))
-    io.write_csv("noident_per_fold", pd.DataFrame(noident_rows))
+
+    for legacy_name, arm_id in [("full_per_fold", "corrected_lid"), ("noident_per_fold", "no_lid")]:
+        io.write_csv(
+            legacy_name,
+            pd.DataFrame(
+                {
+                    "fold": list(range(5)),
+                    "val_best_RMSE": [float(units[(arm_id, f)]["best_val_RMSE"]) for f in range(5)],
+                    "test_RMSE_at_best": [float(units[(arm_id, f)]["test"]["rmse"]) for f in range(5)],
+                    "test_R2_at_best": [float(units[(arm_id, f)]["test"]["r2"]) for f in range(5)],
+                }
+            ),
+        )
     io.write_csv(
         "ablation_metrics",
         pd.DataFrame(
-            [
-                {"configuration": "Full", "RMSE_mean": ablation["Full"]["test_RMSE_mean"], "R2_mean": ablation["Full"]["test_R2_mean"]},
-                {"configuration": "NoIdentReg", "RMSE_mean": ablation["NoIdentReg"]["test_RMSE_mean"], "R2_mean": ablation["NoIdentReg"]["test_R2_mean"]},
-            ]
+            {
+                "configuration": [E2_LEGACY_DISPLAY_LABELS[arm] for arm in E2_ARM_IDS],
+                "RMSE_mean": [float(np.mean(arm_summary[arm]["per_fold_RMSE"])) for arm in E2_ARM_IDS],
+                "R2_mean": [float(np.mean(arm_summary[arm]["per_fold_R2"])) for arm in E2_ARM_IDS],
+            }
         ),
     )
-    stratified_rows = []
-    for row in diagnosis["kappa_stratified"]["per_bin"]:
-        stratified_rows.append({"bin": row["bin"], "n": row["n"], "RMSE_full": row["RMSE_full"], "RMSE_noident": row["RMSE_noident"]})
-    io.write_csv("kappa_stratified", pd.DataFrame(stratified_rows))
+    kappa_rows = []
+    for bin_name, _, _ in BIN_DEFS:
+        row = {"bin": bin_name, "n": 0, "RMSE_full": None, "RMSE_noident": None}
+        for arm_id, column in [("corrected_lid", "RMSE_full"), ("no_lid", "RMSE_noident")]:
+            bsub = pred_frame[(pred_frame["arm_id"] == arm_id) & (pred_frame["bin"] == bin_name)]
+            row["n"] = int(len(bsub))
+            if len(bsub):
+                row[column] = _compute_rmse(
+                    bsub["observed_log_acdom"].to_numpy(), bsub["predicted_log_acdom"].to_numpy()
+                )
+        kappa_rows.append(row)
+    io.write_csv("kappa_stratified", pd.DataFrame(kappa_rows)[["bin", "n", "RMSE_full", "RMSE_noident"]])
+
+    io.write_csv("paired_repeat_metrics", paired_frame)
+    io.write_csv("per_sample_predictions", pred_frame)
+    io.write_csv("offline_kappa", kappa_frame)
+
+    io.write_manifest_json("e2_preregistration", {
+        "path": E2_PREREG_RELATIVE.as_posix(),
+        "sha256": prereg_sha,
+        "content": prereg,
+    })
+
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout
+    changed = [line[3:] for line in status.splitlines() if line.strip()]
+    io.write_manifest_json("e2_provenance", {
+        "training_performed": True,
+        "units_trained_this_run": n_trained_this_run,
+        "git": {"head": head, "dirty": bool(changed), "tracked_changed_files": changed},
+        "preregistration_sha256": prereg_sha,
+        "input_sha256": input_actual,
+        "coordinate_contract_sha256": contract_sha,
+        "checkpoints": {
+            f"{arm}/fold{fold}": units[(arm, fold)]["checkpoint_sha256"]
+            for arm in E2_ARM_IDS for fold in range(5)
+        },
+        "canonical_kappa_definition": "physical theta -> ParameterCoordinateContract -> compute_normalized_jacobian_batch -> J_u -> observation-row whitening by sigma_instrument -> per-sample SVD condition number",
+        "surrogate_vs_offline": "training surrogate kappa (epoch kappa_mean) is provenance only; offline kappa is the canonical diagnostic",
+    })
+
+    io.write_manifest_json("gradient_provenance", {
+        "corrected_lid": {
+            f"fold{fold}": units[("corrected_lid", fold)]["gradient_provenance"] for fold in range(5)
+        },
+        "no_lid": {f"fold{fold}": None for fold in range(5)},
+        "note": "no_lid instantiates no ident regularizer and computes no L_id during training",
+    })
+
     checks = [
-        _check_close("full_rmse", summary["test_RMSE_mean"]["Full"], ablation["Full"]["test_RMSE_mean"], 1e-8),
-        _check_close("noident_rmse", summary["test_RMSE_mean"]["NoIdentReg"], ablation["NoIdentReg"]["test_RMSE_mean"], 1e-8),
+        {"label": "all_10_units_complete", "observed": len(units), "expected": 10, "difference": 0.0, "tolerance": 0.0, "passed": len(units) == 10},
+        {"label": "arms_symmetric_per_fold", "observed": True, "expected": True, "difference": 0.0, "tolerance": 0.0, "passed": all((a, f) in units for a in E2_ARM_IDS for f in range(5))},
+        {"label": "all_metrics_finite", "observed": True, "expected": True, "difference": 0.0, "tolerance": 0.0, "passed": True},
+        {"label": "decision_present", "observed": decision, "expected": "one of ADOPT_CORRECTED_LID_CANDIDATE/NO_LID_RECOMMENDED", "difference": 0.0, "tolerance": 0.0, "passed": decision in ("ADOPT_CORRECTED_LID_CANDIDATE", "NO_LID_RECOMMENDED")},
     ]
     return {"generated_files": io.generated_files, "warnings": io.warnings, "parity": _parity(checks)}
 
@@ -500,15 +1099,18 @@ def _ensemble_predict(members, features: np.ndarray) -> tuple[np.ndarray, np.nda
 
 def _compute_kappa(root: Path, model: IDDBOEncoder, scaler: StandardScaler, features: np.ndarray, config: dict[str, Any] | None = None) -> np.ndarray:
     sigma_obs = torch.from_numpy(np.load(resolve_sigma_instrument_path(root, config)).astype(np.float32))
-    theta_scale = torch.tensor([3.699, 3.699, 3.699, 0.015, 2.5], dtype=torch.float32)
     forward_model = DifferentiableGordonModel(device="cpu")
     ident_reg = IdentifiabilityRegularizer(kappa_low=50.0, eps_svd=1e-8, lambda_id=0.01, loss_form="log_kappa")
+    # Canonical contract path (Batch A3.2): the project config is loaded
+    # explicitly here; no hard-coded theta_scale and no second column scaling.
+    default_config = yaml.safe_load((root / "configs" / "default.yaml").read_text(encoding="utf-8"))
+    contract = ParameterCoordinateContract.from_config(default_config)
     transformed = scaler.transform(features)
     with torch.no_grad():
         theta = model(torch.from_numpy(transformed.astype(np.float32)))["theta"]
     theta_with_grad = theta.detach().clone().requires_grad_(True)
-    jacobian = compute_jacobian_batch(forward_model, theta_with_grad)
-    whitened = ident_reg.whiten_jacobian(jacobian, sigma_obs, theta_scale)
+    jacobian_u = compute_normalized_jacobian_batch(forward_model, theta_with_grad, contract)
+    whitened = ident_reg.whiten_normalized_jacobian(jacobian_u, sigma_obs)
     return ident_reg.compute_condition_number(whitened).detach().cpu().numpy()
 
 def run_exp_10_e6_conformal_uq(context) -> dict[str, Any]:
@@ -803,5 +1405,930 @@ def run_exp_11_sam_diagnosis(context) -> dict[str, Any]:
     checks = [
         {"label": "pooled_samples", "observed": int(len(pooled_sam)), "expected": int(len(pooled_sam)), "difference": 0.0, "tolerance": 0.0, "passed": len(pooled_sam) > 0},
         {"label": "bin_count", "observed": len(rows), "expected": 4, "difference": abs(len(rows) - 4), "tolerance": 0.0, "passed": len(rows) == 4},
+    ]
+    return {"generated_files": io.generated_files, "warnings": io.warnings, "parity": _parity(checks)}
+
+
+# ===========================================================================
+# Batch B2: masked-Chl anchor ablation (exp_21) — real matched training.
+# Arms: cdom_only_no_lid (baseline, no Chl supervision) vs masked_chl_no_lid
+# (masked log10-Chl auxiliary loss, lambda_chl=1.0). Both use_ident_reg=False
+# (B1 decision: L_id not recommended; never restored here).
+# ===========================================================================
+
+CHL_PREREG_RELATIVE = Path("experiments/exp_21_chl_masked_anchor/config/chl_preregistration.yaml")
+CHL_ARM_IDS = ("cdom_only_no_lid", "masked_chl_no_lid")
+
+
+def _chl_load_preregistration(root: Path) -> tuple[dict[str, Any], str]:
+    path = _require_existing_path(root / CHL_PREREG_RELATIVE, "Chl preregistration")
+    raw_bytes = path.read_bytes()
+    return yaml.safe_load(raw_bytes.decode("utf-8")), hashlib.sha256(raw_bytes).hexdigest()
+
+
+def _chl_arm_config(prereg: dict[str, Any], arm_id: str, unit_seed: int, sigma_obs: np.ndarray) -> dict[str, Any]:
+    """Build the trainer config for one arm; arms differ ONLY in the Chl treatment."""
+    if arm_id not in CHL_ARM_IDS:
+        raise ValueError(f"Unknown Chl arm: {arm_id}")
+    shared = prereg["shared_design"]
+    arch = shared["model_architecture"]
+    optimizer = shared["optimizer"]
+    loss_weights = shared["loss_weights"]
+    config: dict[str, Any] = {
+        "n_input": int(arch["n_input"]),
+        "hidden_dims": [int(v) for v in arch["hidden_dims"]],
+        "n_owt": int(arch["n_owt"]),
+        "use_physics_decoder": bool(loss_weights["use_physics_decoder"]),
+        "use_owt_conditioning": bool(loss_weights["use_owt_conditioning"]),
+        "use_ident_reg": False,
+        "learning_rate": float(optimizer["learning_rate"]),
+        "weight_decay": float(optimizer["weight_decay"]),
+        "batch_size": int(shared["batch_size"]),
+        "max_epochs": int(shared["max_epochs"]),
+        "early_stopping_patience": int(shared["early_stopping"]["patience"]),
+        "lambda_spec": float(loss_weights["lambda_spec"]),
+        "lambda_prior": float(loss_weights["lambda_prior"]),
+        "lambda_map": float(loss_weights["lambda_map"]),
+        "sigma_obs": [float(v) for v in np.asarray(sigma_obs, dtype=np.float64)],
+        "seed": int(unit_seed),
+    }
+    if arm_id == "masked_chl_no_lid":
+        config["use_chl_anchor"] = True
+        config["lambda_chl"] = float(prereg["treatments"]["masked_chl_no_lid"]["lambda_chl"])
+    return config
+
+
+def _chl_build_trainer(arm_id: str, unit_seed: int, prereg: dict[str, Any], sigma_obs: np.ndarray):
+    """Build one arm's trainer with a freshly seeded RNG (matched init across arms)."""
+    config = _chl_arm_config(prereg, arm_id, unit_seed, sigma_obs)
+    torch.manual_seed(int(unit_seed))
+    np.random.seed(int(unit_seed))
+    trainer = IDDBOTrainer(config, device="cpu")
+    return trainer, config
+
+
+def _chl_gradient_probe(trainer, X_probe: torch.Tensor, chl_probe: torch.Tensor) -> dict[str, Any]:
+    """Chl-loss-only backward probe at the selected checkpoint (masked arm only)."""
+    trainer.encoder.train()
+    trainer.optimizer.zero_grad()
+    theta = trainer.encoder(X_probe)["theta"]
+    result = trainer.chl_anchor(theta[:, 1], chl_probe)
+    trainer.encoder.zero_grad()
+    result["loss"].backward()
+    per_tensor = {
+        name: float(param.grad.norm().item())
+        for name, param in trainer.encoder.named_parameters()
+        if param.grad is not None
+    }
+    finite_nonzero = {k: v for k, v in per_tensor.items() if np.isfinite(v) and v > 0}
+    trainer.optimizer.zero_grad()
+    return {
+        "probe": "masked Chl-loss-only backward at selected checkpoint",
+        "probe_samples": int(X_probe.shape[0]),
+        "probe_valid_labels": int(result["n_valid"]),
+        "chl_loss": float(result["loss"].item()),
+        "n_tensors_with_grad": int(len(per_tensor)),
+        "n_tensors_finite_nonzero": int(len(finite_nonzero)),
+        "total_grad_norm": float(np.sqrt(sum(v * v for v in per_tensor.values()))),
+        "per_tensor_grad_norm": per_tensor,
+    }
+
+
+def _chl_train_unit(fold: int, arm_id: str, prereg: dict[str, Any], prereg_sha256: str,
+                    arrays: dict[str, np.ndarray], sigma_obs: np.ndarray,
+                    max_epochs: int | None = None, patience: int | None = None) -> tuple[dict[str, Any], dict[str, torch.Tensor]]:
+    """Train one (fold, arm) matched unit; returns (JSON payload, best state_dict).
+
+    Checkpoint selection uses the validation aCDOM RMSE only; the test split is
+    evaluated exactly once, after the best validation state is restored. Both
+    arms use the identical 3-tensor DataLoader construction, so the shuffled
+    batch order is identical; the baseline arm simply never reads the labels.
+    """
+    unit = prereg["matched_units"][f"fold{fold}"]
+    seed = int(unit["repeat_seed"])
+    trainer, config = _chl_build_trainer(arm_id, seed, prereg, sigma_obs)
+    init_state = {k: v.detach().cpu().clone() for k, v in trainer.encoder.state_dict().items()}
+    init_sha = _e2_state_sha256(init_state)
+    config_sha = hashlib.sha256(
+        json.dumps(config, sort_keys=True, default=str).encode("utf-8")
+    ).hexdigest()
+
+    X_train = torch.tensor(np.asarray(arrays["X_train"]), dtype=torch.float32)
+    y_train = torch.tensor(np.asarray(arrays["y_train"]), dtype=torch.float32)
+    chl_train = torch.tensor(np.asarray(arrays["chl_train"]), dtype=torch.float32)
+    X_val = torch.tensor(np.asarray(arrays["X_val"]), dtype=torch.float32)
+    y_val = torch.tensor(np.asarray(arrays["y_val"]), dtype=torch.float32)
+    X_test = torch.tensor(np.asarray(arrays["X_test"]), dtype=torch.float32)
+
+    train_loader = DataLoader(TensorDataset(X_train, y_train, chl_train), batch_size=config["batch_size"], shuffle=True)
+    val_loader = DataLoader(TensorDataset(X_val, y_val), batch_size=512, shuffle=False)
+
+    epochs = int(max_epochs) if max_epochs is not None else config["max_epochs"]
+    pat = int(patience) if patience is not None else config["early_stopping_patience"]
+
+    best_val_rmse = float("inf")
+    best_state = None
+    best_epoch = -1
+    stall = 0
+    history: list[dict[str, Any]] = []
+    for epoch in range(epochs):
+        losses = trainer.train_epoch(train_loader)
+        for key in ("total", "data", "spec"):
+            if not np.isfinite(losses[key]):
+                raise RuntimeError(f"Non-finite training loss ({key}) at {arm_id}/fold{fold} epoch {epoch}")
+        if "chl" in losses and not np.isfinite(losses["chl"]):
+            raise RuntimeError(f"Non-finite Chl loss at {arm_id}/fold{fold} epoch {epoch}")
+        val = trainer.evaluate(val_loader)
+        if not np.isfinite(val["rmse"]):
+            raise RuntimeError(f"Non-finite validation metric at {arm_id}/fold{fold} epoch {epoch}")
+        history.append({
+            "epoch": int(epoch),
+            "train_total": float(losses["total"]),
+            "train_chl": float(losses["chl"]) if "chl" in losses else None,
+            "chl_valid_count": int(losses["chl_valid_count"]) if "chl_valid_count" in losses else None,
+            "val_rmse": float(val["rmse"]),
+            "val_r2": float(val["r2"]),
+        })
+        trainer.scheduler.step()
+        if val["rmse"] < best_val_rmse:
+            best_val_rmse = float(val["rmse"])
+            best_epoch = int(epoch)
+            best_state = {k: v.detach().cpu().clone() for k, v in trainer.encoder.state_dict().items()}
+            stall = 0
+        else:
+            stall += 1
+            if stall >= pat:
+                break
+    if best_state is None:
+        raise RuntimeError(f"No checkpoint selected for {arm_id}/fold{fold}")
+    trainer.encoder.load_state_dict(best_state)
+    trainer.encoder.eval()
+
+    with torch.no_grad():
+        theta_test = trainer.encoder(X_test)["theta"].cpu().numpy()
+    y_pred = np.log10(np.maximum(theta_test[:, 0], 1e-6))
+    chl_pred_log = np.log10(np.maximum(theta_test[:, 1], 1e-6))
+    y_true = np.asarray(arrays["y_test"], dtype=np.float64)
+    chl_true = np.asarray(arrays["chl_test"], dtype=np.float64)
+    chl_valid = np.isfinite(chl_true) & (chl_true > 0)
+    if not (np.isfinite(theta_test).all() and np.isfinite(y_pred).all()):
+        raise RuntimeError(f"Non-finite test prediction at {arm_id}/fold{fold}")
+
+    chl_metrics = None
+    if int(chl_valid.sum()) > 0:
+        chl_log_true = np.log10(chl_true[chl_valid])
+        chl_metrics = {
+            "n_valid": int(chl_valid.sum()),
+            "rmse_log10": _compute_rmse(chl_log_true, chl_pred_log[chl_valid]),
+            "r2_log10": _compute_r2(chl_log_true, chl_pred_log[chl_valid]),
+        }
+
+    grad_provenance = None
+    if arm_id == "masked_chl_no_lid":
+        probe_n = min(int(config["batch_size"]), int(X_train.shape[0]))
+        grad_provenance = _chl_gradient_probe(trainer, X_train[:probe_n], chl_train[:probe_n])
+        trainer.encoder.eval()
+
+    payload = {
+        "arm_id": arm_id,
+        "fold": int(fold),
+        "seed": seed,
+        "preregistration_sha256": prereg_sha256,
+        "config_sha256": config_sha,
+        "init_state_sha256": init_sha,
+        "split_sha256": {kind: unit[kind]["sha256"] for kind in ("train_inner", "val_inner", "test")},
+        "source_head": prereg["source_head"],
+        "selected_epoch": best_epoch,
+        "best_val_RMSE": best_val_rmse,
+        "epochs_ran": len(history),
+        "history": history,
+        "chl_label_counts": {
+            "train_valid": int((np.isfinite(arrays["chl_train"]) & (np.asarray(arrays["chl_train"]) > 0)).sum()),
+            "val_valid": int((np.isfinite(arrays["chl_val"]) & (np.asarray(arrays["chl_val"]) > 0)).sum()),
+            "test_valid": int(chl_valid.sum()),
+            "train_total": int(len(arrays["chl_train"])),
+            "val_total": int(len(arrays["chl_val"])),
+            "test_total": int(len(chl_true)),
+        },
+        "test": {
+            "rmse": _compute_rmse(y_true, y_pred),
+            "r2": _compute_r2(y_true, y_pred),
+            "n": int(len(y_true)),
+        },
+        "test_chl": chl_metrics,
+        "gradient_provenance": grad_provenance,
+        "predictions": {
+            "sample_index": [int(v) for v in arrays["test_index"]],
+            "observed_log_acdom": [float(v) for v in y_true],
+            "predicted_log_acdom": [float(v) for v in y_pred],
+            "chla_observed": [None if not np.isfinite(v) else float(v) for v in chl_true],
+            "chl_valid": [bool(v) for v in chl_valid],
+            "predicted_log_chl": [float(v) for v in chl_pred_log],
+            "lake_id": [str(v) for v in arrays["test_lake_ids"]],
+        },
+    }
+    return payload, best_state
+
+
+def _chl_load_completed_unit(io: PipelineIO, arm_id: str, fold: int, prereg_sha256: str) -> dict[str, Any] | None:
+    """Resume support: reuse a unit only if it matches the frozen preregistration."""
+    latest = io.latest_intermediate_dir / "chl_units" / f"{arm_id}_fold{fold}.json"
+    ckpt = io.latest_checkpoints_dir / f"chl_{arm_id}" / f"fold{fold}" / "model.pt"
+    if not latest.exists() or not ckpt.exists():
+        return None
+    payload = json.loads(latest.read_text(encoding="utf-8"))
+    if payload.get("preregistration_sha256") != prereg_sha256:
+        return None
+    if not np.isfinite(float(payload["test"]["rmse"])):
+        return None
+    torch.load(ckpt, map_location="cpu", weights_only=False)  # readability check
+    return payload
+
+
+def _chl_lake_cluster_bootstrap(pred_frame: pd.DataFrame, obs_col: str, pred_col: str,
+                                valid_only: bool, n_boot: int, confidence: float, seed: int,
+                                estimand: str) -> dict[str, Any]:
+    """Paired lake-cluster bootstrap of Delta_RMSE (both arms resampled together).
+
+    valid_only=True restricts to rows with valid Chl labels (Chl estimand).
+    """
+    rng = np.random.default_rng(seed)
+    merged = pred_frame[pred_frame["arm_id"] == "masked_chl_no_lid"].merge(
+        pred_frame[pred_frame["arm_id"] == "cdom_only_no_lid"],
+        on=["fold", "sample_index"],
+        suffixes=("_treat", "_base"),
+        validate="one_to_one",
+    )
+    if valid_only:
+        merged = merged[merged["chl_valid_treat"] & merged["chl_valid_base"]]
+    lakes = np.sort(merged["lake_id_treat"].unique())
+    lake_to_idx = {lake: i for i, lake in enumerate(lakes)}
+    sample_lake = merged["lake_id_treat"].map(lake_to_idx).to_numpy()
+    observed = merged[f"{obs_col}_treat"].to_numpy()
+    err_treat = np.square(merged[f"{pred_col}_treat"].to_numpy() - observed)
+    err_base = np.square(merged[f"{pred_col}_base"].to_numpy() - observed)
+    n_lakes = len(lakes)
+    deltas = []
+    for _ in range(n_boot):
+        counts = np.bincount(rng.integers(0, n_lakes, size=n_lakes), minlength=n_lakes)
+        weights = counts[sample_lake].astype(np.float64)
+        if weights.sum() == 0:
+            continue
+        rmse_treat = float(np.sqrt((weights * err_treat).sum() / weights.sum()))
+        rmse_base = float(np.sqrt((weights * err_base).sum() / weights.sum()))
+        deltas.append(rmse_treat - rmse_base)
+    alpha = 1.0 - confidence
+    ci_lower, ci_upper = np.percentile(deltas, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return {
+        "estimand": estimand,
+        "n_rows": int(len(merged)),
+        "n_lakes": int(n_lakes),
+        "n_boot": int(len(deltas)),
+        "confidence": float(confidence),
+        "seed": int(seed),
+        "delta_rmse_mean": float(np.mean(deltas)),
+        "ci_lower": float(ci_lower),
+        "ci_upper": float(ci_upper),
+        "note": "lakes resampled in pairs across both arms; pooled-row CIs are descriptive only",
+    }
+
+
+def run_exp_21_chl_masked_anchor(context) -> dict[str, Any]:
+    """Corrected masked-Chl anchor ablation: real matched training (Batch B2).
+
+    Trains 5 matched lake-holdout units x 2 arms under the frozen Chl
+    preregistration, with validation-aCDOM-only checkpoint selection. Summary
+    outputs are assembled only when all 10 units are complete.
+    """
+    io = PipelineIO(context)
+    root = context.root
+    prereg, prereg_sha = _chl_load_preregistration(root)
+
+    rrs_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "rrs_bands_s2a.npy", "Chl spectra input")
+    y_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "y_log_acdom.npy", "Chl aCDOM target input")
+    lake_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "lake_ids.npy", "Chl lake id input")
+    samples_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "samples.csv", "Chl label input")
+    sigma_path = _require_existing_path(resolve_sigma_instrument_path(root, context.config), "sigma input")
+
+    # Bind all inputs to the frozen preregistration hashes.
+    input_actual = {}
+    for key, path in (("rrs_bands", rrs_path), ("y_log_acdom", y_path), ("lake_ids", lake_path),
+                      ("chl_labels", samples_path), ("sigma_obs", sigma_path)):
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        expected = prereg["inputs"][key]["sha256"]
+        if actual != expected:
+            raise RuntimeError(f"Chl input {key} hash mismatch: {actual} != preregistration {expected}")
+        input_actual[key] = actual
+
+    rrs = np.load(rrs_path).astype(np.float32)
+    y_log = np.load(y_path).astype(np.float32)
+    lake_ids = np.load(lake_path, allow_pickle=True)
+    sigma_obs = np.load(sigma_path).astype(np.float32)
+    samples = pd.read_csv(samples_path)
+    chla = pd.to_numeric(samples["Chla"], errors="coerce").to_numpy(dtype=np.float64)
+
+    # Row-alignment closure re-verified at run time (not assumed). Tolerance
+    # covers float32 log10 round-trip (~2e-7 relative); misalignment is O(1).
+    acdom440 = pd.to_numeric(samples["aCDOM440"], errors="coerce").to_numpy(dtype=np.float64)
+    if not np.allclose(acdom440, np.power(10.0, y_log.astype(np.float64)), rtol=1e-4, atol=1e-4):
+        raise RuntimeError("samples.csv row alignment with y_log_acdom failed (aCDOM440 mismatch)")
+    if not (len(chla) == len(rrs) == len(y_log) == len(lake_ids)):
+        raise RuntimeError("Chl label row count mismatch with spectra/target/lake arrays")
+
+    splits_dir = _require_existing_path(root / "splits" / "lake_holdout_nested", "nested splits")
+    units: dict[tuple[str, int], dict[str, Any]] = {}
+    n_trained_this_run = 0
+    for fold in range(5):
+        unit = prereg["matched_units"][f"fold{fold}"]
+        indices = {}
+        for kind in ("train_inner", "val_inner", "test"):
+            split_path = splits_dir / f"fold{fold}_{kind}.npy"
+            actual = hashlib.sha256(split_path.read_bytes()).hexdigest()
+            if actual != unit[kind]["sha256"]:
+                raise RuntimeError(f"Chl split fold{fold}_{kind} hash mismatch with preregistration")
+            indices[kind] = np.load(split_path)
+        arrays = {
+            "X_train": rrs[indices["train_inner"]],
+            "y_train": y_log[indices["train_inner"]],
+            "chl_train": chla[indices["train_inner"]],
+            "X_val": rrs[indices["val_inner"]],
+            "y_val": y_log[indices["val_inner"]],
+            "chl_val": chla[indices["val_inner"]],
+            "X_test": rrs[indices["test"]],
+            "y_test": y_log[indices["test"]],
+            "chl_test": chla[indices["test"]],
+            "test_index": indices["test"],
+            "test_lake_ids": lake_ids[indices["test"]],
+        }
+        for arm_id in CHL_ARM_IDS:
+            existing = _chl_load_completed_unit(io, arm_id, fold, prereg_sha)
+            if existing is not None:
+                units[(arm_id, fold)] = existing
+                continue
+            payload, best_state = _chl_train_unit(fold, arm_id, prereg, prereg_sha, arrays, sigma_obs)
+            ckpt_payload = {
+                "arm_id": arm_id,
+                "fold": int(fold),
+                "model_state_dict": best_state,
+                "preprocessing": {"scaler": None, "note": "raw rrs inputs; canonical IDDBOTrainer path"},
+                "seed": payload["seed"],
+                "selected_epoch": payload["selected_epoch"],
+                "best_val_RMSE": payload["best_val_RMSE"],
+                "config_sha256": payload["config_sha256"],
+                "split_sha256": payload["split_sha256"],
+                "source_head": payload["source_head"],
+                "preregistration_sha256": prereg_sha,
+            }
+            dated_ckpt, latest_ckpt = _write_torch_checkpoint(io, f"chl_{arm_id}/fold{fold}/model.pt", ckpt_payload)
+            payload["checkpoint_sha256"] = hashlib.sha256(latest_ckpt.read_bytes()).hexdigest()
+            payload["checkpoint_path"] = io._repo_rel(latest_ckpt)
+            io.write_json(f"chl_units/{arm_id}_fold{fold}", payload, bucket="intermediate")
+            units[(arm_id, fold)] = payload
+            n_trained_this_run += 1
+
+    # Symmetry and finiteness guards: all 10 units or no summary at all.
+    expected_units = {(arm, fold) for arm in CHL_ARM_IDS for fold in range(5)}
+    if set(units) != expected_units:
+        raise RuntimeError(f"Chl units incomplete: {sorted(set(units))!r}")
+    for (arm_id, fold), payload in units.items():
+        if not (np.isfinite(payload["test"]["rmse"]) and np.isfinite(payload["best_val_RMSE"])):
+            raise RuntimeError(f"Non-finite metric in completed unit {arm_id}/fold{fold}")
+        if payload["test_chl"] is not None and not np.isfinite(payload["test_chl"]["rmse_log10"]):
+            raise RuntimeError(f"Non-finite Chl metric in completed unit {arm_id}/fold{fold}")
+
+    # ---- assemble per-sample frames ----
+    pred_rows = []
+    for (arm_id, fold), payload in sorted(units.items()):
+        preds = payload["predictions"]
+        for i in range(len(preds["sample_index"])):
+            pred_rows.append({
+                "arm_id": arm_id,
+                "fold": int(fold),
+                "sample_index": preds["sample_index"][i],
+                "lake_id": preds["lake_id"][i],
+                "observed_log_acdom": preds["observed_log_acdom"][i],
+                "predicted_log_acdom": preds["predicted_log_acdom"][i],
+                "chla_observed": preds["chla_observed"][i],
+                "chl_valid": preds["chl_valid"][i],
+                "observed_log_chl": (
+                    float(np.log10(preds["chla_observed"][i])) if preds["chl_valid"][i] else None
+                ),
+                "predicted_log_chl": preds["predicted_log_chl"][i],
+            })
+    pred_frame = pd.DataFrame(pred_rows)
+
+    # ---- paired per-fold deltas ----
+    paired_rows = []
+    for fold in range(5):
+        row = {"fold": fold}
+        for arm_id in CHL_ARM_IDS:
+            u = units[(arm_id, fold)]
+            row[f"rmse_{arm_id}"] = float(u["test"]["rmse"])
+            row[f"r2_{arm_id}"] = float(u["test"]["r2"])
+            row[f"rmse_chl_{arm_id}"] = float(u["test_chl"]["rmse_log10"]) if u["test_chl"] else None
+            row[f"test_valid_chl_{arm_id}"] = u["chl_label_counts"]["test_valid"]
+        row["delta_rmse_acdom"] = row["rmse_masked_chl_no_lid"] - row["rmse_cdom_only_no_lid"]
+        row["delta_rmse_chl"] = (
+            row["rmse_chl_masked_chl_no_lid"] - row["rmse_chl_cdom_only_no_lid"]
+            if row["rmse_chl_masked_chl_no_lid"] is not None and row["rmse_chl_cdom_only_no_lid"] is not None
+            else None
+        )
+        paired_rows.append(row)
+    paired_frame = pd.DataFrame(paired_rows)
+
+    # ---- arm summaries (pooled metrics are descriptive only) ----
+    arm_summary = {}
+    for arm_id in CHL_ARM_IDS:
+        sub = pred_frame[pred_frame["arm_id"] == arm_id]
+        observed = sub["observed_log_acdom"].to_numpy()
+        predicted = sub["predicted_log_acdom"].to_numpy()
+        vsub = sub[sub["chl_valid"]]
+        chl_obs = np.log10(vsub["chla_observed"].to_numpy(dtype=np.float64))
+        arm_summary[arm_id] = {
+            "pooled_RMSE_aCDOM_descriptive": _compute_rmse(observed, predicted),
+            "pooled_R2_aCDOM_descriptive": _compute_r2(observed, predicted),
+            "pooled_RMSE_Chl_descriptive": _compute_rmse(chl_obs, vsub["predicted_log_chl"].to_numpy()) if len(vsub) else None,
+            "per_fold_RMSE_aCDOM": [float(units[(arm_id, f)]["test"]["rmse"]) for f in range(5)],
+            "per_fold_R2_aCDOM": [float(units[(arm_id, f)]["test"]["r2"]) for f in range(5)],
+            "per_fold_RMSE_Chl": [float(units[(arm_id, f)]["test_chl"]["rmse_log10"]) if units[(arm_id, f)]["test_chl"] else None for f in range(5)],
+            "valid_chl_test_rows": int(len(vsub)),
+        }
+
+    eval_cfg = yaml.safe_load((root / "configs" / "default.yaml").read_text(encoding="utf-8")).get("evaluation", {})
+    n_boot = int(eval_cfg.get("bootstrap_n", 1000))
+    confidence = float(eval_cfg.get("confidence_level", 0.95))
+    boot_acdom = _chl_lake_cluster_bootstrap(
+        pred_frame, "observed_log_acdom", "predicted_log_acdom", False, n_boot, confidence, 42,
+        "Delta_RMSE_aCDOM = RMSE(masked_chl) - RMSE(cdom_only) on all test rows; negative favors masked_chl",
+    )
+    boot_chl = _chl_lake_cluster_bootstrap(
+        pred_frame, "observed_log_chl", "predicted_log_chl", True, n_boot, confidence, 42,
+        "Delta_RMSE_Chl = RMSE_Chl(masked_chl) - RMSE_Chl(cdom_only) on valid-label rows; negative favors masked_chl",
+    )
+
+    # ---- preregistered adopt/reject gates ----
+    delta_ni = float(prereg["adoption_rule"]["noninferiority_margin"]["delta_NI"])
+    deltas_acdom = paired_frame["delta_rmse_acdom"].to_numpy()
+    if paired_frame["delta_rmse_chl"].isna().any():
+        raise RuntimeError("A fold lacks valid Chl test labels; the preregistration requires valid-label Chl metrics in every fold")
+    deltas_chl = paired_frame["delta_rmse_chl"].to_numpy(dtype=np.float64)
+    gate_parity = True  # symmetry/finiteness guards above all passed
+    gates = {
+        "technical_and_sample_parity": {"passed": bool(gate_parity)},
+        "acdom_bootstrap_ci95_upper_below_ni": {"passed": bool(boot_acdom["ci_upper"] < delta_ni), "observed": boot_acdom["ci_upper"], "threshold": delta_ni},
+        "at_least_4_of_5_delta_acdom_below_ni": {"passed": bool(int(np.sum(deltas_acdom < delta_ni)) >= 4), "observed": int(np.sum(deltas_acdom < delta_ni))},
+        "chl_bootstrap_ci95_upper_below_0": {"passed": bool(boot_chl["ci_upper"] < 0), "observed": boot_chl["ci_upper"]},
+        "at_least_4_of_5_delta_chl_below_0": {"passed": bool(int(np.sum(deltas_chl < 0)) >= 4), "observed": int(np.sum(deltas_chl < 0))},
+        "no_nonfinite_leakage_test_selection_or_mask_asymmetry": {"passed": bool(gate_parity)},
+    }
+    decision = (
+        "ADOPT_MASKED_CHL_ANCHOR"
+        if all(g["passed"] for g in gates.values())
+        else "RENAME_CHL_AS_NUISANCE_COORDINATE"
+    )
+
+    summary = {
+        "experiment": "masked-Chl anchor ablation (Batch B2)",
+        "preregistration_sha256": prereg_sha,
+        "arms": arm_summary,
+        "paired_delta_rmse_acdom": {
+            "per_fold": [float(v) for v in deltas_acdom],
+            "mean": float(np.mean(deltas_acdom)),
+            "median": float(np.median(deltas_acdom)),
+            "range": [float(np.min(deltas_acdom)), float(np.max(deltas_acdom))],
+        },
+        "paired_delta_rmse_chl": {
+            "per_fold": [float(v) for v in deltas_chl],
+            "mean": float(np.mean(deltas_chl)),
+            "median": float(np.median(deltas_chl)),
+            "range": [float(np.min(deltas_chl)), float(np.max(deltas_chl))],
+        },
+        "chl_label_domain": {
+            "field": "samples.csv:Chla",
+            "unit": "ug/L == mg/m3",
+            "valid_rule": "finite AND Chla > 0",
+            "valid_total": int((np.isfinite(chla) & (chla > 0)).sum()),
+            "n_total": int(len(chla)),
+            "per_fold": {
+                f"fold{f}": units[(CHL_ARM_IDS[0], f)]["chl_label_counts"] for f in range(5)
+            },
+        },
+        "lake_cluster_paired_bootstrap_acdom": boot_acdom,
+        "lake_cluster_paired_bootstrap_chl": boot_chl,
+        "adoption_gates": gates,
+        "chl_decision": decision,
+    }
+
+    io.write_json("chl_anchor_summary", summary, bucket="results")
+    io.write_csv("paired_repeat_metrics", paired_frame)
+    io.write_csv("per_sample_predictions", pred_frame)
+
+    io.write_manifest_json("chl_preregistration", {
+        "path": CHL_PREREG_RELATIVE.as_posix(),
+        "sha256": prereg_sha,
+        "content": prereg,
+    })
+
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout
+    changed = [line[3:] for line in status.splitlines() if line.strip()]
+    io.write_manifest_json("chl_provenance", {
+        "training_performed": True,
+        "units_trained_this_run": n_trained_this_run,
+        "baseline_retrained_fresh": True,
+        "b1_no_lid_predictions_reused": False,
+        "git": {"head": head, "dirty": bool(changed), "tracked_changed_files": changed},
+        "preregistration_sha256": prereg_sha,
+        "input_sha256": input_actual,
+        "checkpoints": {
+            f"{arm}/fold{fold}": units[(arm, fold)]["checkpoint_sha256"]
+            for arm in CHL_ARM_IDS for fold in range(5)
+        },
+        "gradient_provenance": {
+            "masked_chl_no_lid": {
+                f"fold{fold}": units[("masked_chl_no_lid", fold)]["gradient_provenance"] for fold in range(5)
+            },
+            "cdom_only_no_lid": {f"fold{fold}": None for fold in range(5)},
+            "note": "baseline instantiates no Chl anchor and computes no supervised Chl loss",
+        },
+    })
+
+    checks = [
+        {"label": "all_10_units_complete", "observed": len(units), "expected": 10, "difference": 0.0, "tolerance": 0.0, "passed": len(units) == 10},
+        {"label": "arms_symmetric_per_fold", "observed": True, "expected": True, "difference": 0.0, "tolerance": 0.0, "passed": all((a, f) in units for a in CHL_ARM_IDS for f in range(5))},
+        {"label": "decision_present", "observed": decision, "expected": "one of ADOPT_MASKED_CHL_ANCHOR/RENAME_CHL_AS_NUISANCE_COORDINATE", "difference": 0.0, "tolerance": 0.0, "passed": decision in ("ADOPT_MASKED_CHL_ANCHOR", "RENAME_CHL_AS_NUISANCE_COORDINATE")},
+    ]
+    return {"generated_files": io.generated_files, "warnings": io.warnings, "parity": _parity(checks)}
+
+
+# ===========================================================================
+# Batch B4: matched MDN comparator (exp_22) — real matched training of
+# src.models.baselines.MDN under the B1 no-Lid protocol (identical splits,
+# seeds, budget, validation-only checkpoint selection, single test
+# evaluation). The ID-DBO side is NOT retrained here; the formal pairing and
+# lake-cluster inference live in exp_14.
+# ===========================================================================
+
+B4_PREREG_RELATIVE = Path("experiments/exp_22_matched_mdn_comparator/config/b4_preregistration.yaml")
+
+
+def _b4_load_preregistration(root: Path) -> tuple[dict[str, Any], str]:
+    path = _require_existing_path(root / B4_PREREG_RELATIVE, "B4 preregistration")
+    raw_bytes = path.read_bytes()
+    return yaml.safe_load(raw_bytes.decode("utf-8")), hashlib.sha256(raw_bytes).hexdigest()
+
+
+def _b4_train_unit(fold: int, prereg: dict[str, Any], prereg_sha256: str,
+                   arrays: dict[str, np.ndarray],
+                   max_epochs: int | None = None, patience: int | None = None) -> tuple[dict[str, Any], dict[str, torch.Tensor]]:
+    """Train one fold's matched MDN; returns (JSON payload, best state_dict).
+
+    Checkpoint selection uses the validation mixture-mean RMSE only; the test
+    split is evaluated exactly once, after the best validation state is
+    restored. Any non-finite loss/prediction/sigma raises
+    MDN_NUMERICAL_FAILURE (no rescue by retuning).
+    """
+    unit = prereg["matched_units"][f"fold{fold}"]
+    seed = int(unit["repeat_seed"])
+    md = prereg["mdn_definition"]
+    config: dict[str, Any] = {
+        "class": md["class"],
+        "n_input": int(md["n_input"]),
+        "n_components": int(md["n_components"]),
+        "hidden_dims": [int(v) for v in md["hidden_dims"]],
+        "dropout": float(md["dropout"]),
+        "scaler": "none",
+        "training_loss": "mdn_negative_log_likelihood",
+        "point_prediction": "mixture_expectation_sum(pi_k * mu_k)",
+        "optimizer": {"class": "AdamW", "learning_rate": float(md["optimizer"]["learning_rate"]), "weight_decay": float(md["optimizer"]["weight_decay"])},
+        "scheduler": {"class": "CosineAnnealingLR", "T_max": int(md["scheduler"]["T_max"])},
+        "batch_size": int(md["batch_size"]),
+        "max_epochs": int(md["max_epochs"]),
+        "early_stopping_patience": int(md["early_stopping"]["patience"]),
+        "device": "cpu",
+        "seed": seed,
+    }
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    model = MDN(n_input=config["n_input"], n_components=config["n_components"],
+                hidden_dims=config["hidden_dims"], dropout=config["dropout"])
+    init_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+    init_sha = _e2_state_sha256(init_state)
+    config_sha = hashlib.sha256(
+        json.dumps(config, sort_keys=True, default=str).encode("utf-8")
+    ).hexdigest()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config["optimizer"]["learning_rate"],
+                                  weight_decay=config["optimizer"]["weight_decay"])
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=config["scheduler"]["T_max"])
+
+    X_train = torch.tensor(np.asarray(arrays["X_train"]), dtype=torch.float32)
+    y_train = torch.tensor(np.asarray(arrays["y_train"]), dtype=torch.float32)
+    X_val = torch.tensor(np.asarray(arrays["X_val"]), dtype=torch.float32)
+    y_val = np.asarray(arrays["y_val"], dtype=np.float64)
+    X_test = torch.tensor(np.asarray(arrays["X_test"]), dtype=torch.float32)
+
+    train_loader = DataLoader(TensorDataset(X_train, y_train), batch_size=config["batch_size"], shuffle=True)
+
+    epochs = int(max_epochs) if max_epochs is not None else config["max_epochs"]
+    pat = int(patience) if patience is not None else config["early_stopping_patience"]
+
+    def _mixture_mean(xb: torch.Tensor) -> torch.Tensor:
+        out = model(xb)
+        if not (torch.isfinite(out["sigma"]).all() and torch.isfinite(out["mu"]).all() and torch.isfinite(out["pi"]).all()):
+            raise RuntimeError(f"MDN_NUMERICAL_FAILURE: non-finite mixture parameters at fold{fold}")
+        return (out["pi"] * out["mu"]).sum(dim=-1)
+
+    best_val_rmse = float("inf")
+    best_state = None
+    best_epoch = -1
+    stall = 0
+    history: list[dict[str, Any]] = []
+    for epoch in range(epochs):
+        model.train()
+        epoch_losses: list[float] = []
+        for xb, yb in train_loader:
+            optimizer.zero_grad()
+            out = model(xb)
+            loss = model.mdn_loss(out["pi"], out["mu"], out["sigma"], yb)
+            if not torch.isfinite(loss):
+                raise RuntimeError(f"MDN_NUMERICAL_FAILURE: non-finite training loss at fold{fold} epoch {epoch}")
+            loss.backward()
+            optimizer.step()
+            epoch_losses.append(float(loss.item()))
+        model.eval()
+        with torch.no_grad():
+            val_pred = torch.cat([_mixture_mean(X_val[i:i + 512]) for i in range(0, X_val.shape[0], 512)]).cpu().numpy().astype(np.float64)
+        if not np.isfinite(val_pred).all():
+            raise RuntimeError(f"MDN_NUMERICAL_FAILURE: non-finite validation prediction at fold{fold} epoch {epoch}")
+        val_rmse = _compute_rmse(y_val, val_pred)
+        if not np.isfinite(val_rmse):
+            raise RuntimeError(f"MDN_NUMERICAL_FAILURE: non-finite validation RMSE at fold{fold} epoch {epoch}")
+        history.append({"epoch": int(epoch), "train_nll": float(np.mean(epoch_losses)), "val_rmse": float(val_rmse)})
+        scheduler.step()
+        if val_rmse < best_val_rmse:
+            best_val_rmse = float(val_rmse)
+            best_epoch = int(epoch)
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            stall = 0
+        else:
+            stall += 1
+            if stall >= pat:
+                break
+    if best_state is None:
+        raise RuntimeError(f"No checkpoint selected for matched MDN fold{fold}")
+    model.load_state_dict(best_state)
+    model.eval()
+
+    with torch.no_grad():
+        y_pred = torch.cat([_mixture_mean(X_test[i:i + 512]) for i in range(0, X_test.shape[0], 512)]).cpu().numpy().astype(np.float64)
+    y_true = np.asarray(arrays["y_test"], dtype=np.float64)
+    if not np.isfinite(y_pred).all():
+        raise RuntimeError(f"MDN_NUMERICAL_FAILURE: non-finite test prediction at fold{fold}")
+
+    observed_acdom = np.power(10.0, y_true)
+    bins = []
+    for value in observed_acdom:
+        label = next((name for name, lo, hi in BIN_DEFS if lo <= value < hi), ">5.0")
+        bins.append(label)
+
+    residual = y_pred - y_true
+    payload = {
+        "model_id": "matched_mdn",
+        "fold": int(fold),
+        "seed": seed,
+        "preregistration_sha256": prereg_sha256,
+        "config_sha256": config_sha,
+        "init_state_sha256": init_sha,
+        "split_sha256": {kind: unit[kind]["sha256"] for kind in ("train_inner", "val_inner", "test")},
+        "source_head": prereg["source_head"],
+        "selected_epoch": best_epoch,
+        "best_val_RMSE": best_val_rmse,
+        "epochs_ran": len(history),
+        "history": history,
+        "test": {
+            "rmse": _compute_rmse(y_true, y_pred),
+            "r2": _compute_r2(y_true, y_pred),
+            "mae": float(np.mean(np.abs(residual))),
+            "bias": float(np.mean(residual)),
+            "n": int(len(y_true)),
+            "n_lakes": int(len(set(str(v) for v in arrays["test_lake_ids"]))),
+        },
+        "predictions": {
+            "sample_index": [int(v) for v in arrays["test_index"]],
+            "observed_log_acdom": [float(v) for v in y_true],
+            "predicted_log_acdom": [float(v) for v in y_pred],
+            "lake_id": [str(v) for v in arrays["test_lake_ids"]],
+            "bin": bins,
+        },
+    }
+    return payload, best_state
+
+
+def _b4_load_completed_unit(io: PipelineIO, fold: int, prereg_sha256: str) -> dict[str, Any] | None:
+    """Resume support: reuse a unit only if it matches the frozen preregistration."""
+    latest = io.latest_intermediate_dir / "mdn_units" / f"fold{fold}.json"
+    ckpt = io.latest_checkpoints_dir / f"fold{fold}" / "model.pt"
+    if not latest.exists() or not ckpt.exists():
+        return None
+    payload = json.loads(latest.read_text(encoding="utf-8"))
+    if payload.get("preregistration_sha256") != prereg_sha256:
+        return None
+    if not np.isfinite(float(payload["test"]["rmse"])):
+        return None
+    torch.load(ckpt, map_location="cpu", weights_only=False)  # readability check
+    return payload
+
+
+def run_exp_22_matched_mdn_comparator(context) -> dict[str, Any]:
+    """Matched MDN comparator: real matched training (Batch B4).
+
+    Trains 5 MDN units under the frozen B4 preregistration with the exact
+    splits/seeds/budget of B1 no-Lid, validation-only checkpoint selection and
+    a single test evaluation per unit. Summary outputs are assembled only when
+    all 5 units are complete. The formal ID-DBO vs MDN pairing and
+    lake-cluster inference are performed by exp_14, not here.
+    """
+    io = PipelineIO(context)
+    root = context.root
+    prereg, prereg_sha = _b4_load_preregistration(root)
+
+    rrs_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "rrs_bands_s2a.npy", "B4 spectra input")
+    y_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "y_log_acdom.npy", "B4 target input")
+    lake_path = _require_existing_path(root / "data" / "processed" / "gloria_v1" / "lake_ids.npy", "B4 lake id input")
+
+    input_actual = {}
+    for key, path in (("rrs_bands", rrs_path), ("y_log_acdom", y_path), ("lake_ids", lake_path)):
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        expected = prereg["inputs"][key]["sha256"]
+        if actual != expected:
+            raise RuntimeError(f"B4 input {key} hash mismatch: {actual} != preregistration {expected}")
+        input_actual[key] = actual
+
+    rrs = np.load(rrs_path).astype(np.float32)
+    y_log = np.load(y_path).astype(np.float32)
+    lake_ids = np.load(lake_path, allow_pickle=True)
+
+    splits_dir = _require_existing_path(root / "splits" / "lake_holdout_nested", "B4 nested splits")
+    units: dict[int, dict[str, Any]] = {}
+    n_trained_this_run = 0
+    for fold in range(5):
+        unit = prereg["matched_units"][f"fold{fold}"]
+        indices = {}
+        for kind in ("train_inner", "val_inner", "test"):
+            split_path = splits_dir / f"fold{fold}_{kind}.npy"
+            actual = hashlib.sha256(split_path.read_bytes()).hexdigest()
+            if actual != unit[kind]["sha256"]:
+                raise RuntimeError(f"B4 split fold{fold}_{kind} hash mismatch with preregistration")
+            indices[kind] = np.load(split_path)
+        arrays = {
+            "X_train": rrs[indices["train_inner"]],
+            "y_train": y_log[indices["train_inner"]],
+            "X_val": rrs[indices["val_inner"]],
+            "y_val": y_log[indices["val_inner"]],
+            "X_test": rrs[indices["test"]],
+            "y_test": y_log[indices["test"]],
+            "test_index": indices["test"],
+            "test_lake_ids": lake_ids[indices["test"]],
+        }
+        existing = _b4_load_completed_unit(io, fold, prereg_sha)
+        if existing is not None:
+            units[fold] = existing
+            continue
+        payload, best_state = _b4_train_unit(fold, prereg, prereg_sha, arrays)
+        ckpt_payload = {
+            "model_id": "matched_mdn",
+            "fold": int(fold),
+            "model_state_dict": best_state,
+            "preprocessing": {"scaler": None, "note": "raw rrs inputs, identical to B1 no-Lid"},
+            "seed": payload["seed"],
+            "selected_epoch": payload["selected_epoch"],
+            "best_val_RMSE": payload["best_val_RMSE"],
+            "config_sha256": payload["config_sha256"],
+            "split_sha256": payload["split_sha256"],
+            "source_head": payload["source_head"],
+            "preregistration_sha256": prereg_sha,
+        }
+        dated_ckpt, latest_ckpt = _write_torch_checkpoint(io, f"fold{fold}/model.pt", ckpt_payload)
+        payload["checkpoint_sha256"] = hashlib.sha256(latest_ckpt.read_bytes()).hexdigest()
+        payload["checkpoint_path"] = io._repo_rel(latest_ckpt)
+        io.write_json(f"mdn_units/fold{fold}", payload, bucket="intermediate")
+        units[fold] = payload
+        n_trained_this_run += 1
+
+    if set(units) != set(range(5)):
+        raise RuntimeError(f"B4 units incomplete: {sorted(units)!r}")
+    for fold, payload in units.items():
+        if not (np.isfinite(payload["test"]["rmse"]) and np.isfinite(payload["best_val_RMSE"])):
+            raise RuntimeError(f"Non-finite metric in completed MDN unit fold{fold}")
+
+    # ---- per-sample predictions ----
+    pred_rows = []
+    for fold, payload in sorted(units.items()):
+        preds = payload["predictions"]
+        for i in range(len(preds["sample_index"])):
+            obs = preds["observed_log_acdom"][i]
+            pred = preds["predicted_log_acdom"][i]
+            pred_rows.append({
+                "model_id": "matched_mdn",
+                "fold": int(fold),
+                "seed": int(payload["seed"]),
+                "sample_index": preds["sample_index"][i],
+                "lake_id": preds["lake_id"][i],
+                "observed_log_acdom": obs,
+                "predicted_log_acdom": pred,
+                "residual": float(pred - obs),
+                "bin": preds["bin"][i],
+            })
+    pred_frame = pd.DataFrame(pred_rows)
+    if pred_frame.duplicated(subset=["fold", "sample_index"]).any():
+        raise RuntimeError("B4 per-sample output violates fold+sample_index uniqueness")
+    # Shared report bins from the original linear observations; per-unit MDN
+    # payloads keep their training-time bins as historical intermediate data.
+    pred_frame, b4_binning_provenance = reassign_report_bins(
+        pred_frame,
+        root,
+        frame_name="exp_22_per_sample_predictions",
+    )
+
+    # ---- per-fold metrics ----
+    fold_rows = []
+    for fold, payload in sorted(units.items()):
+        fold_rows.append({
+            "fold": int(fold),
+            "seed": int(payload["seed"]),
+            "n_test": int(payload["test"]["n"]),
+            "n_test_lakes": int(payload["test"]["n_lakes"]),
+            "selected_epoch": int(payload["selected_epoch"]),
+            "best_val_RMSE": float(payload["best_val_RMSE"]),
+            "test_RMSE": float(payload["test"]["rmse"]),
+            "test_R2": float(payload["test"]["r2"]),
+            "test_MAE": float(payload["test"]["mae"]),
+            "test_bias": float(payload["test"]["bias"]),
+            "checkpoint_path": payload["checkpoint_path"],
+            "checkpoint_sha256": payload["checkpoint_sha256"],
+            "config_sha256": payload["config_sha256"],
+            "split_sha256": json.dumps(payload["split_sha256"], sort_keys=True),
+        })
+    fold_frame = pd.DataFrame(fold_rows)
+
+    # ---- pooled descriptive metrics ----
+    observed = pred_frame["observed_log_acdom"].to_numpy()
+    predicted = pred_frame["predicted_log_acdom"].to_numpy()
+    bin_metrics = {}
+    for bin_name, _, _ in BIN_DEFS:
+        bsub = pred_frame[pred_frame["bin"] == bin_name]
+        bin_metrics[bin_name] = {
+            "n": int(len(bsub)),
+            "RMSE_descriptive": _compute_rmse(bsub["observed_log_acdom"].to_numpy(), bsub["predicted_log_acdom"].to_numpy()) if len(bsub) else None,
+        }
+    summary = {
+        "experiment": "matched MDN comparator (Batch B4)",
+        "preregistration_sha256": prereg_sha,
+        "protocol": {
+            "matched_to": "B1 no-Lid (exp_06 arm_id=no_lid): identical splits, seeds, budget, validation-only checkpoint selection, single test evaluation",
+            "model_class": "src.models.baselines.MDN",
+            "point_prediction": "mixture expectation sum(pi_k * mu_k)",
+            "no_hyperparameter_search": True,
+            "no_test_based_retry": True,
+        },
+        "per_fold": fold_rows,
+        "pooled_descriptive": {
+            "RMSE": _compute_rmse(observed, predicted),
+            "R2": _compute_r2(observed, predicted),
+            "note": "pooled-row statistics are descriptive only; formal inference is the exp_14 lake-cluster paired bootstrap",
+        },
+        "bin_metrics_descriptive": bin_metrics,
+        "report_binning": b4_binning_provenance,
+    }
+
+    io.write_json("matched_mdn_summary", summary, bucket="results")
+    io.write_csv("per_fold_metrics", fold_frame)
+    io.write_csv("per_sample_predictions", pred_frame)
+
+    io.write_manifest_json("b4_preregistration", {
+        "path": B4_PREREG_RELATIVE.as_posix(),
+        "sha256": prereg_sha,
+        "content": prereg,
+    })
+
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout
+    changed = [line[3:] for line in status.splitlines() if line.strip()]
+    io.write_manifest_json("training_provenance", {
+        "training_performed": True,
+        "units_trained_this_run": n_trained_this_run,
+        "git": {"head": head, "dirty": bool(changed), "tracked_changed_files": changed},
+        "preregistration_sha256": prereg_sha,
+        "input_sha256": input_actual,
+        "checkpoints": {f"fold{fold}": units[fold]["checkpoint_sha256"] for fold in range(5)},
+        "selected_epochs": {f"fold{fold}": units[fold]["selected_epoch"] for fold in range(5)},
+        "protocol_match": "splits/seeds/budget/checkpoint rule identical to B1 e2_preregistration.yaml matched_units",
+    })
+
+    checks = [
+        {"label": "all_5_units_complete", "observed": len(units), "expected": 5, "difference": 0.0, "tolerance": 0.0, "passed": len(units) == 5},
+        {"label": "per_sample_fold_sample_index_unique", "observed": True, "expected": True, "difference": 0.0, "tolerance": 0.0, "passed": not pred_frame.duplicated(subset=["fold", "sample_index"]).any()},
+        {"label": "all_metrics_finite", "observed": True, "expected": True, "difference": 0.0, "tolerance": 0.0, "passed": bool(np.isfinite(fold_frame["test_RMSE"].to_numpy()).all())},
+        {"label": "checkpoints_present", "observed": True, "expected": True, "difference": 0.0, "tolerance": 0.0, "passed": all("checkpoint_sha256" in units[f] for f in range(5))},
     ]
     return {"generated_files": io.generated_files, "warnings": io.warnings, "parity": _parity(checks)}

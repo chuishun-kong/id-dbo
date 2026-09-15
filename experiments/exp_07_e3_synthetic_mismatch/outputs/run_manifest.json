@@ -1,0 +1,93 @@
+{
+  "experiment_id": "exp_07_e3_synthetic_mismatch",
+  "generated_utc": "2026-03-21T08:24:00+00:00",
+  "config_path": "experiments/exp_07_e3_synthetic_mismatch/config/config_exp_07_e3_synthetic_mismatch.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_07_e3_synthetic_mismatch",
+    "title": "E3 OWT conditioning and synthetic mismatch analysis",
+    "paper_refs": {
+      "main_sections": [
+        "sec:results:ablations",
+        "sec:disc:low"
+      ],
+      "tables": [
+        "tab:ablation_summary"
+      ]
+    },
+    "depends_on": [
+      "exp_04_j1_cosine_compensation",
+      "exp_05_e1_main_benchmark"
+    ],
+    "dataset": {
+      "name": "Synthetic mismatch and OWT-conditioning benchmark"
+    },
+    "model": {
+      "family": "ablation_study",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.benchmarks:run_exp_07_e3_synthetic_mismatch"
+    },
+    "parameters": {
+      "compared_variants": [
+        "NoPhysics",
+        "NoPhysics_OWT"
+      ],
+      "metrics": [
+        "kendall_tau",
+        "rmse_log10"
+      ]
+    },
+    "input_contract": {
+      "required_paths": [
+        "experiments/exp_04_j1_cosine_compensation/outputs/results/latest/cosine_compensation_summary.json",
+        "experiments/exp_05_e1_main_benchmark/outputs/results/latest/method_summary.json",
+        "outputs/manifests/latest/benchmark/synthetic_mismatch_results.json",
+        "outputs/manifests/latest/benchmark/synthetic_per_seed.csv"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/synthetic_mismatch_summary.json",
+        "outputs/intermediate/latest/synthetic_per_seed.csv"
+      ]
+    },
+    "figure_specs": [],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/synthetic_mismatch_summary.json",
+        "outputs/intermediate/latest/synthetic_per_seed.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_07_e3_synthetic_mismatch/outputs/results/synthetic_mismatch_summary_20260321.json",
+      "experiments/exp_07_e3_synthetic_mismatch/outputs/results/latest/synthetic_mismatch_summary.json",
+      "experiments/exp_07_e3_synthetic_mismatch/outputs/intermediate/synthetic_per_seed_20260321.csv",
+      "experiments/exp_07_e3_synthetic_mismatch/outputs/intermediate/latest/synthetic_per_seed.csv"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "has_results",
+          "observed": true,
+          "expected": true,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "per_seed_rows",
+          "observed": 18,
+          "expected": 18,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

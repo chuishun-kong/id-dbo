@@ -401,29 +401,97 @@ def run_exp_13_hyperparameter_sensitivity(context) -> dict[str, Any]:
 
 
 def run_exp_14_significance_tests(context) -> dict[str, Any]:
+    """Formal ID-DBO(no-Lid) vs matched-MDN comparison (Batch B4 rebuild).
+
+    Inputs are the B1 no-Lid per-sample predictions (exp_06) and the matched
+    MDN per-sample predictions (exp_22); the only formal inference is the
+    lake-cluster paired bootstrap. Legacy repeat-level inferential tests and
+    pre-revision benchmark artifacts do not participate.
+    """
     io = PipelineIO(context)
     source = derive_significance_tests(context.root, inputs=context.resolved_inputs)
+    paired = source.pop("paired_predictions")
     io.write_json("significance_tests", source, bucket="results")
+    io.write_csv("paired_predictions", paired, bucket="intermediate")
+
     rows = []
-    for label, payload in source["tests"].items():
+    for row in source["paired_fold_summary"]["per_fold"]:
         rows.append(
             {
-                "test": label,
-                "n": payload["n"],
-                "mean_diff": payload["mean_diff"],
-                "p_value": payload["p_value"],
-                "significant": payload["significant"],
+                "section": "fold",
+                "fold": row["fold"],
+                "n": row["n"],
+                "rmse_iddbo_no_lid": row["rmse_iddbo_no_lid"],
+                "rmse_mdn": row["rmse_mdn"],
+                "delta_rmse": row["delta_rmse"],
+                "ci_lower": None,
+                "ci_upper": None,
             }
         )
-    io.write_csv("significance_summary", pd.DataFrame(rows))
+    boot = source["lake_cluster_paired_bootstrap"]
+    rows.append(
+        {
+            "section": "lake_cluster_paired_bootstrap",
+            "fold": None,
+            "n": source["counts"]["total_paired_rows"],
+            "rmse_iddbo_no_lid": None,
+            "rmse_mdn": None,
+            "delta_rmse": boot["point_estimate"],
+            "ci_lower": boot["ci_lower"],
+            "ci_upper": boot["ci_upper"],
+        }
+    )
+    io.write_csv("significance_summary", pd.DataFrame(rows), bucket="intermediate")
+
+    io.write_manifest_json(
+        "comparison_provenance",
+        {
+            "identity": source["identity"],
+            "counts": source["counts"],
+            "pairing": {
+                "join": "inner on [fold, sample_index], validate=one_to_one",
+                "uniqueness_asserted_both_sides": True,
+                "observed_lake_bin_consistency_asserted": True,
+                "nonfinite_predictions_rejected": True,
+                "stop_code_on_violation": "PAIRED_SAMPLE_IDENTITY_UNRESOLVED",
+            },
+            "inference": {
+                "formal": "lake_cluster_paired_bootstrap",
+                "n_boot": boot["n_boot"],
+                "confidence": boot["confidence"],
+                "seed": boot["seed"],
+                "cluster_unit": "global lake_id across all folds",
+                "pooled_row_ci": "not computed; descriptive statistics only",
+            },
+            "decisions": source["decisions"],
+        },
+    )
+
     checks = [
         {
-            "label": "tests_present",
-            "observed": len(rows),
-            "expected": 3,
-            "difference": abs(len(rows) - 3),
+            "label": "paired_rows_present",
+            "observed": source["counts"]["total_paired_rows"],
+            "expected": ">0",
+            "difference": 0.0,
             "tolerance": 0.0,
-            "passed": len(rows) >= 3,
+            "passed": source["counts"]["total_paired_rows"] > 0,
+        },
+        {
+            "label": "bootstrap_lakes_match_counts",
+            "observed": boot["n_lakes"],
+            "expected": source["counts"]["unique_lakes"],
+            "difference": abs(boot["n_lakes"] - source["counts"]["unique_lakes"]),
+            "tolerance": 0.0,
+            "passed": boot["n_lakes"] == source["counts"]["unique_lakes"],
+        },
+        {
+            "label": "decision_present",
+            "observed": source["decisions"]["GLOBAL_PERFORMANCE_DECISION"],
+            "expected": "one of SUPPORTED_NARROW_GLOBAL_ADVANTAGE/NO_GLOBAL_SUPERIORITY_CLAIM",
+            "difference": 0.0,
+            "tolerance": 0.0,
+            "passed": source["decisions"]["GLOBAL_PERFORMANCE_DECISION"]
+            in ("SUPPORTED_NARROW_GLOBAL_ADVANTAGE", "NO_GLOBAL_SUPERIORITY_CLAIM"),
         },
         {
             "label": "stale_diagnostics_ignored",

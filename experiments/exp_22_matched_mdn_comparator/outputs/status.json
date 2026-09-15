@@ -1,0 +1,92 @@
+{
+  "experiment_id": "exp_22_matched_mdn_comparator",
+  "title": "matched MDN comparator for the formal ID-DBO vs MDN statistical inference (Batch B4)",
+  "generated_utc": "2026-09-12T09:15:21+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_22_matched_mdn_comparator/config/config_exp_22_matched_mdn_comparator.yaml",
+  "runner": "src.experiment_system.runners.benchmarks:run_exp_22_matched_mdn_comparator",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "all_5_units_complete",
+        "observed": 5,
+        "expected": 5,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "per_sample_fold_sample_index_unique",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "all_metrics_finite",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "checkpoints_present",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/fold0/model_20260830T154743Z.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/fold1/model_20260830T154743Z.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/fold2/model_20260830T154743Z.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/fold3/model_20260830T154743Z.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/fold4/model_20260830T154743Z.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold0/model.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold1/model.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold2/model.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold3/model.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold4/model.pt",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/mdn_units/fold0.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/mdn_units/fold1.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/mdn_units/fold2.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/mdn_units/fold3.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/mdn_units/fold4.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/per_fold_metrics.csv",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/per_sample_predictions.csv",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/mdn_units/fold0_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/mdn_units/fold1_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/mdn_units/fold2_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/mdn_units/fold3_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/mdn_units/fold4_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/per_fold_metrics_20260830T154743Z.csv",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/per_fold_metrics_20260912T091521Z.csv",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/per_sample_predictions_20260830T154743Z.csv",
+    "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/per_sample_predictions_20260912T091521Z.csv",
+    "experiments/exp_22_matched_mdn_comparator/outputs/manifests/b4_preregistration_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/manifests/b4_preregistration_20260912T091521Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/manifests/latest/b4_preregistration.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/manifests/latest/training_provenance.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/manifests/training_provenance_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/manifests/training_provenance_20260912T091521Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/results/latest/matched_mdn_summary.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/results/matched_mdn_summary_20260830T154743Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/results/matched_mdn_summary_20260912T091521Z.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/run_manifest.json",
+    "experiments/exp_22_matched_mdn_comparator/outputs/status.json"
+  ],
+  "verified_utc": "2026-09-12T17:12:02.980873+00:00"
+}

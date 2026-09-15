@@ -1,0 +1,73 @@
+{
+  "experiment_id": "exp_23_acolite_matched_comparator",
+  "estimand": "Delta_RMSE_sat = RMSE(ID-DBO 5-unit ensemble) - RMSE(MDN 5-unit ensemble)",
+  "estimand_scope": "TARGETED_ACOLITE_1_TO_5_COHORT_ONLY",
+  "n_rows": 27,
+  "n_lakes": 4,
+  "lakes": [
+    "Burrinjuck Dam",
+    "High Rock Lake",
+    "Lake Pamamaroo",
+    "Lake Peipsi"
+  ],
+  "iddbo_ensemble_rmse": 0.6566134319786997,
+  "mdn_ensemble_rmse": 0.6862698920960117,
+  "delta_rmse_ensemble": -0.029656460117312045,
+  "unit_level_delta_rmse": {
+    "fold0": 0.1326363873895372,
+    "fold1": -0.2112800801788952,
+    "fold2": 0.05840123122977392,
+    "fold3": -0.08695110918156324,
+    "fold4": -0.15791989960391573
+  },
+  "n_units_delta_negative": 3,
+  "lake_cluster_bootstrap": {
+    "n_boot": 10000,
+    "confidence": 0.95,
+    "seed": 42,
+    "point_estimate": -0.029656460117312045,
+    "ci_lower": -0.04144228805574324,
+    "ci_upper": 0.02444482417166083
+  },
+  "leave_one_lake_out": [
+    {
+      "left_out_lake": "Burrinjuck Dam",
+      "n_rows_remaining": 21,
+      "iddbo_rmse": 0.740796491749625,
+      "mdn_rmse": 0.7741149489066873,
+      "delta_rmse": -0.033318457157062276
+    },
+    {
+      "left_out_lake": "High Rock Lake",
+      "n_rows_remaining": 25,
+      "iddbo_rmse": 0.656002804775025,
+      "mdn_rmse": 0.6905823928538043,
+      "delta_rmse": -0.034579588078779255
+    },
+    {
+      "left_out_lake": "Lake Pamamaroo",
+      "n_rows_remaining": 24,
+      "iddbo_rmse": 0.6922463981192054,
+      "mdn_rmse": 0.7244225271876322,
+      "delta_rmse": -0.03217612906842682
+    },
+    {
+      "left_out_lake": "Lake Peipsi",
+      "n_rows_remaining": 11,
+      "iddbo_rmse": 0.3217360611728425,
+      "mdn_rmse": 0.30843144656621374,
+      "delta_rmse": 0.01330461460662874
+    }
+  ],
+  "decision_gate": {
+    "ci_upper_below_zero": false,
+    "at_least_4_of_5_units_negative": false
+  },
+  "satellite_ranking_decision": "NO_SATELLITE_SUPERIORITY_CLAIM",
+  "wording_restrictions": {
+    "no_global_satellite_superiority": true,
+    "no_equivalence_or_noninferiority_claim": true,
+    "no_pvalues": true,
+    "no_extrapolation_beyond_targeted_cohort": true
+  }
+}

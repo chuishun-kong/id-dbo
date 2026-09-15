@@ -1,0 +1,39 @@
+{
+  "experiment_id": "exp_09_e5_dof_reduction",
+  "title": "E5 reduced degree-of-freedom comparison",
+  "generated_utc": "2026-03-21T08:24:00+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_09_e5_dof_reduction/config/config_exp_09_e5_dof_reduction.yaml",
+  "runner": "src.experiment_system.runners.benchmarks:run_exp_09_e5_dof_reduction",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "configurations",
+        "observed": 3,
+        "expected": 3,
+        "difference": 0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_09_e5_dof_reduction/outputs/intermediate/dof_summary_20260321.csv",
+    "experiments/exp_09_e5_dof_reduction/outputs/intermediate/latest/dof_summary.csv",
+    "experiments/exp_09_e5_dof_reduction/outputs/manifests/latest/benchmark/dof_comparison_results.json",
+    "experiments/exp_09_e5_dof_reduction/outputs/manifests/latest/diagnostics/dof_kappa_supplement.json",
+    "experiments/exp_09_e5_dof_reduction/outputs/results/dof_summary_20260321.json",
+    "experiments/exp_09_e5_dof_reduction/outputs/results/latest/dof_summary.json",
+    "experiments/exp_09_e5_dof_reduction/outputs/run_manifest.json",
+    "experiments/exp_09_e5_dof_reduction/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:46:55.758930+00:00"
+}

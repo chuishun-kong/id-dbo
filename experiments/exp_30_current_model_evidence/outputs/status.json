@@ -1,0 +1,76 @@
+{
+  "experiment_id": "exp_30_current_model_evidence",
+  "title": "Current-model descriptive evidence from saved checkpoints and predictions (Batch F)",
+  "generated_utc": "2026-09-12T09:15:59+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_30_current_model_evidence/config/config_exp_30_current_model_evidence.yaml",
+  "runner": "src.experiment_system.runners.current_model_evidence:run_exp_30_current_model_evidence",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "saved_model_prediction_identity",
+        "passed": true
+      },
+      {
+        "name": "complete_paired_predictions",
+        "passed": true
+      },
+      {
+        "name": "exact_satellite_record_mapping",
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/auxiliary_metrics_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/auxiliary_metrics_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/auxiliary_metrics_by_fold_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/auxiliary_metrics_by_fold_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/auxiliary_predictions_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/auxiliary_predictions_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/bandwise_sigma_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/bandwise_sigma_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/closure_rows_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/closure_rows_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/cohort_gram_energy_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/cohort_gram_energy_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/insitu_metrics_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/insitu_metrics_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/auxiliary_metrics.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/auxiliary_metrics_by_fold.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/auxiliary_predictions.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/bandwise_sigma.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/closure_rows.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/cohort_gram_energy.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/insitu_metrics.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/sam_by_bin.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/satellite_lake_membership.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/latest/satellite_split_membership.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/sam_by_bin_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/sam_by_bin_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/satellite_lake_membership_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/satellite_lake_membership_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/satellite_split_membership_20260905T052155Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/intermediate/satellite_split_membership_20260912T091559Z.csv",
+    "experiments/exp_30_current_model_evidence/outputs/manifests/current_model_sources_20260905T052155Z.json",
+    "experiments/exp_30_current_model_evidence/outputs/manifests/current_model_sources_20260912T091559Z.json",
+    "experiments/exp_30_current_model_evidence/outputs/manifests/latest/current_model_sources.json",
+    "experiments/exp_30_current_model_evidence/outputs/results/current_model_sam_20260905T052155Z.json",
+    "experiments/exp_30_current_model_evidence/outputs/results/current_model_sam_20260912T091559Z.json",
+    "experiments/exp_30_current_model_evidence/outputs/results/current_model_summary_20260905T052155Z.json",
+    "experiments/exp_30_current_model_evidence/outputs/results/current_model_summary_20260912T091559Z.json",
+    "experiments/exp_30_current_model_evidence/outputs/results/latest/current_model_sam.json",
+    "experiments/exp_30_current_model_evidence/outputs/results/latest/current_model_summary.json",
+    "experiments/exp_30_current_model_evidence/outputs/run_manifest.json",
+    "experiments/exp_30_current_model_evidence/outputs/status.json"
+  ],
+  "verified_utc": "2026-09-12T17:12:04.191869+00:00"
+}

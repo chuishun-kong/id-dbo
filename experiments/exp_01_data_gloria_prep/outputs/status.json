@@ -1,0 +1,74 @@
+{
+  "experiment_id": "exp_01_data_gloria_prep",
+  "title": "GLORIA preprocessing and dataset packaging",
+  "generated_utc": "2026-04-02T08:42:05+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_01_data_gloria_prep/config/config_exp_01_data_gloria_prep.yaml",
+  "runner": "src.experiment_system.runners.data_core:run_exp_01_data_gloria_prep",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "sample_count_matches_rrs",
+        "observed": 2682.0,
+        "expected": 2682.0,
+        "difference": 0.0,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "label": "sample_count_matches_targets",
+        "observed": 2682.0,
+        "expected": 2682.0,
+        "difference": 0.0,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "label": "train_indices_in_bounds",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "all_owt_clusters_present",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/acdom_distribution_20260402.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/acdom_histogram_20260321.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/acdom_histogram_20260402.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/acdom_distribution.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/acdom_histogram.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/owt_mean_spectra.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/latest/samples_geo.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/owt_mean_spectra_20260321.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/owt_mean_spectra_20260402.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/samples_geo_20260321.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/intermediate/samples_geo_20260402.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/results/dataset_package_20260321.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/results/dataset_package_20260321.json",
+    "experiments/exp_01_data_gloria_prep/outputs/results/dataset_package_20260402.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/results/dataset_package_20260402.json",
+    "experiments/exp_01_data_gloria_prep/outputs/results/latest/dataset_package.csv",
+    "experiments/exp_01_data_gloria_prep/outputs/results/latest/dataset_package.json",
+    "experiments/exp_01_data_gloria_prep/outputs/run_manifest.json",
+    "experiments/exp_01_data_gloria_prep/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:46:43.178416+00:00"
+}

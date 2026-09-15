@@ -1,0 +1,213 @@
+{
+  "seed": 42,
+  "fold": 0,
+  "sweep_axis": "learning_rate",
+  "mode": "rerun_backed_fold0_sweep",
+  "fixed_hyperparameters": {
+    "lambda_id": 0.01,
+    "lambda_spec": 0.001,
+    "patience": 30,
+    "max_epochs": 200,
+    "batch_size": 256,
+    "owt_k": 4,
+    "fix_S": 0.01217,
+    "fix_eta": 0.895
+  },
+  "results": [
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.0001,
+      "global_rmse": 0.368291974067688,
+      "global_r2": 0.5202245712280273,
+      "best_epoch": 17,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.6217295527458191
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2756944000720978
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.27888646721839905
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_learning_rate_sensitivity.py"
+    },
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.0005,
+      "global_rmse": 0.346555233001709,
+      "global_r2": 0.5751863718032837,
+      "best_epoch": 18,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.586338996887207
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2642022371292114
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.25427135825157166
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_learning_rate_sensitivity.py"
+    },
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.001,
+      "global_rmse": 0.34338051080703735,
+      "global_r2": 0.5829340219497681,
+      "best_epoch": 12,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.5950225591659546
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2561061680316925
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.2415178269147873
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_learning_rate_sensitivity.py"
+    }
+  ],
+  "rows": [
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.0001,
+      "global_rmse": 0.368291974067688,
+      "global_r2": 0.5202245712280273,
+      "best_epoch": 17,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.6217295527458191
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2756944000720978
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.27888646721839905
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_learning_rate_sensitivity.py"
+    },
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.0005,
+      "global_rmse": 0.346555233001709,
+      "global_r2": 0.5751863718032837,
+      "best_epoch": 18,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.586338996887207
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2642022371292114
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.25427135825157166
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_learning_rate_sensitivity.py"
+    },
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.001,
+      "global_rmse": 0.34338051080703735,
+      "global_r2": 0.5829340219497681,
+      "best_epoch": 12,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.5950225591659546
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2561061680316925
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.2415178269147873
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_learning_rate_sensitivity.py"
+    }
+  ],
+  "summary": {
+    "sweep_axis": "learning_rate",
+    "best_value": 0.001,
+    "best_global_rmse": 0.34338051080703735,
+    "best_global_r2": 0.5829340219497681,
+    "note": "Lower global_rmse is better; stratified RMSE is reported per concentration bin."
+  }
+}

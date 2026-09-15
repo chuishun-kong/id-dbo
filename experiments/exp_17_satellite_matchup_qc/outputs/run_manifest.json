@@ -1,0 +1,97 @@
+{
+  "experiment_id": "exp_17_satellite_matchup_qc",
+  "generated_utc": "2026-03-21T08:27:36+00:00",
+  "config_path": "experiments/exp_17_satellite_matchup_qc/config/config_exp_17_satellite_matchup_qc.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_17_satellite_matchup_qc",
+    "title": "Satellite matchup QC sweep",
+    "paper_refs": {
+      "supplementary": [
+        "satellite QC optimization"
+      ]
+    },
+    "depends_on": [
+      "exp_16_satellite_gee_extraction"
+    ],
+    "dataset": {
+      "name": "Satellite QC parameter sweep results"
+    },
+    "model": {
+      "family": "satellite_quality_control",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.satellite:run_exp_17_satellite_matchup_qc"
+    },
+    "parameters": {
+      "sweep_axes": [
+        "time_window_days",
+        "cloud_threshold",
+        "spatial_cv",
+        "min_valid_pixels"
+      ]
+    },
+    "input_contract": {
+      "named_paths": {
+        "satellite_matchup_table_csv": "data/matchup/satellite_matchup_table_full.csv",
+        "satellite_gee_full_extraction": "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/latest/satellite_gee_full_extraction.csv"
+      },
+      "required_paths": [
+        "data/matchup/satellite_matchup_table_full.csv"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/qc_sweep_results.json",
+        "outputs/results/latest/qc_best_results.json",
+        "outputs/intermediate/latest/qc_sweep_matrix.csv",
+        "outputs/figures/latest/satellite_qc_sweep_heatmap.png"
+      ]
+    },
+    "figure_specs": [
+      {
+        "figure_type": "satellite_qc_heatmap",
+        "builder": "satellite_qc_heatmap",
+        "output_name": "exp_17_satellite_matchup_qc_heatmap.png",
+        "style_profile": "single_column",
+        "inputs": [
+          "outputs/intermediate/latest/qc_sweep_matrix.csv"
+        ]
+      }
+    ],
+    "verification_plan": {
+      "mode": "schema_and_smoke",
+      "checks": [
+        "outputs/results/latest/qc_sweep_results.json",
+        "outputs/results/latest/qc_best_results.json",
+        "outputs/intermediate/latest/qc_sweep_matrix.csv",
+        "outputs/figures/latest/satellite_qc_sweep_heatmap.png"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_17_satellite_matchup_qc/outputs/results/qc_sweep_results_20260321.json",
+      "experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_sweep_results.json",
+      "experiments/exp_17_satellite_matchup_qc/outputs/results/qc_best_results_20260321.json",
+      "experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_best_results.json",
+      "experiments/exp_17_satellite_matchup_qc/outputs/intermediate/qc_sweep_matrix_20260321.csv",
+      "experiments/exp_17_satellite_matchup_qc/outputs/intermediate/latest/qc_sweep_matrix.csv",
+      "experiments/exp_17_satellite_matchup_qc/outputs/figures/satellite_qc_sweep_heatmap_20260321.png",
+      "experiments/exp_17_satellite_matchup_qc/outputs/figures/latest/satellite_qc_sweep_heatmap.png"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "sweep_rows",
+          "observed": 144,
+          "expected": 144,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

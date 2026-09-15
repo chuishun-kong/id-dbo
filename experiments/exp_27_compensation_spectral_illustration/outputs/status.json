@@ -1,0 +1,56 @@
+{
+  "experiment_id": "exp_27_compensation_spectral_illustration",
+  "title": "seven-band spectral illustration of the finite-perturbation aCDOM-eta compensation profile (Batch C-R4)",
+  "generated_utc": "2026-08-30T21:25:24+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_27_compensation_spectral_illustration/config/config_exp_27_compensation_spectral_illustration.yaml",
+  "runner": "src.experiment_system.runners.revision_cr:run_exp_27_compensation_spectral_illustration",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "frozen_input_hashes_recorded",
+        "passed": true
+      },
+      {
+        "name": "no_visual_sample_selection",
+        "passed": true
+      },
+      {
+        "name": "all_spectra_finite",
+        "passed": true
+      },
+      {
+        "name": "identity_factor_reproduces_reference",
+        "passed": true,
+        "observed": 0
+      },
+      {
+        "name": "seven_bands_present",
+        "passed": true
+      },
+      {
+        "name": "no_pvalues",
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_27_compensation_spectral_illustration/outputs/intermediate/latest/seven_band_profile_spectra.csv",
+    "experiments/exp_27_compensation_spectral_illustration/outputs/intermediate/latest/seven_band_profile_summary.csv",
+    "experiments/exp_27_compensation_spectral_illustration/outputs/intermediate/seven_band_profile_spectra_20260830T212524Z.csv",
+    "experiments/exp_27_compensation_spectral_illustration/outputs/intermediate/seven_band_profile_summary_20260830T212524Z.csv",
+    "experiments/exp_27_compensation_spectral_illustration/outputs/manifests/cr4_spectral_preregistration_20260830T212524Z.json",
+    "experiments/exp_27_compensation_spectral_illustration/outputs/manifests/latest/cr4_spectral_preregistration.json",
+    "experiments/exp_27_compensation_spectral_illustration/outputs/results/latest/seven_band_profile_summary.json",
+    "experiments/exp_27_compensation_spectral_illustration/outputs/results/seven_band_profile_summary_20260830T212524Z.json"
+  ],
+  "verified_utc": "2026-09-05T11:27:28.141071+00:00"
+}

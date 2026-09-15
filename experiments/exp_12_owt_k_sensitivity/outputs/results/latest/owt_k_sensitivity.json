@@ -1,0 +1,86 @@
+{
+  "description": "Single-fold OWT-K sensitivity (NoPhysics+OWT, fold0, seed42)",
+  "results": [
+    {
+      "K": 3,
+      "fold": 0,
+      "seed": 42,
+      "best_epoch": 9,
+      "val_RMSE": 0.4695,
+      "global_test_RMSE": 0.36372,
+      "global_test_R2": 0.53206,
+      "stratified": {
+        "<0.2": {
+          "n": 65,
+          "RMSE": 0.59933
+        },
+        "0.2-1.0": {
+          "n": 159,
+          "RMSE": 0.27192
+        },
+        "1.0-5.0": {
+          "n": 118,
+          "RMSE": 0.29314
+        },
+        ">5.0": {
+          "n": 0,
+          "RMSE": null
+        }
+      }
+    },
+    {
+      "K": 4,
+      "fold": 0,
+      "seed": 42,
+      "best_epoch": 62,
+      "val_RMSE": 0.47272,
+      "global_test_RMSE": 0.3642,
+      "global_test_R2": 0.53083,
+      "stratified": {
+        "<0.2": {
+          "n": 65,
+          "RMSE": 0.61764
+        },
+        "0.2-1.0": {
+          "n": 159,
+          "RMSE": 0.25447
+        },
+        "1.0-5.0": {
+          "n": 118,
+          "RMSE": 0.29502
+        },
+        ">5.0": {
+          "n": 0,
+          "RMSE": null
+        }
+      }
+    },
+    {
+      "K": 5,
+      "fold": 0,
+      "seed": 42,
+      "best_epoch": 12,
+      "val_RMSE": 0.47314,
+      "global_test_RMSE": 0.3629,
+      "global_test_R2": 0.53417,
+      "stratified": {
+        "<0.2": {
+          "n": 65,
+          "RMSE": 0.60705
+        },
+        "0.2-1.0": {
+          "n": 159,
+          "RMSE": 0.2675
+        },
+        "1.0-5.0": {
+          "n": 118,
+          "RMSE": 0.28686
+        },
+        ">5.0": {
+          "n": 0,
+          "RMSE": null
+        }
+      }
+    }
+  ]
+}

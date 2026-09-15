@@ -1,0 +1,57 @@
+{
+  "training_performed": true,
+  "units_trained_this_run": 0,
+  "git": {
+    "head": "3df83f54ab1ee29906c5011d300c448df480cefe",
+    "dirty": true,
+    "tracked_changed_files": [
+      "AGENTS.md",
+      "README.md",
+      "experiment_log.md",
+      "experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/kappa_stratified.csv",
+      "experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/per_sample_predictions.csv",
+      "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/e2_provenance.json",
+      "experiments/exp_06_e2_ident_reg_ablation/outputs/results/latest/ablation_summary.json",
+      "experiments/exp_06_e2_ident_reg_ablation/outputs/run_manifest.json",
+      "experiments/exp_06_e2_ident_reg_ablation/outputs/status.json",
+      "experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/per_sample_predictions.csv",
+      "experiments/exp_22_matched_mdn_comparator/outputs/results/latest/matched_mdn_summary.json",
+      "experiments/exp_30_current_model_evidence/config/config_exp_30_current_model_evidence.yaml",
+      "experiments/exp_30_current_model_evidence/outputs/status.json",
+      "figures/fig_03_current_model_framework.pdf",
+      "figures/fig_03_current_model_framework.png",
+      "figures/figure_manifest.json",
+      "src/experiment_system/derivations.py",
+      "src/experiment_system/figures/builders.py",
+      "src/experiment_system/iddbo_inference.py",
+      "src/experiment_system/runners/benchmarks.py",
+      "src/experiment_system/runners/current_model_evidence.py",
+      "src/experiment_system/runners/revision_cr.py",
+      "figures/fig03/fig_03_current_model_framework.drawio",
+      "src/experiment_system/figures/drawio_framework.py",
+      "src/experiment_system/report_binning.py",
+      "tests/test_report_binning.py"
+    ]
+  },
+  "preregistration_sha256": "b4b12e55b7a4e9cc1224710f0529d9447f00c431f112d33a02aca963214e9cdd",
+  "input_sha256": {
+    "rrs_bands": "29089918df0e2bae36b41a59fe1b2ce3a4229f6a0eea818347875a8ba9f3f60b",
+    "y_log_acdom": "9d8b8165a1e23e482e29c6b3544ab2c2c880cbc1d8d1f1ff7cb3c46cd840de5b",
+    "lake_ids": "b5c17d8829915bad6a85615d1eea890c9cad63c8991448b81b06e90a66f12b33"
+  },
+  "checkpoints": {
+    "fold0": "8e09242b1d7c67b2cfa5c88ae8c9748324242bd76d93926589d9db92919c5c54",
+    "fold1": "c24addbfe18170d7335ddefeafd37cca18683cb2c885840ba3717d448f313988",
+    "fold2": "b53cfc78ad267439a83611e9a6a045201a6c0c4dba101ab377a213536c2e6f93",
+    "fold3": "a3cfae3c9639ddad5200234050f00d74612d42d5a130afef83f75edff1e44075",
+    "fold4": "0a58c8440505bea20c204e73a0e10fc65d43a99aff9184897ba83677a0bef3a9"
+  },
+  "selected_epochs": {
+    "fold0": 80,
+    "fold1": 22,
+    "fold2": 26,
+    "fold3": 89,
+    "fold4": 29
+  },
+  "protocol_match": "splits/seeds/budget/checkpoint rule identical to B1 e2_preregistration.yaml matched_units"
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "satellite_full_download_planning",
+  "inputs": {
+    "samples_csv": "data/processed/gloria_v1/samples.csv",
+    "requests_csv": "data/matchup/download/satellite_download_requests.csv",
+    "sensors": [
+      "L8",
+      "S2A",
+      "S2B"
+    ],
+    "time_window_days": 5,
+    "spatial_window": "5x5",
+    "ac_tool": "ACOLITE",
+    "ac_version": "TBD",
+    "overlap_strategy": "allow_with_disclosure"
+  },
+  "counts": {
+    "n_valid_samples": 2650,
+    "n_unique_sites": 249,
+    "n_requests": 2518,
+    "n_skipped_unavailable": 5424,
+    "n_requests_by_sensor": {
+      "L8": 1269,
+      "S2A": 757,
+      "S2B": 492
+    }
+  },
+  "outputs": {
+    "requests_csv": "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_download_requests.csv"
+  }
+}

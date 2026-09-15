@@ -9,7 +9,6 @@ paper_refs:
   figures:
   - fig_05_stratified_rmse_comparison.png
   - fig_06_main_benchmark_results.png
-  - fig_10_residual_analysis.png
   supplementary:
   - app:scatter
 depends_on:
@@ -76,15 +75,9 @@ figure_specs:
   style_profile: single_column
   inputs:
   - experiments/exp_03_j3_condition_number/outputs/results/latest/condition_number_summary.json
-  - experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/compensation_by_bin.csv
+  - experiments/exp_04_j1_cosine_compensation/outputs/intermediate/latest/cosine_by_concentration.csv
   - outputs/intermediate/latest/method_summary.csv
   - outputs/intermediate/latest/stratified_metrics.csv
-- figure_type: residual_analysis
-  builder: residual_analysis
-  output_name: fig_10_residual_analysis.png
-  style_profile: double_column
-  inputs:
-  - outputs/intermediate/latest/residuals.csv
 - figure_type: scatter_density
   builder: scatter_density
   output_name: fig_s01_iddbo_scatter_density.png

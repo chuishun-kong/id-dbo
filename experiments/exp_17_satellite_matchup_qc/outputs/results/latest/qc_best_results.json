@@ -1,0 +1,13 @@
+{
+  "label": "Recommended QC",
+  "time_window_days": 3,
+  "cloud_max_pct": 20,
+  "cv_max": 0.2,
+  "min_valid_pixels": 12,
+  "n": 279,
+  "n_clean": 277,
+  "R2": 0.22874977501235094,
+  "RMSE": 0.5362334169797022,
+  "MAE": 0.4206905055324253,
+  "Bias": -0.24914357993391428
+}

@@ -1,0 +1,44 @@
+experiment_id: exp_27_compensation_spectral_illustration
+title: seven-band spectral illustration of the finite-perturbation aCDOM-eta compensation profile (Batch C-R4)
+paper_refs:
+  main_sections:
+  - sec:results:diagnosis
+  - sec:discussion
+  figures:
+  - fig:compensation_spectral
+depends_on:
+- exp_20_j3_allqc_diagnostics
+- exp_24_nonlinear_compensation_profile
+dataset:
+  name: exp_20 frozen NLLS reference states paired with exp_24 eta-profiled finite perturbations, seven S2A bands
+model:
+  family: revision_analysis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.revision_cr:run_exp_27_compensation_spectral_illustration
+parameters:
+  preregistration: config/cr4_spectral_preregistration.yaml
+  factors: [0.67, 1.00, 1.50]
+  bands_nm: [443, 490, 560, 665, 705, 740, 783]
+  notes: selection and aggregation rules frozen before any rendering; no visual
+    sample selection; one-dimensional eta-profiled slice of the declared
+    five-state forward model, not a multimodality proof.
+input_contract:
+  required_paths:
+  - experiments/exp_27_compensation_spectral_illustration/config/cr4_spectral_preregistration.yaml
+  - experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/theta_nlls_allqc.npy
+  - experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/nonlinear_compensation_profiles.csv
+  - src/physics/forward_model_numpy.py
+output_contract:
+  required_files:
+  - outputs/intermediate/latest/seven_band_profile_spectra.csv
+  - outputs/intermediate/latest/seven_band_profile_summary.csv
+  - outputs/results/latest/seven_band_profile_summary.json
+  - outputs/manifests/latest/cr4_spectral_preregistration.json
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks:
+  - outputs/intermediate/latest/seven_band_profile_spectra.csv
+  - outputs/intermediate/latest/seven_band_profile_summary.csv
+  - outputs/results/latest/seven_band_profile_summary.json
+  - outputs/manifests/latest/cr4_spectral_preregistration.json

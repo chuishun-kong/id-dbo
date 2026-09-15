@@ -1,0 +1,9 @@
+{
+  "total_samples": 2682,
+  "total_water_bodies": 250,
+  "total_lakes": 250,
+  "acdom_coverage_pct": 100.0,
+  "acdom_min": 0.004,
+  "acdom_max": 21.0781311070858,
+  "acdom_median": 0.6658335
+}

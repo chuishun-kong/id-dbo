@@ -1,0 +1,158 @@
+experiment_id: exp_25_satellite_seed_stability
+title: satellite seed-stability experiment, 10 seeds x 5 folds x 2 arms, zero-shot on the frozen 27-row ACOLITE cohort (Batch C-R1)
+paper_refs:
+  main_sections:
+  - sec:results:satellite
+  tables:
+  - tab:satellite_comparison
+depends_on:
+- exp_06_e2_ident_reg_ablation
+- exp_22_matched_mdn_comparator
+- exp_23_acolite_matched_comparator
+dataset:
+  name: 10-seed x 5-fold symmetric training stability on GLORIA lake-holdout splits, zero-shot on the frozen 27-row targeted ACOLITE cohort
+model:
+  family: satellite_seed_stability
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.seed_stability:run_exp_25_satellite_seed_stability
+parameters:
+  preregistration: config/cr1_seed_stability_preregistration.yaml
+  training_seeds: [42, 142, 242, 342, 442, 542, 642, 742, 842, 942]
+  arms: [iddbo_no_lid, mdn]
+  n_folds: 5
+  max_train_seconds_per_invocation: 230
+  notes: deterministic per (arm, fold, seed); resumable; summary outputs assemble
+    only when all 100 units are complete; claim ceiling NO_SATELLITE_SUPERIORITY_CLAIM.
+input_contract:
+  required_paths:
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_log_acdom.npy
+  - data/processed/gloria_v1/lake_ids.npy
+  - data/processed/gloria_v1/noise/sigma_instrument.npy
+  - splits/lake_holdout_nested
+  - experiments/exp_06_e2_ident_reg_ablation/config/e2_preregistration.yaml
+  - experiments/exp_22_matched_mdn_comparator/config/b4_preregistration.yaml
+  - experiments/exp_23_acolite_matched_comparator/config/b5_satellite_preregistration.yaml
+  - experiments/exp_23_acolite_matched_comparator/config/cohort_roster_27.csv
+  - experiments/exp_23_acolite_matched_comparator/config/acolite_input_matrix_27.csv
+  - experiments/exp_23_acolite_matched_comparator/config/observed_target_27.csv
+  - experiments/exp_23_acolite_matched_comparator/outputs/intermediate/latest/ensemble_paired_predictions.csv
+  - experiments/exp_25_satellite_seed_stability/config/cr1_seed_stability_preregistration.yaml
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/satellite_seed_stability_summary.json
+  - outputs/results/latest/satellite_error_metrics.json
+  - outputs/results/latest/satellite_error_metrics_exp23_frozen_sensitivity.json
+  - outputs/intermediate/latest/per_model_predictions.csv
+  - outputs/intermediate/latest/per_seed_ensemble_predictions.csv
+  - outputs/intermediate/latest/per_seed_metrics.csv
+  - outputs/intermediate/latest/grand_ensemble_paired_predictions.csv
+  - outputs/intermediate/latest/satellite_error_metrics.csv
+  - outputs/intermediate/latest/satellite_error_metrics_exp23_frozen_sensitivity.csv
+  - outputs/manifests/latest/cr1_seed_stability_preregistration.json
+  - outputs/manifests/latest/training_provenance.json
+  - outputs/manifests/latest/checkpoint_identity_manifest.json
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold0/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold1/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold2/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold3/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_iddbo_no_lid/fold4/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold0/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold1/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold2/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold3/seed942/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed42/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed142/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed242/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed342/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed442/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed542/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed642/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed742/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed842/model.pt
+  - outputs/checkpoints/latest/seed_stability_mdn/fold4/seed942/model.pt
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *id001

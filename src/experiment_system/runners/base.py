@@ -45,6 +45,14 @@ class PipelineIO:
     def _repo_rel(self, path: Path) -> str:
         return path.relative_to(self.context.root).as_posix()
 
+    @staticmethod
+    def _guard_dated_path(dated_path: Path) -> None:
+        """Hard-fail instead of silently overwriting an existing dated artifact."""
+        if dated_path.exists():
+            raise FileExistsError(
+                f"Refusing to overwrite existing dated artifact: {dated_path}"
+            )
+
     def _publish_latest(self, dated_path: Path, latest_path: Path) -> None:
         latest_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(dated_path, latest_path)
@@ -77,6 +85,7 @@ class PipelineIO:
         latest_path = latest_dir / f"{base_name}.json"
         dated_path.parent.mkdir(parents=True, exist_ok=True)
         latest_path.parent.mkdir(parents=True, exist_ok=True)
+        self._guard_dated_path(dated_path)
         json_payload = self._json_ready(payload)
         dated_path.write_text(json.dumps(json_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         self._publish_latest(dated_path, latest_path)
@@ -88,6 +97,7 @@ class PipelineIO:
         latest_path = latest_dir / f"{base_name}.csv"
         dated_path.parent.mkdir(parents=True, exist_ok=True)
         latest_path.parent.mkdir(parents=True, exist_ok=True)
+        self._guard_dated_path(dated_path)
         frame.to_csv(dated_path, index=False)
         self._publish_latest(dated_path, latest_path)
         return dated_path, latest_path
@@ -98,6 +108,7 @@ class PipelineIO:
         latest_path = latest_dir / f"{base_name}{extension}"
         dated_path.parent.mkdir(parents=True, exist_ok=True)
         latest_path.parent.mkdir(parents=True, exist_ok=True)
+        self._guard_dated_path(dated_path)
         dated_path.write_text(text, encoding="utf-8")
         self._publish_latest(dated_path, latest_path)
         return dated_path, latest_path
@@ -114,6 +125,7 @@ class PipelineIO:
         dated_path = directory / relative_output.parent / dated_name
         latest_path = latest_dir / relative_output
         dated_path.parent.mkdir(parents=True, exist_ok=True)
+        self._guard_dated_path(dated_path)
         shutil.copy2(source_path, dated_path)
         self._publish_latest(dated_path, latest_path)
         return dated_path, latest_path
@@ -129,6 +141,7 @@ class PipelineIO:
         dated_path = self.checkpoints_dir / relative_output.parent / dated_name
         latest_path = self.latest_checkpoints_dir / relative_output.with_suffix(suffix)
         dated_path.parent.mkdir(parents=True, exist_ok=True)
+        self._guard_dated_path(dated_path)
         np.save(dated_path, array)
         self._publish_latest(dated_path, latest_path)
         return dated_path, latest_path

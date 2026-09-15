@@ -1,0 +1,192 @@
+{
+  "experiment_id": "exp_25_satellite_seed_stability",
+  "preregistration_sha256": "b462b221cf6566cd388f434c96d53ef0182acfd5456341669dd9f46b3498048a",
+  "estimand": "Delta_RMSE = RMSE(ID-DBO no-Lid ensemble) - RMSE(matched MDN ensemble); negative favors ID-DBO",
+  "estimand_scope": "TARGETED_ACOLITE_1_TO_5_COHORT_ONLY",
+  "design": "10 seeds x 5 folds x 2 arms = 100 models; per-seed 5-fold equal-weight log10 ensemble; grand = equal-weight mean of ten seed ensembles",
+  "n_rows": 27,
+  "n_lakes": 4,
+  "lakes": [
+    "Burrinjuck Dam",
+    "High Rock Lake",
+    "Lake Pamamaroo",
+    "Lake Peipsi"
+  ],
+  "training_seeds": [
+    42,
+    142,
+    242,
+    342,
+    442,
+    542,
+    642,
+    742,
+    842,
+    942
+  ],
+  "per_seed_metrics": [
+    {
+      "seed": 42,
+      "rmse_iddbo_no_lid": 0.6556165461923935,
+      "rmse_mdn": 0.6816181560780666,
+      "delta_rmse": -0.026001609885673127
+    },
+    {
+      "seed": 142,
+      "rmse_iddbo_no_lid": 0.6438560021319315,
+      "rmse_mdn": 0.7244280685071915,
+      "delta_rmse": -0.08057206637526004
+    },
+    {
+      "seed": 242,
+      "rmse_iddbo_no_lid": 0.676413701245664,
+      "rmse_mdn": 0.8241908133674689,
+      "delta_rmse": -0.1477771121218049
+    },
+    {
+      "seed": 342,
+      "rmse_iddbo_no_lid": 0.7280779818139294,
+      "rmse_mdn": 0.7608107278873765,
+      "delta_rmse": -0.032732746073447117
+    },
+    {
+      "seed": 442,
+      "rmse_iddbo_no_lid": 0.543958077379424,
+      "rmse_mdn": 0.719698078016816,
+      "delta_rmse": -0.17574000063739192
+    },
+    {
+      "seed": 542,
+      "rmse_iddbo_no_lid": 0.6823632247157188,
+      "rmse_mdn": 0.7629295302750758,
+      "delta_rmse": -0.08056630555935707
+    },
+    {
+      "seed": 642,
+      "rmse_iddbo_no_lid": 0.5803471545698022,
+      "rmse_mdn": 0.7432513147601926,
+      "delta_rmse": -0.16290416019039033
+    },
+    {
+      "seed": 742,
+      "rmse_iddbo_no_lid": 0.5832019791613126,
+      "rmse_mdn": 0.7221957809758897,
+      "delta_rmse": -0.1389938018145771
+    },
+    {
+      "seed": 842,
+      "rmse_iddbo_no_lid": 0.5694043545985992,
+      "rmse_mdn": 0.7098881267820083,
+      "delta_rmse": -0.14048377218340913
+    },
+    {
+      "seed": 942,
+      "rmse_iddbo_no_lid": 0.7108167333101484,
+      "rmse_mdn": 0.757235414945719,
+      "delta_rmse": -0.04641868163557061
+    }
+  ],
+  "seed_level_descriptives": {
+    "rmse_iddbo_no_lid": {
+      "mean": 0.6374055755118924,
+      "sd": 0.06418467203350922,
+      "median": 0.6497362741621625,
+      "iqr": 0.09981498313052528,
+      "min": 0.543958077379424,
+      "max": 0.7280779818139294
+    },
+    "rmse_mdn": {
+      "mean": 0.7406246011595805,
+      "sd": 0.038926540545204995,
+      "median": 0.733839691633692,
+      "iqr": 0.03959439589537772,
+      "min": 0.6816181560780666,
+      "max": 0.8241908133674689
+    },
+    "delta_rmse": {
+      "mean": -0.10321902564768815,
+      "sd": 0.05642958305120861,
+      "median": -0.10978293409491857,
+      "iqr": 0.09099818952068872,
+      "min": -0.17574000063739192,
+      "max": -0.026001609885673127
+    },
+    "n_seeds_delta_negative": 10
+  },
+  "grand_ensemble": {
+    "iddbo_rmse": 0.6303591601615228,
+    "mdn_rmse": 0.7353287618916016,
+    "delta_rmse": -0.10496960173007874
+  },
+  "grand_ensemble_error_metrics": {
+    "iddbo_no_lid": {
+      "residual_definition": "residual = prediction - observation, log10 space",
+      "n": 27,
+      "rmse": 0.6303591601615228,
+      "mean_bias": -0.5367441739211076,
+      "median_signed_error": -0.6589493837714585,
+      "medae": 0.6589493837714585,
+      "proportion_positive": 0.1111111111111111,
+      "proportion_zero": 0.0,
+      "proportion_negative": 0.8888888888888888
+    },
+    "mdn": {
+      "residual_definition": "residual = prediction - observation, log10 space",
+      "n": 27,
+      "rmse": 0.7353287618916016,
+      "mean_bias": -0.6411249188688103,
+      "median_signed_error": -0.7817310614645872,
+      "medae": 0.7817310614645872,
+      "proportion_positive": 0.0,
+      "proportion_zero": 0.0,
+      "proportion_negative": 1.0
+    }
+  },
+  "lake_cluster_bootstrap_descriptive": {
+    "applied_to": "grand-ensemble Delta_RMSE",
+    "n_boot": 10000,
+    "confidence": 0.95,
+    "seed": 42,
+    "point_estimate": -0.10496960173007874,
+    "ci_lower": -0.12501865100216691,
+    "ci_upper": -0.037796119211642165,
+    "fragility_note": "only four lake clusters are resampled; this interval is a descriptive sensitivity, not a superiority test"
+  },
+  "exp23_frozen_sensitivity_annex": {
+    "source": "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/latest/ensemble_paired_predictions.csv",
+    "source_sha256": "c2ccab8111443290ff9f732a30e4d1bcd7cbe77401ae53c0f490d78bfee1555b",
+    "per_arm": {
+      "iddbo_no_lid": {
+        "residual_definition": "residual = prediction - observation, log10 space",
+        "n": 27,
+        "rmse": 0.6566134319786997,
+        "mean_bias": -0.5472148470742629,
+        "median_signed_error": -0.6938365594804676,
+        "medae": 0.6938365594804676,
+        "proportion_positive": 0.14814814814814814,
+        "proportion_zero": 0.0,
+        "proportion_negative": 0.8518518518518519
+      },
+      "mdn": {
+        "residual_definition": "residual = prediction - observation, log10 space",
+        "n": 27,
+        "rmse": 0.6862698920960117,
+        "mean_bias": -0.5697889291601947,
+        "median_signed_error": -0.6925066189229878,
+        "medae": 0.6925066189229878,
+        "proportion_positive": 0.07407407407407407,
+        "proportion_zero": 0.0,
+        "proportion_negative": 0.9259259259259259
+      }
+    }
+  },
+  "pvalue_computed": false,
+  "claim_ceiling": "NO_SATELLITE_SUPERIORITY_CLAIM",
+  "wording_restrictions": {
+    "no_satellite_superiority_claim": true,
+    "no_equivalence_or_noninferiority_claim": true,
+    "no_pvalues": true,
+    "no_extrapolation_beyond_targeted_cohort": true,
+    "no_best_seed_selection": true
+  }
+}

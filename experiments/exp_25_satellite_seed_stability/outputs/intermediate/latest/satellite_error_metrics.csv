@@ -1,0 +1,3 @@
+arm_id,residual_definition,n,rmse,mean_bias,median_signed_error,medae,proportion_positive,proportion_zero,proportion_negative
+iddbo_no_lid,"residual = prediction - observation, log10 space",27,0.6303591601615228,-0.5367441739211076,-0.6589493837714585,0.6589493837714585,0.1111111111111111,0.0,0.8888888888888888
+mdn,"residual = prediction - observation, log10 space",27,0.7353287618916016,-0.6411249188688103,-0.7817310614645872,0.7817310614645872,0.0,0.0,1.0

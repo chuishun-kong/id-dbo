@@ -3,7 +3,10 @@ ID-DBO Loss Functions.
 
 Total loss:
   L_total = L_data + lambda_spec * L_spec + lambda_prior * L_prior
-            + lambda_id * L_id + lambda_map * L_map
+            + L_id + lambda_map * L_map
+
+(L_id arrives already weighted: IdentifiabilityRegularizer.lambda_id is the
+single authoritative source of the L_id weight — Batch B1.3.)
 
 Components:
   L_data:  MSE in log-space for aCDOM(440) prediction
@@ -93,7 +96,6 @@ class IDDBOLoss(nn.Module):
         self,
         lambda_spec: float = 1.0,
         lambda_prior: float = 0.1,
-        lambda_id: float = 0.01,
         lambda_map: float = 0.01,
         use_physics_decoder: bool = True,
         use_ident_reg: bool = True,
@@ -102,7 +104,6 @@ class IDDBOLoss(nn.Module):
         super().__init__()
         self.lambda_spec = lambda_spec
         self.lambda_prior = lambda_prior
-        self.lambda_id = lambda_id
         self.lambda_map = lambda_map
 
         self.use_physics_decoder = use_physics_decoder
@@ -174,3 +175,29 @@ class IDDBOLoss(nn.Module):
         losses["total"] = losses["data"] + losses["spec"] + losses["prior"] + losses["ident"] + losses["map"]
 
         return losses
+
+
+class MaskedChlLoss(nn.Module):
+    """Optional masked log10-Chl auxiliary supervision (Batch B2).
+
+    Single authoritative owner of the Chl loss weight (lambda_chl).
+    The validity mask is strictly ``finite AND Chla > 0`` and controls ONLY
+    this loss; masked samples still contribute to all other losses. A batch
+    with zero valid Chl labels returns a finite zero loss (never NaN).
+    """
+
+    def __init__(self, lambda_chl: float = 1.0):
+        super().__init__()
+        self.lambda_chl = float(lambda_chl)
+
+    def forward(self, chl_pred_physical: torch.Tensor, chla_observed: torch.Tensor) -> dict:
+        """chl_pred_physical: (B,) encoder Chl coordinate (mg/m3 == ug/L).
+        chla_observed: (B,) raw Chla labels, NaN where missing."""
+        mask = torch.isfinite(chla_observed) & (chla_observed > 0)
+        n_valid = int(mask.sum().item())
+        if n_valid == 0:
+            return {"loss": chl_pred_physical.sum() * 0.0, "n_valid": 0}
+        log_pred = torch.log10(chl_pred_physical.clamp(min=1e-6))[mask]
+        log_true = torch.log10(chla_observed[mask])
+        loss = self.lambda_chl * torch.mean((log_pred - log_true) ** 2)
+        return {"loss": loss, "n_valid": n_valid}

@@ -1,0 +1,54 @@
+{
+  "batch": "B5",
+  "experiment_id": "exp_23_acolite_matched_comparator",
+  "preregistration_sha256": "c7de9a221d2a401bf8ff407467510590b660668c5952254f2739e32acd8bb01c",
+  "architecture_sources": {
+    "e2_preregistration": {
+      "path": "experiments/exp_06_e2_ident_reg_ablation/config/e2_preregistration.yaml",
+      "sha256": "0222680981bde7295b337eb260bd259fe44d2418ce6e8a1a1db3cf7c70b3ba8e"
+    },
+    "b4_preregistration": {
+      "path": "experiments/exp_22_matched_mdn_comparator/config/b4_preregistration.yaml",
+      "sha256": "b4b12e55b7a4e9cc1224710f0529d9447f00c431f112d33a02aca963214e9cdd"
+    }
+  },
+  "cohort_file_hashes": {
+    "cohort_roster": "ecb8e9ffe6c0f8ed49021576c136030b7f64798a094aa1b6081affabc0c2f6ce",
+    "acolite_input_matrix": "06d235cd7cd3124dc9cb2c99d43926ebfec43dd38b0647583c260e5b71059f98",
+    "observed_target": "684634c4919a52c89e22730fd05aa2aede819ec11df08f981a7056c6b9c4a3ca"
+  },
+  "cohort_source_hashes": {
+    "acolite_roster": "64408a3933ea93f037bb57834a5d5d9b5100888237ad3cb02d7b17c004ef4fec",
+    "gloria_samples": "8c399a0d10ebcacc7c1645e507988b200c051af580d1d600baa00f0784d1bc3d"
+  },
+  "checkpoint_hashes": {
+    "iddbo": {
+      "fold0": "1af3932a023452b6548ae94358f86c738aa74d653defc9dbeb5233c2f382732a",
+      "fold1": "e379d2e10f148fff61bccffffa00ff1acfa0a418b3bef1cdf9ff82ab44619a3c",
+      "fold2": "38fb60dbd03bf82bd6ab9cd214ec4c54a84123ef588f3f3f9a40efdd9f9e2c9a",
+      "fold3": "f299d2b7e51fc7687f0c3bfe8dbbf6c0836fcd272bf07b8cf231e42e1ac19233",
+      "fold4": "c60e2091ba3cc567e74791c8d2924b7f8692794ca715e5c7be43fff40e46853c"
+    },
+    "mdn": {
+      "fold0": "8e09242b1d7c67b2cfa5c88ae8c9748324242bd76d93926589d9db92919c5c54",
+      "fold1": "c24addbfe18170d7335ddefeafd37cca18683cb2c885840ba3717d448f313988",
+      "fold2": "b53cfc78ad267439a83611e9a6a045201a6c0c4dba101ab377a213536c2e6f93",
+      "fold3": "a3cfae3c9639ddad5200234050f00d74612d42d5a130afef83f75edff1e44075",
+      "fold4": "0a58c8440505bea20c204e73a0e10fc65d43a99aff9184897ba83677a0bef3a9"
+    }
+  },
+  "pairing_rule": "fold k on the ID-DBO side pairs only with fold k on the MDN side",
+  "zero_shot": "no training, no fine-tuning, no satellite scaler, no calibration; each checkpoint inferred each of the 27 rows exactly once",
+  "aggregation": "both sides: equal-weight mean of five unit log10-space predictions",
+  "bootstrap": {
+    "cluster_unit": "lake_id",
+    "n_clusters": 4,
+    "n_boot": 10000,
+    "confidence": 0.95,
+    "seed": 42,
+    "ci_method": "percentile",
+    "paired_draws": true,
+    "pvalue_computed": false
+  },
+  "satellite_ranking_decision": "NO_SATELLITE_SUPERIORITY_CLAIM"
+}

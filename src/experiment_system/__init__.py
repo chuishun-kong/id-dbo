@@ -11,6 +11,7 @@ from .runtime import (
     sync_experiment_log,
     verify_experiment,
 )
+from . import reconciliation
 
 __all__ = [
     "EXPERIMENT_GROUPS",
@@ -24,4 +25,5 @@ __all__ = [
     "show_experiment",
     "sync_experiment_log",
     "verify_experiment",
+    "reconciliation",
 ]

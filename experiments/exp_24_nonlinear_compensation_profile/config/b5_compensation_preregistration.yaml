@@ -1,0 +1,161 @@
+# Batch B5 preregistration: exp_24 nonlinear compensation profile
+# Frozen BEFORE any compensation profile is generated.
+# This is an internal, repository-frozen analysis plan. It is NOT an
+# externally registered preregistration and must never be described as one.
+
+preregistration_id: b5_compensation_preregistration
+experiment_id: exp_24_nonlinear_compensation_profile
+created_utc: "2026-08-30T00:00:00Z"
+status: frozen_before_any_profile
+registration_scope: internal_repository_frozen_analysis_plan_only
+
+# ---------------------------------------------------------------------------
+# 1. Data source (all frozen; no manual sample selection)
+# ---------------------------------------------------------------------------
+data_source:
+  reference_states:
+    path: experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/theta_nlls_allqc.npy
+    sha256: 89cf8db1ee92c98fb4e18cf3c02ad884c41a8d4246ba67df24e29af64fc9c83e
+    description: exp_20 all-QC frozen NLLS reference states, physical
+      coordinates (a_CDOM_440, Chl, TSM, S_CDOM, eta), shape (2682, 5)
+  sample_manifest:
+    path: experiments/exp_20_j3_allqc_diagnostics/outputs/intermediate/latest/sample_manifest.csv
+    sha256: a6a7f9d4cd0502a55fa1fd9b646958144998d4d9cffa9f9cd8575d2f473555fd
+  coordinate_contract_manifest:
+    path: experiments/exp_20_j3_allqc_diagnostics/outputs/manifests/latest/coordinate_contract.json
+    sha256: 620ef32062955d0f690d05241cb2d0edea923fab93c36393ebc2c4dc7ba3b459
+  lake_identity:
+    path: data/processed/gloria_v1/lake_ids.npy
+    sha256: b5c17d8829915bad6a85615d1eea890c9cad63c8991448b81b06e90a66f12b33
+    join_rule: lake_ids[global_row_index] from sample_manifest
+  sigma_instrument:
+    path: data/processed/gloria_v1/noise/sigma_instrument.npy
+    sha256: ca8347a4c10056385486587bbb7750ba9a0346e99214f9de9b8ae66219ded7e0
+  physics_config:
+    path: configs/default.yaml
+    sha256: f314712074c90b03f6bab2930f3da0717b8c0b5fb3970ada869dd9da0970b9bb
+  forward_model_implementations:
+    torch:
+      path: src/physics/forward_model.py
+      sha256: a7cfa1ac2b2b604b1ee1c4b4837b950b37a758604494ce50783b239b2737a073
+      use: local Jacobian (float64 autograd, identical to exp_20)
+    numpy:
+      path: src/physics/forward_model_numpy.py
+      sha256: 1fd3584228309922a99b553307886ebacbbbe9abaf237923527577c13fa87f3e
+      use: forward evaluations inside the eta optimizer (deterministic float64)
+  coordinate_contract_implementation:
+    path: src/physics/parameter_coordinates.py
+    sha256: fd4f5b877462912e2817a2d3330cade979fb134adbe4cf327af4fdf13bc6ecdb
+  jacobian_implementation:
+    path: src/experiment_system/producers/jacobian_diagnostics.py
+    sha256: e7fe390cb19d6f2fda59fa73dfa98677db88bdf946c62acb2220828b6b0bd5c5
+  sample_inclusion: all 2682 rows of theta_nlls_allqc.npy with finite physical
+    parameters and finite forward spectrum; no manual representative-sample
+    selection; no row is dropped for making the profile look unfavorable
+
+# ---------------------------------------------------------------------------
+# 2. Diagnostic target (wording frozen)
+# ---------------------------------------------------------------------------
+diagnostic_target:
+  definition: estimate the degree to which adjusting eta can maintain the
+    reference forward spectrum under finite multiplicative aCDOM perturbations
+  allowed_wording: finite-perturbation compensation profile
+  forbidden_wording:
+    - proof of a global nonlinear compensation manifold
+    - causal compensation law
+    - universally valid aCDOM-eta relationship
+
+# ---------------------------------------------------------------------------
+# 3. Profile definition (frozen)
+# ---------------------------------------------------------------------------
+profile:
+  reference_spectrum: F(theta_reference) per sample; all other physical
+    coordinates fixed at their reference values
+  acdom_grid_multiplicative: [0.50, 0.67, 0.80, 1.00, 1.25, 1.50, 2.00]
+  acdom_bounds: {min: 0.01, max: 50.0, unit: m^-1}
+  out_of_bounds_policy: grid points whose perturbed aCDOM falls outside
+    [0.01, 50.0] are marked out_of_bounds; they are NOT silently clipped and
+    NOT treated as valid grid points
+  optimized_coordinate: eta only (all other coordinates frozen)
+  eta_bounds: {min: 0.0, max: 2.5}
+  objective: mean over the 7 bands of
+    ((F_b(theta_perturbed) - F_b(theta_reference)) / sigma_instrument_b)^2
+    (observation-whitened spectral misfit)
+  optimizer:
+    implementation: scipy.optimize.minimize
+    method: L-BFGS-B
+    initial_point: eta_reference (already inside the frozen bounds)
+    maxiter: 500
+    ftol: 1.0e-15
+    gtol: 1.0e-12
+  failure_policy: every sample x grid point is attempted; optimizer status is
+    recorded as converged / maxiter_reached / nonfinite_objective; failures are
+    never silently deleted
+  boundary_hit_definition: profiled eta within 1e-6 of an eta bound
+  boundary_hit_policy: recorded, never removed
+  local_jacobian_prediction:
+    definition: >
+      Using the same row-whitened dimensionless J_u construction as exp_20
+      (autograd float64 Jacobian of F w.r.t. physical parameters, chained to
+      normalized u coordinates via dp/du, rows divided by sigma_instrument),
+      let j_a and j_eta be the a_CDOM_440 and eta columns. For perturbation
+      factor f, delta_u_a = log10(f) / delta_q[a_CDOM_440]; the local linear
+      prediction is delta_u_eta = -(j_eta . j_a) / (j_eta . j_eta) * delta_u_a
+      and local_jacobian_predicted_eta_delta = delta_u_eta * delta_q[eta].
+      If j_eta . j_eta == 0 the field is NaN and the row is flagged.
+  departure_field: finite_perturbation_departure_from_local_prediction =
+    eta_delta - local_jacobian_predicted_eta_delta
+
+# ---------------------------------------------------------------------------
+# 4. Structured outputs schema (per sample x grid point row)
+# ---------------------------------------------------------------------------
+output_schema:
+  - sample_index
+  - lake_id
+  - aCDOM_bin
+  - reference_aCDOM
+  - reference_eta
+  - aCDOM_factor
+  - perturbed_aCDOM
+  - profiled_eta
+  - eta_delta
+  - whitened_spectral_misfit
+  - boundary_hit
+  - optimization_status
+  - local_Jacobian_predicted_eta_delta
+  - finite_perturbation_departure_from_local_prediction
+
+# ---------------------------------------------------------------------------
+# 5. Summary rules (frozen)
+# ---------------------------------------------------------------------------
+summary:
+  bins:
+    - {label: "<0.2", lo: 0.0, hi: 0.2}
+    - {label: "0.2-1.0", lo: 0.2, hi: 1.0}
+    - {label: "1.0-5.0", lo: 1.0, hi: 5.0}
+    - {label: ">5.0", lo: 5.0, hi: .inf}
+  bin_variable: reference_aCDOM (linear, m^-1)
+  report: median and IQR per bin per aCDOM_factor over valid optimized rows
+  counts: valid sample count and lake count per bin
+  boundary_hit_rate: reported overall and per bin
+  optimization_failure_rate: reported overall and per bin
+  subgroup_p_value: forbidden
+  cherry_picking: forbidden (no selection of best-looking lakes or samples)
+
+# ---------------------------------------------------------------------------
+# 6. Figure contract
+# ---------------------------------------------------------------------------
+figure:
+  output: figures/exp_24_nonlinear_compensation_profile.png
+  data_source: exp_24 structured outputs only (never any historical PNG, never
+    paper/JSTARS or paper/jrs figure files)
+  hardcoded_result_numbers: forbidden
+  manual_curve_selection: forbidden
+  panels:
+    A: median and IQR of profiled eta change vs aCDOM factor per aCDOM bin,
+      reference factor=1.00 marked
+    B: whitened spectral misfit vs perturbation magnitude (|log10(factor)|),
+      showing where local compensation breaks down under finite perturbation
+    C: finite-perturbation eta change vs local Jacobian prediction departure,
+      separating local-linear from finite-perturbation nonlinear compensation
+  figure_manifest: figures/figure_manifest.json updated with input file SHA-256

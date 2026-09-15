@@ -1,0 +1,223 @@
+{
+  "experiment_id": "exp_24_nonlinear_compensation_profile",
+  "generated_utc": "2026-08-30T18:17:44+00:00",
+  "config_path": "experiments/exp_24_nonlinear_compensation_profile/config/config_exp_24_nonlinear_compensation_profile.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_24_nonlinear_compensation_profile",
+    "title": "Finite-perturbation nonlinear compensation profile (Batch B5)",
+    "paper_refs": {
+      "main_sections": [
+        "sec:results:diagnosis",
+        "sec:discussion"
+      ],
+      "tables": []
+    },
+    "depends_on": [
+      "exp_20_j3_allqc_diagnostics"
+    ],
+    "dataset": {
+      "name": "exp_20 frozen all-QC NLLS reference states (2682 samples)"
+    },
+    "model": {
+      "family": "jacobian_diagnosis",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.compensation:run_exp_24_nonlinear_compensation_profile"
+    },
+    "parameters": {
+      "profile_type": "finite-perturbation compensation profile (aCDOM multiplicative grid, eta-only bounded re-optimization, observation-whitened spectral misfit)",
+      "acdom_grid_multiplicative": [
+        0.5,
+        0.67,
+        0.8,
+        1.0,
+        1.25,
+        1.5,
+        2.0
+      ],
+      "preregistration": "config/b5_compensation_preregistration.yaml",
+      "training_performed": false
+    },
+    "input_contract": {
+      "required_paths": [
+        "experiments/exp_24_nonlinear_compensation_profile/config/b5_compensation_preregistration.yaml",
+        "experiments/exp_24_nonlinear_compensation_profile/config/b5_1_optimizer_status_addendum.yaml",
+        "experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/theta_nlls_allqc.npy",
+        "experiments/exp_20_j3_allqc_diagnostics/outputs/intermediate/latest/sample_manifest.csv",
+        "experiments/exp_20_j3_allqc_diagnostics/outputs/manifests/latest/coordinate_contract.json",
+        "data/processed/gloria_v1/lake_ids.npy",
+        "data/processed/gloria_v1/noise/sigma_instrument.npy",
+        "configs/default.yaml"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/nonlinear_compensation_summary.json",
+        "outputs/intermediate/latest/nonlinear_compensation_profiles.csv",
+        "outputs/intermediate/latest/bin_profile_summary.csv",
+        "outputs/manifests/latest/b5_compensation_preregistration.json",
+        "outputs/manifests/latest/b5_1_optimizer_status_addendum.json",
+        "outputs/manifests/latest/compensation_provenance.json"
+      ]
+    },
+    "figure_specs": [
+      {
+        "figure_type": "nonlinear_compensation_profile",
+        "builder": "nonlinear_compensation_profile",
+        "output_name": "exp_24_nonlinear_compensation_profile.png",
+        "style_profile": "double_column",
+        "inputs": [
+          "outputs/intermediate/latest/bin_profile_summary.csv",
+          "outputs/intermediate/latest/nonlinear_compensation_profiles.csv"
+        ]
+      }
+    ],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/nonlinear_compensation_summary.json",
+        "outputs/intermediate/latest/nonlinear_compensation_profiles.csv",
+        "outputs/intermediate/latest/bin_profile_summary.csv",
+        "outputs/manifests/latest/b5_compensation_preregistration.json",
+        "outputs/manifests/latest/b5_1_optimizer_status_addendum.json",
+        "outputs/manifests/latest/compensation_provenance.json"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/nonlinear_compensation_profiles_20260830T181744Z.csv",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/nonlinear_compensation_profiles.csv",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/bin_profile_summary_20260830T181744Z.csv",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/bin_profile_summary.csv",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/results/nonlinear_compensation_summary_20260830T181744Z.json",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/results/latest/nonlinear_compensation_summary.json",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/b5_compensation_preregistration_20260830T181744Z.json",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/latest/b5_compensation_preregistration.json",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/b5_1_optimizer_status_addendum_20260830T181744Z.json",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/latest/b5_1_optimizer_status_addendum.json",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/compensation_provenance_20260830T181744Z.json",
+      "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/latest/compensation_provenance.json"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "name": "frozen_input_hashes_match",
+          "passed": true
+        },
+        {
+          "name": "no_manual_sample_selection",
+          "passed": true
+        },
+        {
+          "name": "grid_matches_preregistration",
+          "passed": true
+        },
+        {
+          "name": "out_of_bounds_marked_not_clipped",
+          "passed": true
+        },
+        {
+          "name": "eta_bounds_enforced",
+          "passed": true
+        },
+        {
+          "name": "boundary_hits_retained",
+          "passed": true
+        },
+        {
+          "name": "optimizer_failures_retained",
+          "passed": true
+        },
+        {
+          "name": "local_jacobian_fields_separate",
+          "passed": true
+        },
+        {
+          "name": "bin_summary_recomputable",
+          "passed": true
+        },
+        {
+          "name": "no_subgroup_pvalues",
+          "passed": true
+        }
+      ]
+    },
+    "summary": {
+      "experiment_id": "exp_24_nonlinear_compensation_profile",
+      "profile_type": "finite_perturbation compensation profile",
+      "reference_states": "exp_20 all-QC frozen NLLS states (2682 rows)",
+      "n_states_total": 2682,
+      "n_excluded_nonfinite_params": 0,
+      "n_excluded_nonfinite_spectrum": 0,
+      "n_samples_profiled": 2682,
+      "n_lakes": 250,
+      "grid": [
+        0.5,
+        0.67,
+        0.8,
+        1.0,
+        1.25,
+        1.5,
+        2.0
+      ],
+      "n_profile_rows": 18774,
+      "n_valid_optimized_rows": 18302,
+      "n_out_of_bounds_rows": 472,
+      "optimizer_failure_rate": 0.0,
+      "boundary_hit_rate_valid_rows": 0.4320839252540706,
+      "optimization_status_counts": {
+        "converged": 14011,
+        "identity_reference": 2682,
+        "abnormal_termination": 1609,
+        "out_of_bounds": 472
+      },
+      "b5_1_optimizer_honesty": {
+        "addendum": "config/b5_1_optimizer_status_addendum.yaml",
+        "n_abnormal_termination": 1609,
+        "n_maxiter_reached_genuine": 0,
+        "n_identity_reference_rows": 2682,
+        "n_certified_non_success": 1609,
+        "n_uncertified_non_success_excluded_from_summaries": 0,
+        "certification_tolerances": {
+          "eta_abs": 1e-06,
+          "objective": "abs diff <= 1e-9 + 1e-9*|objective|"
+        },
+        "raw_status_codes": {
+          "0.0": 14011,
+          "2.0": 1609
+        }
+      },
+      "per_bin_counts": {
+        "<0.2": {
+          "n_samples": 550,
+          "n_lakes": 61
+        },
+        "0.2-1.0": {
+          "n_samples": 1046,
+          "n_lakes": 144
+        },
+        "1.0-5.0": {
+          "n_samples": 1012,
+          "n_lakes": 167
+        },
+        ">5.0": {
+          "n_samples": 74,
+          "n_lakes": 37
+        }
+      },
+      "wording_restrictions": {
+        "allowed": "finite-perturbation compensation profile",
+        "forbidden": [
+          "proof of a global nonlinear compensation manifold",
+          "causal compensation law",
+          "universally valid aCDOM-eta relationship"
+        ]
+      },
+      "no_subgroup_pvalues": true,
+      "no_manual_sample_selection": true
+    }
+  }
+}

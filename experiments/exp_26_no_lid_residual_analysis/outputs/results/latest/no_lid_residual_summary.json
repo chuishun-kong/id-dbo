@@ -1,0 +1,87 @@
+{
+  "experiment_id": "exp_26_no_lid_residual_analysis",
+  "residual_definition": "residual = prediction - observation, log10 space",
+  "input": {
+    "path": "experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/per_sample_predictions.csv",
+    "sha256": "5d80c2b211716d3dbed9d5dc665336b7a306b49c63eb8f6e1c1d23c1b6a520ea",
+    "arm_filter": "arm_id == 'no_lid' (canonical recommended model)",
+    "n_rows_total": 3946,
+    "n_rows_no_lid": 1973
+  },
+  "bin_recompute_mismatch_count": 0,
+  "report_binning": {
+    "basis": "original linear aCDOM440 from data/processed/gloria_v1/samples.csv",
+    "endpoint_convention": "half-open bins [-inf,0.2) [0.2,1.0) [1.0,5.0) [5.0,+inf)",
+    "shared_module": "src/experiment_system/report_binning.py"
+  },
+  "global": {
+    "mean_residual": 0.007799097902701285,
+    "median_residual": -0.03478386253118519,
+    "sd_residual": 0.40075052067328254,
+    "rmse": 0.4007248511964811,
+    "proportion_positive": 0.45919918905220475
+  },
+  "per_bin": {
+    "<0.2": {
+      "n": 316,
+      "mean_residual": 0.4877237382881296,
+      "median_residual": 0.42950040102005016,
+      "rmse": 0.6635431620458349,
+      "proportion_positive": 0.8449367088607594
+    },
+    "0.2-1.0": {
+      "n": 952,
+      "mean_residual": 0.05150592225038984,
+      "median_residual": 0.04990412294864656,
+      "rmse": 0.2799601478662895,
+      "proportion_positive": 0.5819327731092437
+    },
+    "1.0-5.0": {
+      "n": 685,
+      "mean_residual": -0.24924142137951605,
+      "median_residual": -0.22296236455440518,
+      "rmse": 0.35739305162622165,
+      "proportion_positive": 0.12408759124087591
+    },
+    ">5.0": {
+      "n": 20,
+      "mean_residual": -0.8518172737210989,
+      "median_residual": -0.7751974081620574,
+      "rmse": 0.8827000327864107,
+      "proportion_positive": 0.0
+    }
+  },
+  "smoothed_trend_by_region": {
+    "<0.2": {
+      "n_grid": 6779,
+      "smoothed_mean": 0.41434602393464465,
+      "fraction_above_zero": 1.0,
+      "fraction_below_zero": 0.0
+    },
+    "0.2-1.0": {
+      "n_grid": 3112,
+      "smoothed_mean": -0.0023305516849903797,
+      "fraction_above_zero": 0.47397172236503854,
+      "fraction_below_zero": 0.5260282776349614
+    },
+    "1.0-5.0": {
+      "n_grid": 3111,
+      "smoothed_mean": -0.13906095686395065,
+      "fraction_above_zero": 0.0,
+      "fraction_below_zero": 1.0
+    },
+    ">5.0": {
+      "n_grid": 2782,
+      "smoothed_mean": -0.27945102466581667,
+      "fraction_above_zero": 0.0,
+      "fraction_below_zero": 1.0
+    }
+  },
+  "smoother": "identical _robust_smooth_curve as the fig_10 builder (fixed bandwidth rule; no narrative-driven tuning)",
+  "narrative_check": {
+    "sentence_under_test": "pooled mean residual close to zero; smoothed trend overestimated below 0.2 m^-1 and underestimated in 1.0-5.0 m^-1",
+    "overestimate_means": "residual = prediction - observation > 0",
+    "smoothed_mean_below_0.2": 0.41434602393464465,
+    "smoothed_mean_1.0_to_5.0": -0.13906095686395065
+  }
+}

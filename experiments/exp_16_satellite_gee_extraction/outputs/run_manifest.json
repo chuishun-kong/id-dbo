@@ -1,0 +1,93 @@
+{
+  "experiment_id": "exp_16_satellite_gee_extraction",
+  "generated_utc": "2026-03-21T08:27:36+00:00",
+  "config_path": "experiments/exp_16_satellite_gee_extraction/config/config_exp_16_satellite_gee_extraction.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_16_satellite_gee_extraction",
+    "title": "Satellite GEE extraction workflow",
+    "paper_refs": {
+      "supplementary": [
+        "satellite GEE extraction"
+      ]
+    },
+    "depends_on": [
+      "exp_15_satellite_catalog_queue"
+    ],
+    "dataset": {
+      "name": "Satellite GEE extraction manifests and extracted matchup table"
+    },
+    "model": {
+      "family": "satellite_extraction",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.satellite:run_exp_16_satellite_gee_extraction"
+    },
+    "parameters": {
+      "sensors": [
+        "S2A",
+        "S2B"
+      ],
+      "window": "5x5"
+    },
+    "input_contract": {
+      "named_paths": {
+        "satellite_gee_full_csv": "data/matchup/satellite_rrs_gee_full.csv",
+        "satellite_gee_pilot_csv": "data/matchup/satellite_rrs_gee_pilot.csv",
+        "satellite_gee_full_config": "configs/satellite_gee_full.yaml",
+        "satellite_gee_pilot_config": "configs/satellite_gee_pilot.yaml"
+      },
+      "required_paths": [
+        "experiments/exp_15_satellite_catalog_queue/outputs/manifests/latest/satellite_download_queue_summary.json",
+        "data/processed/gloria_v1/samples.csv"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/manifests/latest/gee_extraction_manifest.json",
+        "outputs/manifests/latest/gee_pilot_manifest.json",
+        "outputs/intermediate/latest/satellite_gee_full_extraction.csv",
+        "outputs/intermediate/latest/satellite_gee_pilot_extraction.csv",
+        "outputs/intermediate/latest/gee_extraction_preview.csv"
+      ]
+    },
+    "figure_specs": [],
+    "verification_plan": {
+      "mode": "schema_and_smoke",
+      "checks": [
+        "outputs/manifests/latest/gee_extraction_manifest.json",
+        "outputs/manifests/latest/gee_pilot_manifest.json",
+        "outputs/intermediate/latest/satellite_gee_full_extraction.csv",
+        "outputs/intermediate/latest/satellite_gee_pilot_extraction.csv",
+        "outputs/intermediate/latest/gee_extraction_preview.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/satellite_gee_full_extraction_20260321.csv",
+      "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/latest/satellite_gee_full_extraction.csv",
+      "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/satellite_gee_pilot_extraction_20260321.csv",
+      "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/latest/satellite_gee_pilot_extraction.csv",
+      "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/gee_extraction_preview_20260321.csv",
+      "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/latest/gee_extraction_preview.csv",
+      "experiments/exp_16_satellite_gee_extraction/outputs/manifests/gee_extraction_manifest_20260321.json",
+      "experiments/exp_16_satellite_gee_extraction/outputs/manifests/latest/gee_extraction_manifest.json",
+      "experiments/exp_16_satellite_gee_extraction/outputs/manifests/gee_pilot_manifest_20260321.json",
+      "experiments/exp_16_satellite_gee_extraction/outputs/manifests/latest/gee_pilot_manifest.json"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "gee_success_positive",
+          "observed": 397,
+          "expected": 397,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

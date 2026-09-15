@@ -23,11 +23,12 @@ S2A_WAVELENGTHS = np.array([443, 490, 560, 665, 705, 740, 783], dtype=np.float64
 # These are retained 7-band implementation constants anchored to Pope & Fry
 # (1997, Appl. Opt. 36:8710-8723, DOI:10.1364/AO.36.008710) for 443-705 nm and
 # Kou et al. (1993, Appl. Opt. 32:3531-3540, DOI:10.1364/AO.32.003531) for
-# 740-783 nm. The current constants are point interpolations at the nominal band
-# centers and are not, in general, equal to official SRF-weighted integrals over
-# the Sentinel-2A spectral response functions. They should therefore be cited as
-# repository implementation constants, not as exact official-SRF integrals.
-# Reference values at the nominal band labels are:
+# 740-783 nm. A dedicated audit against the official Sentinel-2A SRF workbook
+# is recorded in docs/reviews/reconciliation/2026-03-21-aw-srf-audit.md and
+# shows that the current constants are not, in general, equal to official
+# SRF-weighted reconstructions. They should therefore be cited as repository
+# implementation constants, not as exact official-SRF integrals.
+# Point-interpolated reference values at the nominal band labels are:
 # 443: ~0.00707, 490: 0.0150, 560: 0.0619, 665: 0.429, 705: 0.704,
 # 740: 2.768, 783: 2.632 m^-1.
 # ===========================================================================

@@ -28,7 +28,14 @@ output_contract:
   - outputs/results/latest/qc_sweep_results.json
   - outputs/results/latest/qc_best_results.json
   - outputs/intermediate/latest/qc_sweep_matrix.csv
-figure_specs: []
+  - outputs/figures/latest/satellite_qc_sweep_heatmap.png
+figure_specs:
+- figure_type: satellite_qc_heatmap
+  builder: satellite_qc_heatmap
+  output_name: exp_17_satellite_matchup_qc_heatmap.png
+  style_profile: single_column
+  inputs:
+  - outputs/intermediate/latest/qc_sweep_matrix.csv
 verification_plan:
   mode: schema_and_smoke
   checks: *id001

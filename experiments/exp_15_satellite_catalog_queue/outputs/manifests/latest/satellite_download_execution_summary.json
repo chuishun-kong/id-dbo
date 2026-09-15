@@ -1,0 +1,13 @@
+{
+  "scope": "satellite_download_execution",
+  "inputs": {
+    "manifest_csv": "data/matchup/download/satellite_download_manifest.csv",
+    "download_root": "data/raw/satellite"
+  },
+  "counts": {
+    "n_attempted": 6,
+    "n_downloaded": 6,
+    "n_failed": 0,
+    "n_pending": 4
+  }
+}

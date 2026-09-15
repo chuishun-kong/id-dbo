@@ -1,0 +1,155 @@
+{
+  "experiment_id": "exp_19_auxiliary_realism",
+  "generated_utc": "2026-04-05T10:01:05+00:00",
+  "config_path": "experiments/exp_19_auxiliary_realism/config/config_exp_19_auxiliary_realism.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_19_auxiliary_realism",
+    "title": "Auxiliary-parameter realism check",
+    "paper_refs": {
+      "main_sections": [
+        "sec:results:auxiliary",
+        "sec:disc:design"
+      ],
+      "figures": [
+        "fig_11_auxiliary_realism.png"
+      ],
+      "supplementary": [
+        "fig:supp_auxiliary_realism"
+      ],
+      "tables": [
+        "tab:supp_auxiliary_realism"
+      ]
+    },
+    "depends_on": [
+      "exp_05_e1_main_benchmark"
+    ],
+    "dataset": {
+      "name": "GLORIA pooled five-repeat test predictions with observed Chl-a and TSS proxy labels"
+    },
+    "model": {
+      "family": "posthoc_diagnostic",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.posthoc:run_exp_19_auxiliary_realism"
+    },
+    "parameters": {
+      "repeats": 5,
+      "checkpoints_source": "Full5_OWT",
+      "targets": [
+        "Chla",
+        "TSS"
+      ]
+    },
+    "input_contract": {
+      "required_paths": [
+        "data/processed/gloria_v1/samples.csv",
+        "splits/lake_holdout_nested",
+        "experiments/exp_05_e1_main_benchmark/outputs/checkpoints/latest/iddbo_main_checkpoints"
+      ],
+      "named_paths": {
+        "samples_table": "data/processed/gloria_v1/samples.csv",
+        "lake_holdout_nested": "splits/lake_holdout_nested",
+        "iddbo_main_checkpoints": "experiments/exp_05_e1_main_benchmark/outputs/checkpoints/latest/iddbo_main_checkpoints"
+      }
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/auxiliary_realism_summary.json",
+        "outputs/intermediate/latest/auxiliary_metrics.csv",
+        "outputs/intermediate/latest/auxiliary_metrics_by_fold.csv",
+        "outputs/intermediate/latest/auxiliary_predictions.csv"
+      ]
+    },
+    "figure_specs": [
+      {
+        "figure_type": "auxiliary_realism",
+        "builder": "auxiliary_realism",
+        "output_name": "fig_11_auxiliary_realism.png",
+        "style_profile": "double_column",
+        "layout": "pooled",
+        "inputs": [
+          "outputs/intermediate/latest/auxiliary_predictions.csv",
+          "outputs/intermediate/latest/auxiliary_metrics.csv"
+        ]
+      },
+      {
+        "figure_type": "auxiliary_realism_by_fold",
+        "builder": "auxiliary_realism",
+        "output_name": "fig_s04_auxiliary_realism_by_repeat.png",
+        "style_profile": "supplementary_grid",
+        "figure_size_inches": [
+          7.48,
+          4.45
+        ],
+        "layout": "by_fold",
+        "by_fold_axis_mode": "per_panel_equal",
+        "by_fold_xlabel_column": 2,
+        "inputs": [
+          "outputs/intermediate/latest/auxiliary_predictions.csv",
+          "outputs/intermediate/latest/auxiliary_metrics_by_fold.csv"
+        ]
+      }
+    ],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/auxiliary_realism_summary.json",
+        "outputs/intermediate/latest/auxiliary_metrics.csv",
+        "outputs/intermediate/latest/auxiliary_metrics_by_fold.csv",
+        "outputs/intermediate/latest/auxiliary_predictions.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_19_auxiliary_realism/outputs/results/auxiliary_realism_summary_20260405.json",
+      "experiments/exp_19_auxiliary_realism/outputs/results/latest/auxiliary_realism_summary.json",
+      "experiments/exp_19_auxiliary_realism/outputs/intermediate/auxiliary_metrics_20260405.csv",
+      "experiments/exp_19_auxiliary_realism/outputs/intermediate/latest/auxiliary_metrics.csv",
+      "experiments/exp_19_auxiliary_realism/outputs/intermediate/auxiliary_metrics_by_fold_20260405.csv",
+      "experiments/exp_19_auxiliary_realism/outputs/intermediate/latest/auxiliary_metrics_by_fold.csv",
+      "experiments/exp_19_auxiliary_realism/outputs/intermediate/auxiliary_predictions_20260405.csv",
+      "experiments/exp_19_auxiliary_realism/outputs/intermediate/latest/auxiliary_predictions.csv",
+      "experiments/exp_19_auxiliary_realism/outputs/logs/auxiliary_realism_report_20260405.md",
+      "experiments/exp_19_auxiliary_realism/outputs/logs/latest/auxiliary_realism_report.md"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "prediction_rows_present",
+          "observed": 1973,
+          "expected": 0,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "target_count",
+          "observed": 2,
+          "expected": 2,
+          "difference": 0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "tsm_log_summary_present",
+          "observed": 1682,
+          "expected": 1,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "per_fold_rows_present",
+          "observed": 10,
+          "expected": 10,
+          "difference": 0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

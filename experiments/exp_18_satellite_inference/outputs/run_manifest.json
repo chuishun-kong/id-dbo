@@ -1,0 +1,83 @@
+{
+  "experiment_id": "exp_18_satellite_inference",
+  "generated_utc": "2026-03-21T08:27:37+00:00",
+  "config_path": "experiments/exp_18_satellite_inference/config/config_exp_18_satellite_inference.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_18_satellite_inference",
+    "title": "Satellite inference and matchup evaluation",
+    "paper_refs": {
+      "supplementary": [
+        "satellite preliminary match-up"
+      ]
+    },
+    "depends_on": [
+      "exp_16_satellite_gee_extraction",
+      "exp_17_satellite_matchup_qc"
+    ],
+    "dataset": {
+      "name": "Satellite full matchup inference outputs"
+    },
+    "model": {
+      "family": "satellite_inference",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.satellite:run_exp_18_satellite_inference"
+    },
+    "parameters": {
+      "ensemble_members": 25,
+      "evaluation_domain": "gee_full_matchup"
+    },
+    "input_contract": {
+      "named_paths": {
+        "satellite_predictions_csv": "data/matchup/satellite_rrs_gee_full_with_pred.csv",
+        "satellite_matchup_table_csv": "data/matchup/satellite_matchup_table_full.csv",
+        "satellite_qc_best_results": "experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_best_results.json",
+        "satellite_gee_extraction_manifest": "experiments/exp_16_satellite_gee_extraction/outputs/manifests/latest/gee_extraction_manifest.json"
+      },
+      "required_paths": [
+        "experiments/exp_16_satellite_gee_extraction/outputs/manifests/latest/gee_extraction_manifest.json",
+        "experiments/exp_17_satellite_matchup_qc/outputs/results/latest/qc_best_results.json"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/satellite_inference_results.json",
+        "outputs/manifests/latest/satellite_inference_manifest.json",
+        "outputs/logs/latest/satellite_inference_report.md"
+      ]
+    },
+    "figure_specs": [],
+    "verification_plan": {
+      "mode": "schema_and_smoke",
+      "checks": [
+        "outputs/results/latest/satellite_inference_results.json",
+        "outputs/manifests/latest/satellite_inference_manifest.json",
+        "outputs/logs/latest/satellite_inference_report.md"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_18_satellite_inference/outputs/results/satellite_inference_results_20260321.json",
+      "experiments/exp_18_satellite_inference/outputs/results/latest/satellite_inference_results.json",
+      "experiments/exp_18_satellite_inference/outputs/manifests/satellite_inference_manifest_20260321.json",
+      "experiments/exp_18_satellite_inference/outputs/manifests/latest/satellite_inference_manifest.json",
+      "experiments/exp_18_satellite_inference/outputs/logs/satellite_inference_report_20260321.md",
+      "experiments/exp_18_satellite_inference/outputs/logs/latest/satellite_inference_report.md"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "predicted_rows",
+          "observed": 397,
+          "expected": 397,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

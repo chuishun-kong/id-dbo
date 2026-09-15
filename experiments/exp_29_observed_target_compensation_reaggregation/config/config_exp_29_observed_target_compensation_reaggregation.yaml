@@ -1,0 +1,79 @@
+experiment_id: exp_29_observed_target_compensation_reaggregation
+title: post-hoc observed-target bin alignment of the frozen exp_24/27 compensation rows (Batch E)
+paper_refs:
+  main_sections:
+  - sec:results:diagnosis
+  - sec:disc:low
+  figures:
+  - fig:compensation_profile
+  - fig:compensation_spectral
+depends_on:
+- exp_20_j3_allqc_diagnostics
+- exp_24_nonlinear_compensation_profile
+- exp_27_compensation_spectral_illustration
+dataset:
+  name: frozen exp_24 profiles and exp_27 spectra joined to the exp_20 observed y_aCDOM vector by sample_index
+model:
+  family: revision_analysis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.revision_cr:run_exp_29_observed_target_compensation_reaggregation
+parameters:
+  analysis_status: post_hoc_descriptive_estimand_alignment
+  bin_variable: observed y_aCDOM (linear, m^-1)
+  bins:
+  - {label: "<0.2", lo: 0.0, hi: 0.2}
+  - {label: "0.2-1.0", lo: 0.2, hi: 1.0}
+  - {label: "1.0-5.0", lo: 1.0, hi: 5.0}
+  - {label: ">5.0", lo: 5.0, hi: .inf}
+  restrictions:
+  - preserve the original exp_24 reference_aCDOM preregistered summaries
+  - use existing per-sample rows only; no NLLS, eta optimization, forward run, or training
+  - report this alignment as post hoc and descriptive
+input_contract:
+  required_paths:
+  - experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/y_acdom_allqc.npy
+  - experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/theta_nlls_allqc.npy
+  - experiments/exp_20_j3_allqc_diagnostics/outputs/intermediate/latest/sample_manifest.csv
+  - experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/nonlinear_compensation_profiles.csv
+  - experiments/exp_27_compensation_spectral_illustration/outputs/intermediate/latest/seven_band_profile_spectra.csv
+  - experiments/exp_24_nonlinear_compensation_profile/config/b5_compensation_preregistration.yaml
+  - experiments/exp_27_compensation_spectral_illustration/config/cr4_spectral_preregistration.yaml
+  named_paths:
+    observed_acdom: experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/y_acdom_allqc.npy
+    reference_states: experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/theta_nlls_allqc.npy
+    sample_manifest: experiments/exp_20_j3_allqc_diagnostics/outputs/intermediate/latest/sample_manifest.csv
+    registered_profiles: experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/nonlinear_compensation_profiles.csv
+    registered_spectra: experiments/exp_27_compensation_spectral_illustration/outputs/intermediate/latest/seven_band_profile_spectra.csv
+    exp24_preregistration: experiments/exp_24_nonlinear_compensation_profile/config/b5_compensation_preregistration.yaml
+    exp27_preregistration: experiments/exp_27_compensation_spectral_illustration/config/cr4_spectral_preregistration.yaml
+output_contract:
+  required_files:
+  - outputs/intermediate/latest/observed_target_profiles.csv
+  - outputs/intermediate/latest/observed_target_bin_profile_summary.csv
+  - outputs/intermediate/latest/observed_target_seven_band_profile_spectra.csv
+  - outputs/intermediate/latest/observed_target_seven_band_profile_summary.csv
+  - outputs/results/latest/observed_target_compensation_summary.json
+  - outputs/manifests/latest/observed_target_alignment_manifest.json
+figure_specs:
+- figure_type: nonlinear_compensation_profile
+  builder: nonlinear_compensation_profile
+  output_name: exp_24_nonlinear_compensation_profile.png
+  style_profile: double_column
+  bin_basis: observed_target_posthoc
+  inputs:
+  - outputs/intermediate/latest/observed_target_bin_profile_summary.csv
+- figure_type: compensation_spectral_illustration
+  builder: compensation_spectral_illustration
+  output_name: compensation_spectral_illustration.png
+  style_profile: double_column
+  bin_basis: observed_target_posthoc
+  inputs:
+  - outputs/intermediate/latest/observed_target_seven_band_profile_summary.csv
+verification_plan:
+  mode: deterministic_reaggregation_only
+  checks:
+  - complete sample_index identity across exp_20/24/27
+  - reference_aCDOM equals theta column 0 for every sample_index
+  - observed y_aCDOM bin counts cover all 2682 rows
+  - original preregistration files are hashed and preserved
+  - no optimizer, forward model, or training path is invoked

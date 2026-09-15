@@ -1,0 +1,42 @@
+{
+  "experiment_id": "exp_08_e4_spectral_closure",
+  "title": "E4 spectral closure ablation",
+  "generated_utc": "2026-03-21T08:31:37+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_08_e4_spectral_closure/config/config_exp_08_e4_spectral_closure.yaml",
+  "runner": "src.experiment_system.runners.benchmarks:run_exp_08_e4_spectral_closure",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "three_leg_configs",
+        "observed": 3,
+        "expected": 3,
+        "difference": 0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_08_e4_spectral_closure/outputs/intermediate/latest/three_leg_ablation.csv",
+    "experiments/exp_08_e4_spectral_closure/outputs/intermediate/three_leg_ablation_20260321.csv",
+    "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/diagnostics/spectral_closure_results.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/diagnostics/spectral_three_leg_ablation.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/results/ablation_summary_20260321.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/results/latest/ablation_summary.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/results/latest/spectral_closure_summary.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/results/spectral_closure_summary_20260321.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/run_manifest.json",
+    "experiments/exp_08_e4_spectral_closure/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:43:35.884072+00:00"
+}

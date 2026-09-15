@@ -1,0 +1,213 @@
+{
+  "seed": 42,
+  "fold": 0,
+  "sweep_axis": "lambda_id",
+  "mode": "rerun_backed_fold0_sweep",
+  "fixed_hyperparameters": {
+    "learning_rate": 0.001,
+    "lambda_spec": 0.001,
+    "patience": 30,
+    "max_epochs": 200,
+    "batch_size": 256,
+    "owt_k": 4,
+    "fix_S": 0.01217,
+    "fix_eta": 0.895
+  },
+  "results": [
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.001,
+      "global_rmse": 0.3432701528072357,
+      "global_r2": 0.583202064037323,
+      "best_epoch": 12,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.5830022692680359
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2554028332233429
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.25767436623573303
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_lambda_id_sensitivity.py"
+    },
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.01,
+      "global_rmse": 0.34338051080703735,
+      "global_r2": 0.5829340219497681,
+      "best_epoch": 12,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.5950225591659546
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2561061680316925
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.2415178269147873
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_lambda_id_sensitivity.py"
+    },
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.1,
+      "global_rmse": 0.35901981592178345,
+      "global_r2": 0.5440782308578491,
+      "best_epoch": 17,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.6497638821601868
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.24613548815250397
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.24368245899677277
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_lambda_id_sensitivity.py"
+    }
+  ],
+  "rows": [
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.001,
+      "global_rmse": 0.3432701528072357,
+      "global_r2": 0.583202064037323,
+      "best_epoch": 12,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.5830022692680359
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2554028332233429
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.25767436623573303
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_lambda_id_sensitivity.py"
+    },
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.01,
+      "global_rmse": 0.34338051080703735,
+      "global_r2": 0.5829340219497681,
+      "best_epoch": 12,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.5950225591659546
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.2561061680316925
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.2415178269147873
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_lambda_id_sensitivity.py"
+    },
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.1,
+      "global_rmse": 0.35901981592178345,
+      "global_r2": 0.5440782308578491,
+      "best_epoch": 17,
+      "stratified": [
+        {
+          "bin": "<0.2",
+          "n": 65,
+          "RMSE_log": 0.6497638821601868
+        },
+        {
+          "bin": "0.2-1.0",
+          "n": 159,
+          "RMSE_log": 0.24613548815250397
+        },
+        {
+          "bin": "1.0-5.0",
+          "n": 118,
+          "RMSE_log": 0.24368245899677277
+        },
+        {
+          "bin": ">5.0",
+          "n": 0,
+          "RMSE_log": null
+        }
+      ],
+      "source_status": "rerun_artifact",
+      "source_file": "scripts/phase4_model/run_phase4_lambda_id_sensitivity.py"
+    }
+  ],
+  "summary": {
+    "sweep_axis": "lambda_id",
+    "best_value": 0.001,
+    "best_global_rmse": 0.3432701528072357,
+    "best_global_r2": 0.583202064037323,
+    "note": "Lower global_rmse is better; stratified RMSE is reported per concentration bin."
+  }
+}

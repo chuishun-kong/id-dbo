@@ -1,0 +1,78 @@
+# Batch B5.1 protocol addendum: optimizer status honesty and certification
+# Timestamped addendum to the frozen b5_compensation_preregistration.yaml.
+# The original preregistration is NOT modified; this addendum is frozen BEFORE
+# the exp_24 rerun that applies it. Internal repository-frozen plan only.
+
+addendum_id: b5_1_optimizer_status_addendum
+experiment_id: exp_24_nonlinear_compensation_profile
+created_utc: "2026-08-30T18:00:00Z"
+status: frozen_before_rerun
+amends:
+  path: experiments/exp_24_nonlinear_compensation_profile/config/b5_compensation_preregistration.yaml
+  sha256: 58fbd56d2f17845a63b8bcaf71a00528d4cbeda4e268aff519daf7887c5ff590
+reason: >
+  The original run mapped every SciPy non-success exit to the label
+  "maxiter_reached". Directed review showed these rows are predominantly
+  status=2 ABNORMAL_TERMINATION with nit=0-9 (finite-difference / line-search
+  exits at machine precision), not genuine iteration-limit terminations.
+  The label was therefore dishonest even though the numerical solutions are
+  almost certainly unchanged (independent spot checks: max |eta diff|
+  ~5.4e-8, max objective diff ~5.1e-13).
+
+# 1. Honest optimizer status recording (new per-row fields)
+status_recording:
+  fields_added:
+    - optimizer_success      # bool, raw scipy result.success
+    - optimizer_status_code  # int, raw scipy result.status
+    - optimizer_message      # str, raw scipy result.message
+    - nit                    # int, raw scipy result.nit
+    - nfev                   # int, raw scipy result.nfev
+  status_mapping:
+    converged: result.success is True
+    maxiter_reached: result.success is False AND nit >= 500 (the frozen maxiter)
+    abnormal_termination: any other non-success exit (raw code/message preserved)
+    nonfinite_objective: non-finite solution or objective (unchanged policy)
+    out_of_bounds: unchanged policy (never optimized)
+    identity_reference: factor == 1.00 rows, see below
+
+# 2. factor=1.00 identity rule (pre-declared, replaces optimizer call)
+identity_rule:
+  applies_to: aCDOM_factor == 1.00
+  rule: profiled_eta = reference_eta; whitened_spectral_misfit = 0.0;
+    eta_delta = 0.0; optimization_status = identity_reference; the optimizer
+    is not called (the reference point is exact by construction)
+  boundary_hit: still computed from reference eta vs frozen eta bounds
+
+# 3. Independent certification of non-success optimized rows
+certification:
+  applies_to: rows with optimization_status in {abnormal_termination,
+    maxiter_reached}
+  verifier: "scipy.optimize.minimize_scalar(method=bounded, bounds=(eta_lo, eta_hi), xatol=1.0e-12)"
+  fields_added:
+    - verification_eta
+    - verification_misfit
+    - certified  # bool
+  tolerances:
+    eta_abs: 1.0e-6
+    objective: abs diff <= 1.0e-9 + 1.0e-9 * |objective|
+  rule: a non-success row is certified only if the preregistered L-BFGS-B
+    solution meets BOTH tolerances against the independent bounded scalar
+    solution; uncertified rows stay in the per-row table but are EXCLUDED
+    from all valid-row summaries
+  converged_rows: accepted without certification (preregistered optimizer
+    succeeded); identity_reference rows are exact by construction
+
+# 4. Summary inclusion rule (frozen)
+valid_row_definition: optimization_status == converged OR identity_reference
+  OR (optimization_status in {abnormal_termination, maxiter_reached} AND
+  certified is True)
+summary_changes:
+  - status counts reported per honest category, including certified split
+  - bin x factor medians/IQRs computed over valid rows only
+  - certification failure count reported; never silently deleted
+
+# 5. Explicitly NOT done
+not_done:
+  - ftol/gtol were NOT relaxed (would be a post-hoc parameter change)
+  - the original preregistration files were NOT edited
+  - no row was deleted

@@ -1,0 +1,43 @@
+{
+  "n_samples": 2682,
+  "n_draws_per_sample": 500,
+  "anap_star_range": [
+    0.01,
+    0.08
+  ],
+  "s_nap_range": [
+    0.006,
+    0.02
+  ],
+  "median_r_eff_across_samples": {
+    "median": 1.0,
+    "p05": 1.0,
+    "p95": 1.0,
+    "frac_eq_2": 0.0,
+    "frac_le_3": 1.0
+  },
+  "frac_r_eff_eq_2_across_samples": {
+    "median": 0.0,
+    "p05": 0.0,
+    "p95": 0.0,
+    "fraction_samples_with_geq_50pct_draws_eq_2": 0.0,
+    "fraction_samples_with_all_draws_eq_2": 0.0
+  },
+  "median_kappa_across_samples": {
+    "median": 11954408.987060666,
+    "p05": 1802130.0564901193,
+    "p95": 17822177.016922902
+  },
+  "kappa_p95_over_p50_per_sample": {
+    "median": 1.1643770488193004,
+    "p05": 1.0726352130263912,
+    "p95": 2.1428436356556255
+  },
+  "median_cos_signed_across_samples": {
+    "median": -0.5272395582987797,
+    "p05": -0.8657374585249707,
+    "p95": -0.06382669272491215,
+    "fraction_samples_with_negative_median_cos": 0.9664429530201343
+  },
+  "wallclock_seconds": 56.68141961097717
+}

@@ -1,0 +1,74 @@
+# Batch C-R4 preregistration: exp_27 seven-band compensation spectral illustration
+# Frozen BEFORE any spectral illustration is rendered or inspected.
+# Internal repository-frozen analysis plan only; not an external registration.
+
+preregistration_id: cr4_seven_band_spectral_illustration_v1
+experiment_id: exp_27_compensation_spectral_illustration
+created_utc: "2026-08-31T00:00:00Z"
+status: frozen_before_any_rendering
+registration_scope: internal_repository_frozen_analysis_plan_only
+source_head: 94442257a3cb6e149b5bde10ab67746fba3d5039
+
+purpose: >
+  Illustrate, in wavelength space, what the exp_24 finite-perturbation
+  aCDOM-eta compensation profile means spectrally: for each paired state, the
+  reference seven-band forward spectrum and the spectrum after perturbing
+  aCDOM and re-optimizing ONLY eta. This is a spectral illustration of a
+  one-dimensional controlled slice of the declared five-state forward model;
+  it is NOT evidence for joint 5-D multimodality, a global compensation
+  manifold, or multiple distinct solutions.
+
+inputs:
+  reference_states:
+    path: experiments/exp_20_j3_allqc_diagnostics/outputs/checkpoints/latest/theta_nlls_allqc.npy
+    role: "frozen exp_20 all-QC NLLS reference states (theta rows indexed by sample_index)"
+  compensation_profiles:
+    path: experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/nonlinear_compensation_profiles.csv
+    role: "per-sample finite-perturbation profiled eta and validity flags (B5.1 rule)"
+  forward_model_implementation:
+    path: src/physics/forward_model_numpy.py
+    role: "gordon_forward_numpy, identical function used by exp_24"
+  # SHA-256 values are filled by the runner into seven_band_profile_summary.json;
+  # file identity is bound at run time and recorded, not pre-copied here.
+
+selection_rule:
+  sample_rule: "ALL profile rows whose reference aCDOM falls in the pre-specified bin; NO visual or result-based sample selection"
+  bins: ["<0.2", "0.2-1.0", "1.0-5.0", ">5.0"]
+  factors: [0.67, 1.00, 1.50]
+  valid_row_rule: "exp_24 B5.1 rule: optimization_status in {converged, identity_reference} OR certified == True; out_of_bounds and uncertified rows excluded"
+  pairing: "reference and eta-profiled spectra of the SAME sample_index form one pair"
+  main_text_bin: "<0.2"
+  supplement_bins: ["0.2-1.0", "1.0-5.0", ">5.0"]
+
+spectra_definition:
+  reference: "F(theta_ref) with theta_ref = exp_20 frozen state"
+  profiled: "F([factor * aCDOM_ref, Chl_ref, TSM_ref, S_ref, eta_profiled]) with eta_profiled from exp_24; the other three states are held fixed"
+  forward_model: "declared DifferentiableGordonModel-equivalent numpy forward, seven S2A bands"
+  bands_nm: [443, 490, 560, 665, 705, 740, 783]
+  identity_check: "factor == 1.00 must reproduce the reference spectrum exactly (eta_profiled == eta_ref by the B5.1 identity rule)"
+
+aggregation:
+  per_group: "for each (bin, factor, spectrum_type, band): n, median, Q25, Q75 across paired samples"
+  difference: "for each (bin, factor, band): median and IQR of (profiled - reference)"
+  no_pvalues: true
+  no_best_sample_selection: true
+
+figure:
+  file_name: compensation_spectral_illustration.png
+  panels: "one panel per bin, (a) <0.2 main-text panel; (b)-(d) remaining bins for the Supplement"
+  content: "reference median spectrum with IQR band, and eta-profiled median spectra with IQR bands for factors 0.67 and 1.50; x axis shows the actual seven bands 443/490/560/665/705/740/783 nm"
+  caption_obligations:
+    - "finite-perturbation spectra under the declared forward model"
+    - "only eta was re-optimized; the other three states are held fixed"
+    - "not evidence for joint 5-D multimodality, a global manifold, or multiple distinct solutions"
+
+expected_output_schema:
+  intermediate_latest:
+    - seven_band_profile_spectra.csv
+    - seven_band_profile_summary.csv
+  results_latest:
+    - seven_band_profile_summary.json
+  manifests_latest:
+    - cr4_spectral_preregistration.json
+  figures:
+    - compensation_spectral_illustration.png

@@ -1,0 +1,17 @@
+parameter,value,global_rmse,global_r2,convergence_epoch,source_status
+lambda_id,0.001,0.34327,0.583202,12.0,rerun_artifact
+lambda_id,0.01,0.343381,0.582934,12.0,rerun_artifact
+lambda_id,0.1,0.35902,0.544078,17.0,rerun_artifact
+lambda_spec,0.0,0.361337,,42.0,rerun_artifact
+lambda_spec,1e-05,0.36395,,16.0,rerun_artifact
+lambda_spec,0.0001,0.360608,,44.0,rerun_artifact
+lambda_spec,0.0005,0.346618,,12.0,rerun_artifact
+lambda_spec,0.001,0.344501,,50.0,rerun_artifact
+lambda_spec,0.005,0.345581,,37.0,rerun_artifact
+lambda_spec,0.01,0.367024,,27.0,rerun_artifact
+owt_k,3.0,0.36372,0.53206,9.0,rerun_artifact
+owt_k,4.0,0.3642,0.53083,62.0,rerun_artifact
+owt_k,5.0,0.3629,0.53417,12.0,rerun_artifact
+learning_rate,0.0001,0.368292,0.520225,17.0,rerun_artifact
+learning_rate,0.0005,0.346555,0.575186,18.0,rerun_artifact
+learning_rate,0.001,0.343381,0.582934,12.0,rerun_artifact

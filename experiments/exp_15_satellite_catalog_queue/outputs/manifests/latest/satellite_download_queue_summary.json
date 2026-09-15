@@ -1,0 +1,19 @@
+{
+  "scope": "satellite_download_queue_dedup",
+  "inputs": {
+    "requests_csv": "data/matchup/download/satellite_download_requests.csv",
+    "candidates_csv": "data/matchup/download/satellite_catalog_candidates.csv"
+  },
+  "counts": {
+    "n_requests": 2518,
+    "n_candidates": 65,
+    "n_best_request_matches": 37,
+    "n_unresolved_requests": 2481,
+    "n_unique_products_in_queue": 10
+  },
+  "outputs": {
+    "queue_csv": "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_download_queue.csv",
+    "manifest_csv": "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_download_manifest.csv",
+    "unresolved_csv": "experiments/exp_15_satellite_catalog_queue/outputs/intermediate/latest/satellite_unresolved_requests.csv"
+  }
+}

@@ -1,0 +1,67 @@
+experiment_id: exp_20_j3_allqc_diagnostics
+title: All-QC corrected Jacobian diagnostics and fold stability
+paper_refs:
+  main_sections:
+  - sec:results:diagnosis
+  - sec:discussion
+  tables:
+  - tab:diagnosis
+depends_on: []
+dataset:
+  name: All 2682 registered GLORIA QC samples with valid NLLS states
+model:
+  family: jacobian_diagnosis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.data_core:run_exp_20_j3_allqc_diagnostics
+parameters:
+  physical_coordinates: p=(a_CDOM_440, Chl, TSM, S_CDOM, eta)
+  analysis_coordinates: q=(log10(a_CDOM_440), log10(Chl), log10(TSM), S_CDOM, eta)
+  normalized_coordinates: u=(q-q_min)/Delta_q
+  diagnosis_metric: row_whitened_dimensionless_J_u
+  eval_domain: all_qc_samples
+  fold_stability_definition: intersection of each registered holdout test index array with the valid all-QC NLLS cohort
+  training_performed: false
+input_contract:
+  required_paths:
+  - configs/default.yaml
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_acdom.npy
+  - data/processed/gloria_v1/samples.csv
+  - data/processed/gloria_v1/lake_ids.npy
+  - data/processed/gloria_v1/noise/sigma_instrument.npy
+  - splits/lake_holdout/lake_holdout_fold0_test.npy
+  - splits/lake_holdout/lake_holdout_fold1_test.npy
+  - splits/lake_holdout/lake_holdout_fold2_test.npy
+  - splits/lake_holdout/lake_holdout_fold3_test.npy
+  - splits/lake_holdout/lake_holdout_fold4_test.npy
+output_contract:
+  required_files: &allqc_outputs
+  - outputs/results/latest/allqc_diagnosis_summary.json
+  - outputs/results/latest/boundary_sensitivity_summary.json
+  - outputs/manifests/latest/coordinate_contract.json
+  - outputs/manifests/latest/allqc_provenance.json
+  - outputs/manifests/latest/j3_allqc_diagnosis.json
+  - outputs/intermediate/latest/sample_manifest.csv
+  - outputs/intermediate/latest/nlls_state_audit.csv
+  - outputs/intermediate/latest/active_bound_by_sample.csv
+  - outputs/intermediate/latest/domain_sensitivity.csv
+  - outputs/intermediate/latest/lake_cluster_bootstrap.csv
+  - outputs/intermediate/latest/per_sample_spectrum.csv
+  - outputs/intermediate/latest/mean_normalized_per_sample_energy.csv
+  - outputs/intermediate/latest/aggregate_gram_spectrum.csv
+  - outputs/intermediate/latest/kappa_J_u_stratified.csv
+  - outputs/intermediate/latest/kappa_J_u_whitened_stratified.csv
+  - outputs/intermediate/latest/cosine_matrix_raw_J_u.csv
+  - outputs/intermediate/latest/cosine_matrix_row_whitened_J_u.csv
+  - outputs/intermediate/latest/cosine_by_concentration.csv
+  - outputs/intermediate/latest/weak_singular_direction.csv
+  - outputs/intermediate/latest/fold_stability.csv
+  - outputs/checkpoints/latest/theta_nlls_allqc.npy
+  - outputs/checkpoints/latest/y_acdom_allqc.npy
+  - outputs/checkpoints/latest/sample_ids_allqc.npy
+  - outputs/checkpoints/latest/global_row_indices_allqc.npy
+  - outputs/checkpoints/latest/valid_mask_allqc.npy
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *allqc_outputs

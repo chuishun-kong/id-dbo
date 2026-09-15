@@ -1,0 +1,7 @@
+{
+  "max_abs_diff": 2.0073227205430477e-08,
+  "max_rel_diff": 4.59995454420971e-07,
+  "gradient_overall_passed": true,
+  "gradient_max_rel_diff": 1.9623978259404553e-06,
+  "speed_single_sample_ms": 0.4380999962450005
+}

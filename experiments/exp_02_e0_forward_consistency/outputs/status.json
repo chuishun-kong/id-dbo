@@ -1,0 +1,57 @@
+{
+  "experiment_id": "exp_02_e0_forward_consistency",
+  "title": "E0 forward-model consistency verification",
+  "generated_utc": "2026-03-21T08:27:15+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_02_e0_forward_consistency/config/config_exp_02_e0_forward_consistency.yaml",
+  "runner": "src.experiment_system.runners.data_core:run_exp_02_e0_forward_consistency",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "numpy_pytorch_passed",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "gradient_passed",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "stability_passed",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_02_e0_forward_consistency/outputs/intermediate/gradient_eps_sensitivity_20260321.csv",
+    "experiments/exp_02_e0_forward_consistency/outputs/intermediate/gradient_per_parameter_20260321.csv",
+    "experiments/exp_02_e0_forward_consistency/outputs/intermediate/latest/gradient_eps_sensitivity.csv",
+    "experiments/exp_02_e0_forward_consistency/outputs/intermediate/latest/gradient_per_parameter.csv",
+    "experiments/exp_02_e0_forward_consistency/outputs/manifests/consistency_diagnostics_20260321.json",
+    "experiments/exp_02_e0_forward_consistency/outputs/manifests/latest/consistency_diagnostics.json",
+    "experiments/exp_02_e0_forward_consistency/outputs/results/consistency_summary_20260321.json",
+    "experiments/exp_02_e0_forward_consistency/outputs/results/latest/consistency_summary.json",
+    "experiments/exp_02_e0_forward_consistency/outputs/run_manifest.json",
+    "experiments/exp_02_e0_forward_consistency/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:45:55.991945+00:00"
+}

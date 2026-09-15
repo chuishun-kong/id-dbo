@@ -1,0 +1,312 @@
+{
+  "lambda_id": [
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.001,
+      "global_rmse": 0.34327,
+      "global_r2": 0.583202,
+      "stratified_rmse": {
+        "<0.2": 0.583002,
+        "0.2-1.0": 0.255403,
+        "1.0-5.0": 0.257674,
+        ">5.0": null
+      },
+      "convergence_epoch": 12.0,
+      "success": true,
+      "source_file": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/lambda_id_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.01,
+      "global_rmse": 0.343381,
+      "global_r2": 0.582934,
+      "stratified_rmse": {
+        "<0.2": 0.595023,
+        "0.2-1.0": 0.256106,
+        "1.0-5.0": 0.241518,
+        ">5.0": null
+      },
+      "convergence_epoch": 12.0,
+      "success": true,
+      "source_file": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/lambda_id_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_id",
+      "param_value": 0.1,
+      "global_rmse": 0.35902,
+      "global_r2": 0.544078,
+      "stratified_rmse": {
+        "<0.2": 0.649764,
+        "0.2-1.0": 0.246135,
+        "1.0-5.0": 0.243682,
+        ">5.0": null
+      },
+      "convergence_epoch": 17.0,
+      "success": true,
+      "source_file": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/lambda_id_sensitivity.json",
+      "source_status": "rerun_artifact"
+    }
+  ],
+  "lambda_spec": [
+    {
+      "param_name": "lambda_spec",
+      "param_value": 0.0,
+      "global_rmse": 0.361337,
+      "global_r2": null,
+      "stratified_rmse": {
+        "<0.2": 0.657321,
+        "0.2-1.0": 0.265753,
+        "1.0-5.0": 0.212712,
+        ">5.0": null
+      },
+      "convergence_epoch": 42.0,
+      "success": true,
+      "source_file": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_spec",
+      "param_value": 1e-05,
+      "global_rmse": 0.36395,
+      "global_r2": null,
+      "stratified_rmse": {
+        "<0.2": 0.614818,
+        "0.2-1.0": 0.257316,
+        "1.0-5.0": 0.29406,
+        ">5.0": null
+      },
+      "convergence_epoch": 16.0,
+      "success": true,
+      "source_file": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_spec",
+      "param_value": 0.0001,
+      "global_rmse": 0.360608,
+      "global_r2": null,
+      "stratified_rmse": {
+        "<0.2": 0.532785,
+        "0.2-1.0": 0.274064,
+        "1.0-5.0": 0.345422,
+        ">5.0": null
+      },
+      "convergence_epoch": 44.0,
+      "success": true,
+      "source_file": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_spec",
+      "param_value": 0.0005,
+      "global_rmse": 0.346618,
+      "global_r2": null,
+      "stratified_rmse": {
+        "<0.2": 0.626249,
+        "0.2-1.0": 0.240128,
+        "1.0-5.0": 0.233416,
+        ">5.0": null
+      },
+      "convergence_epoch": 12.0,
+      "success": true,
+      "source_file": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_spec",
+      "param_value": 0.001,
+      "global_rmse": 0.344501,
+      "global_r2": null,
+      "stratified_rmse": {
+        "<0.2": 0.621716,
+        "0.2-1.0": 0.24397,
+        "1.0-5.0": 0.225502,
+        ">5.0": null
+      },
+      "convergence_epoch": 50.0,
+      "success": true,
+      "source_file": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_spec",
+      "param_value": 0.005,
+      "global_rmse": 0.345581,
+      "global_r2": null,
+      "stratified_rmse": {
+        "<0.2": 0.602054,
+        "0.2-1.0": 0.237651,
+        "1.0-5.0": 0.265267,
+        ">5.0": null
+      },
+      "convergence_epoch": 37.0,
+      "success": true,
+      "source_file": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "lambda_spec",
+      "param_value": 0.01,
+      "global_rmse": 0.367024,
+      "global_r2": null,
+      "stratified_rmse": {
+        "<0.2": 0.625391,
+        "0.2-1.0": 0.273145,
+        "1.0-5.0": 0.272847,
+        ">5.0": null
+      },
+      "convergence_epoch": 27.0,
+      "success": true,
+      "source_file": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+      "source_status": "rerun_artifact"
+    }
+  ],
+  "owt_k": [
+    {
+      "param_name": "owt_k",
+      "param_value": 3,
+      "global_rmse": 0.36372,
+      "global_r2": 0.53206,
+      "stratified_rmse": {
+        "<0.2": 0.59933,
+        "0.2-1.0": 0.27192,
+        "1.0-5.0": 0.29314,
+        ">5.0": null
+      },
+      "convergence_epoch": 9.0,
+      "success": true,
+      "source_file": "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_k_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "owt_k",
+      "param_value": 4,
+      "global_rmse": 0.3642,
+      "global_r2": 0.53083,
+      "stratified_rmse": {
+        "<0.2": 0.61764,
+        "0.2-1.0": 0.25447,
+        "1.0-5.0": 0.29502,
+        ">5.0": null
+      },
+      "convergence_epoch": 62.0,
+      "success": true,
+      "source_file": "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_k_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "owt_k",
+      "param_value": 5,
+      "global_rmse": 0.3629,
+      "global_r2": 0.53417,
+      "stratified_rmse": {
+        "<0.2": 0.60705,
+        "0.2-1.0": 0.2675,
+        "1.0-5.0": 0.28686,
+        ">5.0": null
+      },
+      "convergence_epoch": 12.0,
+      "success": true,
+      "source_file": "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_k_sensitivity.json",
+      "source_status": "rerun_artifact"
+    }
+  ],
+  "learning_rate": [
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.0001,
+      "global_rmse": 0.368292,
+      "global_r2": 0.520225,
+      "stratified_rmse": {
+        "<0.2": 0.62173,
+        "0.2-1.0": 0.275694,
+        "1.0-5.0": 0.278886,
+        ">5.0": null
+      },
+      "convergence_epoch": 17.0,
+      "success": true,
+      "source_file": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/learning_rate_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.0005,
+      "global_rmse": 0.346555,
+      "global_r2": 0.575186,
+      "stratified_rmse": {
+        "<0.2": 0.586339,
+        "0.2-1.0": 0.264202,
+        "1.0-5.0": 0.254271,
+        ">5.0": null
+      },
+      "convergence_epoch": 18.0,
+      "success": true,
+      "source_file": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/learning_rate_sensitivity.json",
+      "source_status": "rerun_artifact"
+    },
+    {
+      "param_name": "learning_rate",
+      "param_value": 0.001,
+      "global_rmse": 0.343381,
+      "global_r2": 0.582934,
+      "stratified_rmse": {
+        "<0.2": 0.595023,
+        "0.2-1.0": 0.256106,
+        "1.0-5.0": 0.241518,
+        ">5.0": null
+      },
+      "convergence_epoch": 12.0,
+      "success": true,
+      "source_file": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/learning_rate_sensitivity.json",
+      "source_status": "rerun_artifact"
+    }
+  ],
+  "summary": {
+    "lambda_id": {
+      "rmse_range": 0.01575,
+      "rmse_variation_pct": 4.588225,
+      "optimal_value": 0.001,
+      "note": "Derived from the current fold-0 lambda_id sweep artifact.",
+      "source_status": "rerun_artifact"
+    },
+    "lambda_spec": {
+      "rmse_range": 0.022523,
+      "rmse_variation_pct": 6.537862,
+      "optimal_value": 0.001,
+      "note": "Derived from the current fold-0 lambda_spec scan artifact.",
+      "source_status": "rerun_artifact"
+    },
+    "owt_k": {
+      "rmse_range": 0.0013,
+      "rmse_variation_pct": 0.358225,
+      "optimal_value": 5,
+      "note": "Derived from the current fold-0 OWT-K sensitivity artifact.",
+      "source_status": "rerun_artifact"
+    },
+    "learning_rate": {
+      "rmse_range": 0.024911,
+      "rmse_variation_pct": 7.254624,
+      "optimal_value": 0.001,
+      "note": "Derived from the current learning-rate sweep artifact.",
+      "source_status": "rerun_artifact"
+    }
+  },
+  "metadata": {
+    "stale_diagnostics_ignored": true,
+    "available_axes": [
+      "lambda_id",
+      "lambda_spec",
+      "owt_k",
+      "learning_rate"
+    ],
+    "strict_rerun_backed_axes": [
+      "lambda_id",
+      "lambda_spec",
+      "owt_k",
+      "learning_rate"
+    ],
+    "gaps": []
+  }
+}

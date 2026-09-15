@@ -1,0 +1,39 @@
+experiment_id: exp_26_no_lid_residual_analysis
+title: canonical residual analysis of the recommended no-Lid model from exp_06 per-sample predictions (Batch C-R3)
+paper_refs:
+  main_sections:
+  - sec:results:sam
+  figures:
+  - fig:residual_analysis
+depends_on:
+- exp_06_e2_ident_reg_ablation
+dataset:
+  name: exp_06 (B1) no_lid arm pooled per-sample predictions, residual = prediction - observation in log10 space
+model:
+  family: revision_analysis
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.revision_cr:run_exp_26_no_lid_residual_analysis
+parameters:
+  source: experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/per_sample_predictions.csv
+  arm_filter: no_lid
+  notes: replaces the historical exp_05 Full5_OWT data source of fig_10; records
+    input SHA-256, arm filter and sample count; no legacy residual files are read.
+input_contract:
+  required_paths:
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/per_sample_predictions.csv
+output_contract:
+  required_files:
+  - outputs/intermediate/latest/no_lid_residuals.csv
+  - outputs/results/latest/no_lid_residual_summary.json
+figure_specs:
+- figure_type: residual_analysis
+  builder: residual_analysis
+  output_name: fig_10_residual_analysis.png
+  style_profile: double_column
+  inputs:
+  - outputs/intermediate/latest/no_lid_residuals.csv
+verification_plan:
+  mode: full_run
+  checks:
+  - outputs/intermediate/latest/no_lid_residuals.csv
+  - outputs/results/latest/no_lid_residual_summary.json

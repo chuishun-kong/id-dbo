@@ -1,0 +1,190 @@
+{
+  "sha256": "c7de9a221d2a401bf8ff407467510590b660668c5952254f2739e32acd8bb01c",
+  "content": {
+    "preregistration_id": "b5_satellite_preregistration",
+    "experiment_id": "exp_23_acolite_matched_comparator",
+    "created_utc": "2026-08-30T00:00:00Z",
+    "status": "frozen_before_any_prediction",
+    "registration_scope": "internal_repository_frozen_analysis_plan_only",
+    "frozen_upstream_decisions": [
+      "BATCH_B1_TECHNICAL_GO",
+      "E2_DECISION=NO_LID_RECOMMENDED",
+      "BATCH_B2_TECHNICAL_GO",
+      "CHL_DECISION=RENAME_CHL_AS_NUISANCE_COORDINATE",
+      "K_DECISION=KEEP_K4_AS_PRAGMATIC_COARSE_PRIOR_NO_OPTIMALITY_CLAIM",
+      "BATCH_B4_TECHNICAL_GO",
+      "GLOBAL_PERFORMANCE_DECISION=NO_GLOBAL_SUPERIORITY_CLAIM",
+      "FINAL_CHECKPOINT_IDENTITY=RESOLVED"
+    ],
+    "cohort": {
+      "name": "TARGETED_ACOLITE_1_TO_5_COHORT",
+      "scope_restriction": "TARGETED_ACOLITE_1_TO_5_COHORT_ONLY",
+      "lineage": {
+        "step0_roster_rows": 275,
+        "step0_source": "data/matchup/acolite_matchup_table.csv",
+        "step1_filter": "valid_3x3 == True (3x3 spatial homogeneity)",
+        "step1_rows": 205,
+        "step1_lakes": 10,
+        "step2_filter": "all seven S2A bands finite (rrs_443/490/560/665/705/740/783 with fallback to S2B native rrs_442/492/559/665/704/739/780)",
+        "step2_rows": 88,
+        "step2_lakes": 8,
+        "step3_filter": "observed aCDOM440 in [1.0, 5.0) m^-1",
+        "step3_rows": 27,
+        "step3_lakes": 4
+      },
+      "sample_identity": "esa_product_name|gloria_id|insitu_date",
+      "lake_identity": "roster column `lake` (used as lake_id cluster)",
+      "band_order": [
+        443,
+        490,
+        560,
+        665,
+        705,
+        740,
+        783
+      ],
+      "observed_target": "y_log_acdom440 = log10(clip(aCDOM440, 1e-4))",
+      "observed_target_unit": "log10(m^-1)",
+      "frozen_files": {
+        "cohort_roster": {
+          "path": "experiments/exp_23_acolite_matched_comparator/config/cohort_roster_27.csv",
+          "sha256": "ecb8e9ffe6c0f8ed49021576c136030b7f64798a094aa1b6081affabc0c2f6ce"
+        },
+        "acolite_input_matrix": {
+          "path": "experiments/exp_23_acolite_matched_comparator/config/acolite_input_matrix_27.csv",
+          "sha256": "06d235cd7cd3124dc9cb2c99d43926ebfec43dd38b0647583c260e5b71059f98"
+        },
+        "observed_target": {
+          "path": "experiments/exp_23_acolite_matched_comparator/config/observed_target_27.csv",
+          "sha256": "684634c4919a52c89e22730fd05aa2aede819ec11df08f981a7056c6b9c4a3ca"
+        }
+      },
+      "derivation_script": {
+        "path": "experiments/exp_23_acolite_matched_comparator/config/build_frozen_cohort.py"
+      },
+      "source_files": {
+        "acolite_roster": {
+          "path": "data/matchup/acolite_matchup_table.csv",
+          "sha256": "64408a3933ea93f037bb57834a5d5d9b5100888237ad3cb02d7b17c004ef4fec"
+        },
+        "gloria_samples": {
+          "path": "data/processed/gloria_v1/samples.csv",
+          "sha256": "8c399a0d10ebcacc7c1645e507988b200c051af580d1d600baa00f0784d1bc3d"
+        }
+      },
+      "membership_modification": "forbidden"
+    },
+    "checkpoint_units": {
+      "iddbo": {
+        "family": "exp_06 e2_no_lid (B1 frozen, no-Lid arm)",
+        "units": {
+          "fold0": {
+            "path": "experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold0/model.pt",
+            "sha256": "1af3932a023452b6548ae94358f86c738aa74d653defc9dbeb5233c2f382732a"
+          },
+          "fold1": {
+            "path": "experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold1/model.pt",
+            "sha256": "e379d2e10f148fff61bccffffa00ff1acfa0a418b3bef1cdf9ff82ab44619a3c"
+          },
+          "fold2": {
+            "path": "experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold2/model.pt",
+            "sha256": "38fb60dbd03bf82bd6ab9cd214ec4c54a84123ef588f3f3f9a40efdd9f9e2c9a"
+          },
+          "fold3": {
+            "path": "experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold3/model.pt",
+            "sha256": "f299d2b7e51fc7687f0c3bfe8dbbf6c0836fcd272bf07b8cf231e42e1ac19233"
+          },
+          "fold4": {
+            "path": "experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid/fold4/model.pt",
+            "sha256": "c60e2091ba3cc567e74791c8d2924b7f8692794ca715e5c7be43fff40e46853c"
+          }
+        }
+      },
+      "mdn": {
+        "family": "exp_22 matched MDN (B4 frozen)",
+        "units": {
+          "fold0": {
+            "path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold0/model.pt",
+            "sha256": "8e09242b1d7c67b2cfa5c88ae8c9748324242bd76d93926589d9db92919c5c54"
+          },
+          "fold1": {
+            "path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold1/model.pt",
+            "sha256": "c24addbfe18170d7335ddefeafd37cca18683cb2c885840ba3717d448f313988"
+          },
+          "fold2": {
+            "path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold2/model.pt",
+            "sha256": "b53cfc78ad267439a83611e9a6a045201a6c0c4dba101ab377a213536c2e6f93"
+          },
+          "fold3": {
+            "path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold3/model.pt",
+            "sha256": "a3cfae3c9639ddad5200234050f00d74612d42d5a130afef83f75edff1e44075"
+          },
+          "fold4": {
+            "path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold4/model.pt",
+            "sha256": "0a58c8440505bea20c204e73a0e10fc65d43a99aff9184897ba83677a0bef3a9"
+          }
+        }
+      },
+      "pairing_rule": "fold k on the ID-DBO side pairs only with fold k on the MDN side",
+      "missing_unit_policy": "any missing or hash-mismatched unit fails the run immediately"
+    },
+    "zero_shot": {
+      "training": "forbidden",
+      "fine_tuning": "forbidden",
+      "satellite_scaler_fitting": "forbidden",
+      "satellite_target_calibration": "forbidden",
+      "preprocessing": "checkpoint-bound preprocessing only (as frozen in each unit)",
+      "inference_count": "each checkpoint infers each of the 27 rows exactly once",
+      "finiteness": "any non-finite prediction fails the run immediately",
+      "identity_output": "unit-level and sample-level identity are recorded"
+    },
+    "aggregation": {
+      "iddbo_ensemble": "equal-weight mean of the five no-Lid unit log10-space predictions",
+      "mdn_ensemble": "equal-weight mean of the five matched-MDN unit mixture-mean log10 predictions",
+      "best_unit_selection": "forbidden",
+      "asymmetric_aggregation": "forbidden (no ensemble on one side, single checkpoint on the other)",
+      "mixed_space_averaging": "forbidden (both sides averaged in log10 space only)"
+    },
+    "estimand": {
+      "definition": "Delta_RMSE_sat = RMSE(ID-DBO five-unit ensemble) - RMSE(MDN five-unit ensemble)",
+      "sign_convention": "negative values favor ID-DBO",
+      "scope": "TARGETED_ACOLITE_1_TO_5_COHORT_ONLY",
+      "global_satellite_estimand_claim": "forbidden"
+    },
+    "inference": {
+      "primary": "lake-cluster paired bootstrap",
+      "cluster_unit": "lake_id (global lake identity; all matchups of a lake resample together)",
+      "paired_draws": "both models use identical lake draws",
+      "n_boot": 10000,
+      "confidence": 0.95,
+      "seed": 42,
+      "ci_method": "percentile",
+      "unit_level_effects": "the five paired unit-level Delta_RMSE values are reported as training-uncertainty description only",
+      "leave_one_lake_out": "sensitivity description only",
+      "row_bootstrap_ci": "forbidden",
+      "p_value": "forbidden",
+      "treating_27_rows_as_independent": "forbidden",
+      "treating_5_units_as_independent_lake_samples": "forbidden"
+    },
+    "decision_gate": {
+      "rule": "output SUPPORTED_NARROW_TARGETED_ACOLITE_ADVANTAGE only if BOTH hold",
+      "conditions": [
+        "lake-cluster paired 95% CI upper bound < 0",
+        "at least 4 of 5 paired checkpoint units have Delta_RMSE < 0"
+      ],
+      "otherwise": "NO_SATELLITE_SUPERIORITY_CLAIM",
+      "scope_limit_even_if_supported": "restricted to the current ACOLITE n=27 targeted cohort; never general satellite superiority"
+    },
+    "forbidden": [
+      "retraining exp_06 or exp_22",
+      "using exp_05 legacy checkpoints (including Full5_NoOWT / Full5_OWT)",
+      "selecting the best MDN seed or checkpoint on satellite performance",
+      "rerunning or retuning ACOLITE atmospheric correction",
+      "modifying 205/88/27 cohort membership",
+      "substituting Sen2Cor or any other AC product for ACOLITE inputs",
+      "per-model satellite calibration, fine-tuning, or bias correction",
+      "fold-level, seed-level, or bin-level p-values",
+      "extrapolating the n=27 targeted result to all ACOLITE matchups"
+    ]
+  }
+}

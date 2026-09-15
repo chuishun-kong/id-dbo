@@ -1,0 +1,78 @@
+{
+  "experiment_id": "exp_29_observed_target_compensation_reaggregation",
+  "title": "post-hoc observed-target bin alignment of the frozen exp_24/27 compensation rows (Batch E)",
+  "generated_utc": "2026-09-02T00:58:32+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_29_observed_target_compensation_reaggregation/config/config_exp_29_observed_target_compensation_reaggregation.yaml",
+  "runner": "src.experiment_system.runners.revision_cr:run_exp_29_observed_target_compensation_reaggregation",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "sample_index_complete_profiles",
+        "passed": true
+      },
+      {
+        "name": "sample_index_complete_spectra",
+        "passed": true
+      },
+      {
+        "name": "reference_state_row_identity",
+        "passed": true,
+        "observed": 3.552713678800501e-15
+      },
+      {
+        "name": "observed_bin_counts_cover_all_rows",
+        "passed": true,
+        "observed": {
+          "<0.2": 611,
+          "0.2-1.0": 1220,
+          "1.0-5.0": 761,
+          ">5.0": 90
+        }
+      },
+      {
+        "name": "registered_preregistrations_hashed_not_modified",
+        "passed": true
+      },
+      {
+        "name": "post_hoc_status_explicit",
+        "passed": true
+      },
+      {
+        "name": "no_optimizer_or_training",
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/latest/observed_target_bin_profile_summary.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/latest/observed_target_profiles.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/latest/observed_target_seven_band_profile_spectra.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/latest/observed_target_seven_band_profile_summary.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_bin_profile_summary_20260902T005636Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_bin_profile_summary_20260902T005832Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_profiles_20260902T005636Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_profiles_20260902T005832Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_seven_band_profile_spectra_20260902T005636Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_seven_band_profile_spectra_20260902T005832Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_seven_band_profile_summary_20260902T005636Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/intermediate/observed_target_seven_band_profile_summary_20260902T005832Z.csv",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/manifests/latest/observed_target_alignment_manifest.json",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/manifests/observed_target_alignment_manifest_20260902T005636Z.json",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/manifests/observed_target_alignment_manifest_20260902T005832Z.json",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/results/latest/observed_target_compensation_summary.json",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/results/observed_target_compensation_summary_20260902T005636Z.json",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/results/observed_target_compensation_summary_20260902T005832Z.json",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/run_manifest.json",
+    "experiments/exp_29_observed_target_compensation_reaggregation/outputs/status.json"
+  ],
+  "verified_utc": "2026-09-05T11:27:28.767097+00:00"
+}

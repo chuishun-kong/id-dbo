@@ -1,0 +1,47 @@
+{
+  "experiment_id": "exp_07_e3_synthetic_mismatch",
+  "title": "E3 OWT conditioning and synthetic mismatch analysis",
+  "generated_utc": "2026-03-21T08:24:00+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_07_e3_synthetic_mismatch/config/config_exp_07_e3_synthetic_mismatch.yaml",
+  "runner": "src.experiment_system.runners.benchmarks:run_exp_07_e3_synthetic_mismatch",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "has_results",
+        "observed": true,
+        "expected": true,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "per_seed_rows",
+        "observed": 18,
+        "expected": 18,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/intermediate/latest/synthetic_per_seed.csv",
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/intermediate/synthetic_per_seed_20260321.csv",
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/manifests/latest/benchmark/synthetic_mismatch_results.json",
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/manifests/latest/benchmark/synthetic_per_seed.csv",
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/results/latest/synthetic_mismatch_summary.json",
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/results/synthetic_mismatch_summary_20260321.json",
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/run_manifest.json",
+    "experiments/exp_07_e3_synthetic_mismatch/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:46:55.794948+00:00"
+}

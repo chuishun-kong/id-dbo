@@ -1,0 +1,305 @@
+{
+  "experiment_id": "exp_18_satellite_inference",
+  "phase": "satellite_baselines_supplement",
+  "scope": "ACOLITE Sentinel-2 match-up zero-shot transfer",
+  "fold": 0,
+  "rng": 42,
+  "n_satellite_full_7band": 88,
+  "in_situ_test_metrics": {
+    "RF": {
+      "RMSE": 0.38840992298486143,
+      "R2": 0.4663775401095075,
+      "MAE": 0.2838695648780277,
+      "Bias": 0.020658740133887046,
+      "n": 342,
+      "pred_std": 0.38837514579025423,
+      "residual_std": 0.3878601355246327,
+      "n_residual_positive": 143,
+      "n_residual_negative": 199,
+      "same_sign_purity": 0.5818713450292398,
+      "bias_mae_ratio": 0.07277546693941506
+    },
+    "SVR": {
+      "RMSE": 0.37136172672876955,
+      "R2": 0.5121933098798064,
+      "MAE": 0.2418781899491527,
+      "Bias": 0.059130960251002895,
+      "n": 342,
+      "pred_std": 0.4511922841247231,
+      "residual_std": 0.3666238694067363,
+      "n_residual_positive": 171,
+      "n_residual_negative": 171,
+      "same_sign_purity": 0.5,
+      "bias_mae_ratio": 0.24446586219052377
+    },
+    "MLP": {
+      "RMSE": 0.518065312475714,
+      "R2": 0.05065843350596022,
+      "MAE": 0.3777485801958848,
+      "Bias": 0.09377537782018468,
+      "n": 342,
+      "pred_std": 0.0845385491847992,
+      "residual_std": 0.5095074548083087,
+      "n_residual_positive": 159,
+      "n_residual_negative": 183,
+      "same_sign_purity": 0.5350877192982456,
+      "bias_mae_ratio": 0.2482481278197171
+    }
+  },
+  "satellite_full_metrics": {
+    "RF": {
+      "RMSE": 0.6015609597073428,
+      "R2": -0.5824114621816177,
+      "MAE": 0.5003358483717633,
+      "Bias": -0.393974768568657,
+      "n": 88,
+      "pred_std": 0.23349984753005626,
+      "residual_std": 0.45459814119207803,
+      "n_residual_positive": 23,
+      "n_residual_negative": 65,
+      "same_sign_purity": 0.7386363636363636,
+      "bias_mae_ratio": -0.7874206292648511
+    },
+    "SVR": {
+      "RMSE": 0.7386854727870372,
+      "R2": -1.3860484022245747,
+      "MAE": 0.6289740165124708,
+      "Bias": -0.6006282472671775,
+      "n": 88,
+      "pred_std": 0.3411895027018646,
+      "residual_std": 0.4300022514956951,
+      "n_residual_positive": 4,
+      "n_residual_negative": 84,
+      "same_sign_purity": 0.9545454545454546,
+      "bias_mae_ratio": -0.9549333223612883
+    },
+    "MLP": {
+      "RMSE": 0.5492536034822088,
+      "R2": -0.31918578469058434,
+      "MAE": 0.46877448441258723,
+      "Bias": -0.28885420286851554,
+      "n": 88,
+      "pred_std": 0.09068159759044647,
+      "residual_std": 0.4671646074173276,
+      "n_residual_positive": 34,
+      "n_residual_negative": 54,
+      "same_sign_purity": 0.6136363636363636,
+      "bias_mae_ratio": -0.6161901137398156
+    }
+  },
+  "satellite_1p0_to_5p0_metrics": {
+    "RF": {
+      "RMSE": 0.6590581215456348,
+      "R2": -15.955223953474707,
+      "MAE": 0.596580170860362,
+      "Bias": -0.5935896040821006,
+      "n": 27,
+      "pred_std": 0.23322536794434234,
+      "residual_std": 0.2863721171848197,
+      "n_residual_positive": 1,
+      "n_residual_negative": 26,
+      "same_sign_purity": 0.9629629629629629,
+      "bias_mae_ratio": -0.9949871502199805
+    },
+    "SVR": {
+      "RMSE": 0.763328073464082,
+      "R2": -21.74461386544769,
+      "MAE": 0.699340413098636,
+      "Bias": -0.670666930194916,
+      "n": 27,
+      "pred_std": 0.2574101246705851,
+      "residual_std": 0.36452107824008545,
+      "n_residual_positive": 1,
+      "n_residual_negative": 26,
+      "same_sign_purity": 0.9629629629629629,
+      "bias_mae_ratio": -0.9589992479103651
+    },
+    "MLP": {
+      "RMSE": 0.45958808461402895,
+      "R2": -7.2450561812497405,
+      "MAE": 0.42226823603078334,
+      "Bias": -0.42226823603078334,
+      "n": 27,
+      "pred_std": 0.11123213171958923,
+      "residual_std": 0.18141318683778887,
+      "n_residual_positive": 0,
+      "n_residual_negative": 27,
+      "same_sign_purity": 1.0,
+      "bias_mae_ratio": -1.0,
+      "systematic_bias_warning": "All residuals carry the same sign; prediction error is dominated by a constant offset rather than by zero-mean scatter."
+    },
+    "n": 27
+  },
+  "per_concentration_bin": {
+    "<0.2": {
+      "RF": {
+        "RMSE": 0.16496872916514624,
+        "R2": -929.2967094072179,
+        "MAE": 0.12898599578166958,
+        "Bias": 0.1028459746153173,
+        "n": 2,
+        "pred_std": 0.13439467078636824,
+        "residual_std": 0.12898599578166958,
+        "n_residual_positive": 1,
+        "n_residual_negative": 1,
+        "same_sign_purity": 0.5,
+        "bias_mae_ratio": 0.7973421765057452
+      },
+      "SVR": {
+        "RMSE": 0.3890295608685479,
+        "R2": -5172.487844868831,
+        "MAE": 0.38811981416976715,
+        "Bias": -0.38811981416976715,
+        "n": 2,
+        "pred_std": 0.03199831731896485,
+        "residual_std": 0.026589642314266193,
+        "n_residual_positive": 0,
+        "n_residual_negative": 2,
+        "same_sign_purity": 1.0,
+        "bias_mae_ratio": -1.0,
+        "systematic_bias_warning": "All residuals carry the same sign; prediction error is dominated by a constant offset rather than by zero-mean scatter."
+      },
+      "MLP": {
+        "RMSE": 0.41257750984266867,
+        "R2": -5817.745034863412,
+        "MAE": 0.4125141602442194,
+        "Bias": 0.4125141602442194,
+        "n": 2,
+        "pred_std": 0.001821070909500122,
+        "residual_std": 0.007229745914198782,
+        "n_residual_positive": 2,
+        "n_residual_negative": 0,
+        "same_sign_purity": 1.0,
+        "bias_mae_ratio": 1.0,
+        "systematic_bias_warning": "All residuals carry the same sign; prediction error is dominated by a constant offset rather than by zero-mean scatter."
+      }
+    },
+    "0.2-1.0": {
+      "RF": {
+        "RMSE": 0.23761346484643328,
+        "R2": -2.375633742976605,
+        "MAE": 0.19320657618742318,
+        "Bias": 0.07392572014185904,
+        "n": 33,
+        "pred_std": 0.20599133511728854,
+        "residual_std": 0.2258210498997707,
+        "n_residual_positive": 21,
+        "n_residual_negative": 12,
+        "same_sign_purity": 0.6363636363636364,
+        "bias_mae_ratio": 0.3826252791216909
+      },
+      "SVR": {
+        "RMSE": 0.34472231367760203,
+        "R2": -6.104802616670092,
+        "MAE": 0.3107228907802931,
+        "Bias": -0.25859429516861526,
+        "n": 33,
+        "pred_std": 0.29549326537375875,
+        "residual_std": 0.22795276715470283,
+        "n_residual_positive": 3,
+        "n_residual_negative": 30,
+        "same_sign_purity": 0.9090909090909091,
+        "bias_mae_ratio": -0.8322344534038947
+      },
+      "MLP": {
+        "RMSE": 0.2466589810906125,
+        "R2": -2.6375342518800977,
+        "MAE": 0.21551396631369157,
+        "Bias": 0.21427173474392736,
+        "n": 33,
+        "pred_std": 0.08355063945055008,
+        "residual_std": 0.12218132689771856,
+        "n_residual_positive": 32,
+        "n_residual_negative": 1,
+        "same_sign_purity": 0.9696969696969697,
+        "bias_mae_ratio": 0.9942359579241556
+      }
+    },
+    "1.0-5.0": {
+      "RF": {
+        "RMSE": 0.6590581215456348,
+        "R2": -15.955223953474707,
+        "MAE": 0.596580170860362,
+        "Bias": -0.5935896040821006,
+        "n": 27,
+        "pred_std": 0.23322536794434234,
+        "residual_std": 0.2863721171848197,
+        "n_residual_positive": 1,
+        "n_residual_negative": 26,
+        "same_sign_purity": 0.9629629629629629,
+        "bias_mae_ratio": -0.9949871502199805
+      },
+      "SVR": {
+        "RMSE": 0.763328073464082,
+        "R2": -21.74461386544769,
+        "MAE": 0.699340413098636,
+        "Bias": -0.670666930194916,
+        "n": 27,
+        "pred_std": 0.2574101246705851,
+        "residual_std": 0.36452107824008545,
+        "n_residual_positive": 1,
+        "n_residual_negative": 26,
+        "same_sign_purity": 0.9629629629629629,
+        "bias_mae_ratio": -0.9589992479103651
+      },
+      "MLP": {
+        "RMSE": 0.45958808461402895,
+        "R2": -7.2450561812497405,
+        "MAE": 0.42226823603078334,
+        "Bias": -0.42226823603078334,
+        "n": 27,
+        "pred_std": 0.11123213171958923,
+        "residual_std": 0.18141318683778887,
+        "n_residual_positive": 0,
+        "n_residual_negative": 27,
+        "same_sign_purity": 1.0,
+        "bias_mae_ratio": -1.0,
+        "systematic_bias_warning": "All residuals carry the same sign; prediction error is dominated by a constant offset rather than by zero-mean scatter."
+      }
+    },
+    ">5.0": {
+      "RF": {
+        "RMSE": 0.8366550102691012,
+        "R2": -452.66312580780806,
+        "MAE": 0.8187731168360419,
+        "Bias": -0.8187731168360419,
+        "n": 26,
+        "pred_std": 0.1618389646162069,
+        "residual_std": 0.17205286790688254,
+        "n_residual_positive": 0,
+        "n_residual_negative": 26,
+        "same_sign_purity": 1.0,
+        "bias_mae_ratio": -1.0,
+        "systematic_bias_warning": "All residuals carry the same sign; prediction error is dominated by a constant offset rather than by zero-mean scatter."
+      },
+      "SVR": {
+        "RMSE": 1.0388875748704824,
+        "R2": -698.483948251094,
+        "MAE": 0.9783625875132711,
+        "Bias": -0.9783625875132711,
+        "n": 26,
+        "pred_std": 0.3236877110731531,
+        "residual_std": 0.3494195766905588,
+        "n_residual_positive": 0,
+        "n_residual_negative": 26,
+        "same_sign_purity": 1.0,
+        "bias_mae_ratio": -1.0,
+        "systematic_bias_warning": "All residuals carry the same sign; prediction error is dominated by a constant offset rather than by zero-mean scatter."
+      },
+      "MLP": {
+        "RMSE": 0.8434508623882137,
+        "R2": -460.0629468733465,
+        "MAE": 0.8428431941013949,
+        "Bias": -0.8428431941013949,
+        "n": 26,
+        "pred_std": 0.04001957178115845,
+        "residual_std": 0.0320110515350537,
+        "n_residual_positive": 0,
+        "n_residual_negative": 26,
+        "same_sign_purity": 1.0,
+        "bias_mae_ratio": -1.0,
+        "systematic_bias_warning": "All residuals carry the same sign; prediction error is dominated by a constant offset rather than by zero-mean scatter."
+      }
+    }
+  }
+}

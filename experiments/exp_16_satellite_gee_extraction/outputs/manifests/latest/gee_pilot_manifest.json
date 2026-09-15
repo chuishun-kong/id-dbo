@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "generated_utc": "2026-03-21T08:27:36+00:00",
+  "settings": {
+    "in_situ_csv": "data/processed/gloria_v1/samples.csv",
+    "time_window_days": 5,
+    "spatial_window": "5x5",
+    "pixel_size_m": 10.0,
+    "cloud_max": 30.0,
+    "spacecraft_name": "Sentinel-2A",
+    "requested_max_points": 200,
+    "ac_tool": "GEE_S2_SR",
+    "ac_version": "COPERNICUS/S2_SR_HARMONIZED",
+    "collection_id": "COPERNICUS/S2_SR_HARMONIZED"
+  },
+  "counts": {
+    "n_retained_success_rows": 2,
+    "sensor_breakdown": {
+      "S2A": 2
+    }
+  },
+  "artifacts": {
+    "extraction_csv": "experiments/exp_16_satellite_gee_extraction/outputs/intermediate/latest/satellite_gee_pilot_extraction.csv",
+    "matchup_csv": "data/matchup/satellite_rrs_gee_pilot.csv"
+  }
+}

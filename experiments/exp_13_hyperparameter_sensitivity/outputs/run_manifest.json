@@ -1,0 +1,95 @@
+{
+  "experiment_id": "exp_13_hyperparameter_sensitivity",
+  "generated_utc": "2026-03-21T08:27:25+00:00",
+  "config_path": "experiments/exp_13_hyperparameter_sensitivity/config/config_exp_13_hyperparameter_sensitivity.yaml",
+  "overrides": [],
+  "effective_config": {
+    "experiment_id": "exp_13_hyperparameter_sensitivity",
+    "title": "Hyperparameter sensitivity audit",
+    "paper_refs": {
+      "supplementary": [
+        "Hyperparameter sensitivity analysis"
+      ]
+    },
+    "depends_on": [
+      "exp_05_e1_main_benchmark",
+      "exp_06_e2_ident_reg_ablation",
+      "exp_08_e4_spectral_closure",
+      "exp_12_owt_k_sensitivity"
+    ],
+    "dataset": {
+      "name": "Hyperparameter sensitivity bundle derived from rerun-backed artifacts"
+    },
+    "model": {
+      "family": "sensitivity_analysis",
+      "execution_mode": "pipeline",
+      "runner": "src.experiment_system.runners.posthoc:run_exp_13_hyperparameter_sensitivity"
+    },
+    "parameters": {
+      "scanned_axes": [
+        "lambda_id",
+        "lambda_spec",
+        "owt_k",
+        "learning_rate"
+      ]
+    },
+    "input_contract": {
+      "named_paths": {
+        "lambda_id_sensitivity": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/lambda_id_sensitivity.json",
+        "lambda_spec_sensitivity": "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+        "owt_k_sensitivity": "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_k_sensitivity.json",
+        "learning_rate_sensitivity": "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/learning_rate_sensitivity.json"
+      },
+      "required_paths": [
+        "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/lambda_id_sensitivity.json",
+        "experiments/exp_08_e4_spectral_closure/outputs/manifests/latest/sweeps/lambda_spec_sensitivity.json",
+        "experiments/exp_12_owt_k_sensitivity/outputs/results/latest/owt_k_sensitivity.json",
+        "experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/sweeps/learning_rate_sensitivity.json"
+      ]
+    },
+    "output_contract": {
+      "required_files": [
+        "outputs/results/latest/hyperparameter_sensitivity.json",
+        "outputs/intermediate/latest/hyperparameter_sensitivity.csv"
+      ]
+    },
+    "figure_specs": [],
+    "verification_plan": {
+      "mode": "full_run",
+      "checks": [
+        "outputs/results/latest/hyperparameter_sensitivity.json",
+        "outputs/intermediate/latest/hyperparameter_sensitivity.csv"
+      ]
+    }
+  },
+  "runner_result": {
+    "generated_files": [
+      "experiments/exp_13_hyperparameter_sensitivity/outputs/results/hyperparameter_sensitivity_20260321.json",
+      "experiments/exp_13_hyperparameter_sensitivity/outputs/results/latest/hyperparameter_sensitivity.json",
+      "experiments/exp_13_hyperparameter_sensitivity/outputs/intermediate/hyperparameter_sensitivity_20260321.csv",
+      "experiments/exp_13_hyperparameter_sensitivity/outputs/intermediate/latest/hyperparameter_sensitivity.csv"
+    ],
+    "warnings": [],
+    "parity": {
+      "status": "passed",
+      "checks": [
+        {
+          "label": "strict_axes_present",
+          "observed": 4,
+          "expected": 4,
+          "difference": 0,
+          "tolerance": 0.0,
+          "passed": true
+        },
+        {
+          "label": "no_rerun_gaps",
+          "observed": 0,
+          "expected": 0,
+          "difference": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

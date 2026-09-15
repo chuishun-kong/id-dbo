@@ -1,36 +1,48 @@
 experiment_id: exp_14_significance_tests
-title: Significance and direction-consistency tests
+title: Formal ID-DBO(no-Lid) vs matched-MDN paired comparison (Batch B4 rebuild)
 paper_refs:
   supplementary:
   - significance note for E1 and ablations
 depends_on:
-- exp_05_e1_main_benchmark
+- exp_06_e2_ident_reg_ablation
+- exp_22_matched_mdn_comparator
 dataset:
-  name: Significance summary derived from canonical exp_05 outputs and baseline manifests
+  name: Lake-cluster paired comparison of B1 no-Lid ID-DBO and the protocol-matched
+    MDN comparator (exp_22)
 model:
   family: statistical_posthoc
   execution_mode: pipeline
   runner: src.experiment_system.runners.posthoc:run_exp_14_significance_tests
 parameters:
   alpha: 0.05
-  tests:
-  - direction_consistency
-  - descriptive_significance
+  inference:
+    formal: lake_cluster_paired_bootstrap
+    n_boot: 1000
+    confidence: 0.95
+    seed: 42
+  notes: The only formal inference is the lake-cluster paired bootstrap;
+    fold-level and concentration-bin results are descriptive only. Legacy
+    pre-revision benchmark artifacts and repeat-level inferential tests no
+    longer participate.
 input_contract:
   named_paths:
-    method_summary: experiments/exp_05_e1_main_benchmark/outputs/results/latest/method_summary.json
-    per_sample_predictions: experiments/exp_05_e1_main_benchmark/outputs/intermediate/latest/per_sample_predictions.csv
-    baseline_per_seed: experiments/exp_05_e1_main_benchmark/outputs/manifests/latest/baselines/l0_l1_per_seed.csv
-    baseline_stratified: experiments/exp_05_e1_main_benchmark/outputs/manifests/latest/baselines/l0_l1_concentration_stratified.csv
+    iddbo_per_sample: experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/per_sample_predictions.csv
+    iddbo_provenance: experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/e2_provenance.json
+    mdn_per_sample: experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/per_sample_predictions.csv
+    mdn_provenance: experiments/exp_22_matched_mdn_comparator/outputs/manifests/latest/training_provenance.json
   required_paths:
-  - experiments/exp_05_e1_main_benchmark/outputs/results/latest/method_summary.json
-  - experiments/exp_05_e1_main_benchmark/outputs/intermediate/latest/per_sample_predictions.csv
-  - experiments/exp_05_e1_main_benchmark/outputs/manifests/latest/baselines/l0_l1_per_seed.csv
-  - experiments/exp_05_e1_main_benchmark/outputs/manifests/latest/baselines/l0_l1_concentration_stratified.csv
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/intermediate/latest/per_sample_predictions.csv
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/manifests/latest/e2_provenance.json
+  - experiments/exp_06_e2_ident_reg_ablation/outputs/checkpoints/latest/e2_no_lid
+  - experiments/exp_22_matched_mdn_comparator/outputs/intermediate/latest/per_sample_predictions.csv
+  - experiments/exp_22_matched_mdn_comparator/outputs/manifests/latest/training_provenance.json
+  - experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest
 output_contract:
   required_files: &id001
   - outputs/results/latest/significance_tests.json
   - outputs/intermediate/latest/significance_summary.csv
+  - outputs/intermediate/latest/paired_predictions.csv
+  - outputs/manifests/latest/comparison_provenance.json
 figure_specs: []
 verification_plan:
   mode: full_run

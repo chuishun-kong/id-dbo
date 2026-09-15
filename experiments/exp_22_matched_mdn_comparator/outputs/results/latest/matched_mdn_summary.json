@@ -1,0 +1,130 @@
+{
+  "experiment": "matched MDN comparator (Batch B4)",
+  "preregistration_sha256": "b4b12e55b7a4e9cc1224710f0529d9447f00c431f112d33a02aca963214e9cdd",
+  "protocol": {
+    "matched_to": "B1 no-Lid (exp_06 arm_id=no_lid): identical splits, seeds, budget, validation-only checkpoint selection, single test evaluation",
+    "model_class": "src.models.baselines.MDN",
+    "point_prediction": "mixture expectation sum(pi_k * mu_k)",
+    "no_hyperparameter_search": true,
+    "no_test_based_retry": true
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "seed": 42,
+      "n_test": 342,
+      "n_test_lakes": 50,
+      "selected_epoch": 80,
+      "best_val_RMSE": 0.46069564347273745,
+      "test_RMSE": 0.3776035473353727,
+      "test_R2": 0.49565746128679433,
+      "test_MAE": 0.2482853458625161,
+      "test_bias": 0.08859743705095603,
+      "checkpoint_path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold0/model.pt",
+      "checkpoint_sha256": "8e09242b1d7c67b2cfa5c88ae8c9748324242bd76d93926589d9db92919c5c54",
+      "config_sha256": "c5a5684cce16488b1b1b08eef2a47e6a26fbe524703f1c3e8e1a7b5e6b2ef8c1",
+      "split_sha256": "{\"test\": \"7e8198113a4efc62b9afed74e1a5cbe9eacd1c26433e1c9f9594fb3f5c73f469\", \"train_inner\": \"bd297ac5d3100c322a249bd2f4f5259a9a5c5cda5f5f576c8b92fdddb7aef7ec\", \"val_inner\": \"72388cc0554b9abb6271e79d902865295630e2c85d1e9283fb3b753302a40a1a\"}"
+    },
+    {
+      "fold": 1,
+      "seed": 123,
+      "n_test": 346,
+      "n_test_lakes": 50,
+      "selected_epoch": 22,
+      "best_val_RMSE": 0.39993354194709363,
+      "test_RMSE": 0.46990395771163906,
+      "test_R2": 0.39539554344400774,
+      "test_MAE": 0.3311534124208517,
+      "test_bias": 0.03091105199257461,
+      "checkpoint_path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold1/model.pt",
+      "checkpoint_sha256": "c24addbfe18170d7335ddefeafd37cca18683cb2c885840ba3717d448f313988",
+      "config_sha256": "1fdf6a00354a0e5a19257337c864c06d093e74e02b84a2e41119a1942974b9aa",
+      "split_sha256": "{\"test\": \"a715d77ca1087dd26e04b07482b82f08950a91af9fcdb8ea12a7a2db2e97f9fa\", \"train_inner\": \"61f44e96b4fe2c9d2410346c785ce21b6aea77c59f4cdfee73ea89bf45dca66c\", \"val_inner\": \"2387b585f1fbc8d65046ca0396c694f8b08a75446f9346c0d127540b1164a9c1\"}"
+    },
+    {
+      "fold": 2,
+      "seed": 456,
+      "n_test": 510,
+      "n_test_lakes": 50,
+      "selected_epoch": 26,
+      "best_val_RMSE": 0.6383475612686093,
+      "test_RMSE": 0.4575590280578315,
+      "test_R2": 0.2607189438205787,
+      "test_MAE": 0.3222378601589441,
+      "test_bias": 0.15895724839978284,
+      "checkpoint_path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold2/model.pt",
+      "checkpoint_sha256": "b53cfc78ad267439a83611e9a6a045201a6c0c4dba101ab377a213536c2e6f93",
+      "config_sha256": "1301d09d6a1ba626de2cca2931cbc66a523cd21cae1705b8ed006426a952cddd",
+      "split_sha256": "{\"test\": \"9ea7330a697af686c2d6f7a19469a9dae3ce7d2eafec63d265d091ea102a7fdc\", \"train_inner\": \"7c004445a901114c50120bac0d28931fb3a6d48466d030f4e7e4aacb31a374be\", \"val_inner\": \"e96eb5a396be9d480be2fa44ab53e60d1123f3ef743b1877a62fa613df6e87a2\"}"
+    },
+    {
+      "fold": 3,
+      "seed": 789,
+      "n_test": 479,
+      "n_test_lakes": 50,
+      "selected_epoch": 89,
+      "best_val_RMSE": 0.3008554494511789,
+      "test_RMSE": 0.3417660459307808,
+      "test_R2": 0.3568531156554089,
+      "test_MAE": 0.2413613340631589,
+      "test_bias": 0.051115790090564,
+      "checkpoint_path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold3/model.pt",
+      "checkpoint_sha256": "a3cfae3c9639ddad5200234050f00d74612d42d5a130afef83f75edff1e44075",
+      "config_sha256": "53f6bc46ea75cde2b0c9c575cc188e04ac5fbb01f7cb4171807f8e4512d53a72",
+      "split_sha256": "{\"test\": \"a9672f42a1bb7e6beddf6e8f60d5ed8f5835a72601027b817e317e7731ca5387\", \"train_inner\": \"7d9365fe2c8eda5b5f9a0902719b69ed0a045a91fc24f4050381ff5758dcdcd0\", \"val_inner\": \"32761dab81e430e0910b2fbf879409dcd685bcc16103c86667c6c59996be3f2e\"}"
+    },
+    {
+      "fold": 4,
+      "seed": 1024,
+      "n_test": 296,
+      "n_test_lakes": 50,
+      "selected_epoch": 29,
+      "best_val_RMSE": 0.560369699262889,
+      "test_RMSE": 0.3726343250375934,
+      "test_R2": 0.3324058763338137,
+      "test_MAE": 0.30824359122689693,
+      "test_bias": -0.19129356445065807,
+      "checkpoint_path": "experiments/exp_22_matched_mdn_comparator/outputs/checkpoints/latest/fold4/model.pt",
+      "checkpoint_sha256": "0a58c8440505bea20c204e73a0e10fc65d43a99aff9184897ba83677a0bef3a9",
+      "config_sha256": "b1c68ed6a7696d82d43e506a5804a9243209e074f296c28b7fcb7a9557bacc90",
+      "split_sha256": "{\"test\": \"1134c8206da782f444638558fd3d06d0446a9ce3c7a525c38a5b1a2eff834de5\", \"train_inner\": \"cee481b21b042d12798d1716a321b6f9f325170fc4b03e03027b4d2b17656f38\", \"val_inner\": \"e9e3cb16d469da668d30e7d0931965321f1ba01184b65c17787106f078d14da8\"}"
+    }
+  ],
+  "pooled_descriptive": {
+    "RMSE": 0.40834452870343196,
+    "R2": 0.3815791459574218,
+    "note": "pooled-row statistics are descriptive only; formal inference is the exp_14 lake-cluster paired bootstrap"
+  },
+  "bin_metrics_descriptive": {
+    "<0.2": {
+      "n": 316,
+      "RMSE_descriptive": 0.7185432001562195
+    },
+    "0.2-1.0": {
+      "n": 952,
+      "RMSE_descriptive": 0.2603196597154725
+    },
+    "1.0-5.0": {
+      "n": 685,
+      "RMSE_descriptive": 0.3552037911520685
+    },
+    ">5.0": {
+      "n": 20,
+      "RMSE_descriptive": 0.863029809714827
+    }
+  },
+  "report_binning": {
+    "basis": "original linear aCDOM440 from data/processed/gloria_v1/samples.csv",
+    "reference_source": "data/processed/gloria_v1/samples.csv",
+    "reference_sha256": "8c399a0d10ebcacc7c1645e507988b200c051af580d1d600baa00f0784d1bc3d",
+    "endpoint_convention": "half-open bins [-inf,0.2) [0.2,1.0) [1.0,5.0) [5.0,+inf); '>5.0' means >=5.0; exact 0.2 -> '0.2-1.0'; exact 1.0 -> '1.0-5.0'",
+    "frame_name": "exp_22_per_sample_predictions",
+    "n_rows": 1973,
+    "n_membership_changed": 4,
+    "n_membership_kept": 1969,
+    "gloria_id_check": {
+      "performed": false
+    },
+    "note": "Report bins only; predictions, observed log targets, loss weights, training splits, error targets, and checkpoints are unchanged."
+  }
+}

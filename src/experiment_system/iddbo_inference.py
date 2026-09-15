@@ -10,6 +10,7 @@ import torch
 from sklearn.cluster import KMeans
 
 from src.models.id_dbo import IDDBOEncoder
+from src.experiment_system.report_binning import reassign_report_bins
 
 BIN_DEFS = [
     ("<0.2", -np.inf, 0.2),
@@ -217,10 +218,15 @@ def collect_iddbo_predictions(
                     "observed_log_acdom": observed,
                     "predicted_log_acdom": predicted,
                     "residual": predicted - observed,
-                    "bin": _bin_from_log_value(observed),
+                    "bin": None,
                     "owt": int(fold_output.owt_labels[offset]),
                 }
             )
-    return pd.DataFrame(rows).sort_values(["fold", "sample_index"]).reset_index(
-        drop=True
+    frame = pd.DataFrame(rows).sort_values(["fold", "sample_index"]).reset_index(drop=True)
+    # Report bins are decided by the original linear observations, never by
+    # inverting the float32 log labels (10**float32(log10(0.2)) lands just
+    # below the 0.2 threshold). See src/experiment_system/report_binning.py.
+    frame, _ = reassign_report_bins(
+        frame, root, processed_dir=processed_dir, frame_name="collect_iddbo_predictions"
     )
+    return frame

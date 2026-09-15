@@ -1,7 +1,7 @@
 # ACOLITE Satellite Validation Configuration
 # ==========================================
 # Scope: Real Sentinel-2 L1C → ACOLITE atmospheric correction → Rrs
-#        for B-track (real satellite validation) of JSTARS resubmission.
+#        for the real-satellite validation track.
 #
 # Iron rule: GEE Sen2Cor data NEVER enters manuscript as validation evidence.
 #            Only ACOLITE (primary) + C2RCC (cross-check) Rrs go into the paper.

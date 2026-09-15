@@ -1,0 +1,55 @@
+experiment_id: exp_21_chl_masked_anchor
+title: masked-Chl auxiliary anchor ablation (Batch B2)
+paper_refs:
+  main_sections:
+  - sec:results:ablations
+  tables: []
+depends_on:
+- exp_05_e1_main_benchmark
+- exp_06_e2_ident_reg_ablation
+dataset:
+  name: 5-fold matched lake-holdout ablation for masked Chl auxiliary supervision
+model:
+  family: ablation_study
+  execution_mode: pipeline
+  runner: src.experiment_system.runners.benchmarks:run_exp_21_chl_masked_anchor
+parameters:
+  compared_variants:
+  - cdom_only_no_lid
+  - masked_chl_no_lid
+  primary_metric: rmse_log10
+  preregistration: config/chl_preregistration.yaml
+  notes: both arms use_ident_reg=False (B1 decision); the only difference is the
+    masked log10-Chl auxiliary loss with lambda_chl=1.0; checkpoint by validation
+    aCDOM RMSE only.
+input_contract:
+  required_paths:
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_log_acdom.npy
+  - data/processed/gloria_v1/lake_ids.npy
+  - data/processed/gloria_v1/samples.csv
+  - data/processed/gloria_v1/noise/sigma_instrument.npy
+  - splits/lake_holdout_nested
+  - configs/default.yaml
+  - experiments/exp_21_chl_masked_anchor/config/chl_preregistration.yaml
+output_contract:
+  required_files: &id001
+  - outputs/results/latest/chl_anchor_summary.json
+  - outputs/intermediate/latest/paired_repeat_metrics.csv
+  - outputs/intermediate/latest/per_sample_predictions.csv
+  - outputs/manifests/latest/chl_preregistration.json
+  - outputs/manifests/latest/chl_provenance.json
+  - outputs/checkpoints/latest/chl_cdom_only_no_lid/fold0/model.pt
+  - outputs/checkpoints/latest/chl_cdom_only_no_lid/fold1/model.pt
+  - outputs/checkpoints/latest/chl_cdom_only_no_lid/fold2/model.pt
+  - outputs/checkpoints/latest/chl_cdom_only_no_lid/fold3/model.pt
+  - outputs/checkpoints/latest/chl_cdom_only_no_lid/fold4/model.pt
+  - outputs/checkpoints/latest/chl_masked_chl_no_lid/fold0/model.pt
+  - outputs/checkpoints/latest/chl_masked_chl_no_lid/fold1/model.pt
+  - outputs/checkpoints/latest/chl_masked_chl_no_lid/fold2/model.pt
+  - outputs/checkpoints/latest/chl_masked_chl_no_lid/fold3/model.pt
+  - outputs/checkpoints/latest/chl_masked_chl_no_lid/fold4/model.pt
+figure_specs: []
+verification_plan:
+  mode: full_run
+  checks: *id001

@@ -1,5 +1,5 @@
 experiment_id: exp_06_e2_ident_reg_ablation
-title: E2 identifiability regularization ablation
+title: E2 corrected identifiability regularization ablation
 paper_refs:
   main_sections:
   - sec:results:ablations
@@ -9,29 +9,51 @@ depends_on:
 - exp_03_j3_condition_number
 - exp_05_e1_main_benchmark
 dataset:
-  name: 5-repeat ablation benchmark for L_id
+  name: 5-fold matched lake-holdout ablation for corrected L_id
 model:
   family: ablation_study
   execution_mode: pipeline
   runner: src.experiment_system.runners.benchmarks:run_exp_06_e2_ident_reg_ablation
 parameters:
   compared_variants:
-  - Full
-  - NoIdentReg
+  - corrected_lid
+  - no_lid
   primary_metric: rmse_log10
+  preregistration: config/e2_preregistration.yaml
+  notes: corrected E2 trains both arms under the frozen preregistration; the
+    historical read-and-rewrap execution mode was removed in Batch B1.
 input_contract:
   required_paths:
-  - experiments/exp_03_j3_condition_number/outputs/results/latest/condition_number_summary.json
-  - experiments/exp_05_e1_main_benchmark/outputs/results/latest/method_summary.json
-  - outputs/manifests/latest/diagnostics/identifiability_ablation_results.json
-  - outputs/manifests/latest/diagnostics/identifiability_kappa_diagnosis.json
+  - data/processed/gloria_v1/rrs_bands_s2a.npy
+  - data/processed/gloria_v1/y_log_acdom.npy
+  - data/processed/gloria_v1/lake_ids.npy
+  - data/processed/gloria_v1/noise/sigma_instrument.npy
+  - splits/lake_holdout_nested
+  - configs/default.yaml
+  - experiments/exp_06_e2_ident_reg_ablation/config/e2_preregistration.yaml
 output_contract:
   required_files: &id001
   - outputs/results/latest/ablation_summary.json
-  - outputs/intermediate/latest/ablation_metrics.csv
+  - outputs/intermediate/latest/paired_repeat_metrics.csv
+  - outputs/intermediate/latest/per_sample_predictions.csv
+  - outputs/intermediate/latest/offline_kappa.csv
   - outputs/intermediate/latest/full_per_fold.csv
   - outputs/intermediate/latest/noident_per_fold.csv
+  - outputs/intermediate/latest/ablation_metrics.csv
   - outputs/intermediate/latest/kappa_stratified.csv
+  - outputs/manifests/latest/e2_preregistration.json
+  - outputs/manifests/latest/e2_provenance.json
+  - outputs/manifests/latest/gradient_provenance.json
+  - outputs/checkpoints/latest/e2_corrected_lid/fold0/model.pt
+  - outputs/checkpoints/latest/e2_corrected_lid/fold1/model.pt
+  - outputs/checkpoints/latest/e2_corrected_lid/fold2/model.pt
+  - outputs/checkpoints/latest/e2_corrected_lid/fold3/model.pt
+  - outputs/checkpoints/latest/e2_corrected_lid/fold4/model.pt
+  - outputs/checkpoints/latest/e2_no_lid/fold0/model.pt
+  - outputs/checkpoints/latest/e2_no_lid/fold1/model.pt
+  - outputs/checkpoints/latest/e2_no_lid/fold2/model.pt
+  - outputs/checkpoints/latest/e2_no_lid/fold3/model.pt
+  - outputs/checkpoints/latest/e2_no_lid/fold4/model.pt
 figure_specs: []
 verification_plan:
   mode: full_run

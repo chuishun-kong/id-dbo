@@ -1,0 +1,45 @@
+figure_dpi: 150
+dpi: 600
+default_format: png
+font_family: sans-serif
+font_sans_serif:
+  - Arial
+  - Helvetica
+  - DejaVu Sans
+font_size: 8
+axes_titlesize: 9
+axes_labelsize: 8
+xtick_labelsize: 7
+ytick_labelsize: 7
+legend_fontsize: 7
+figure_titlesize: 10
+line_width: 1.0
+marker_size: 4
+axes_linewidth: 0.6
+tick_major_width: 0.5
+tick_minor_width: 0.3
+palette:
+  primary: "#4477AA"
+  secondary: "#EE6677"
+  accent: "#228833"
+  neutral: "#222222"
+  muted: "#BBBBBB"
+  nlls: "#AA3377"
+  highlight: "#66CCEE"
+  owt0: "#4477AA"
+  owt1: "#66CCEE"
+  owt2: "#228833"
+  owt3: "#CCBB44"
+  bin_lt_0_2: "#CCBB44"
+  bin_0_2_1_0: "#4477AA"
+  bin_1_0_5_0: "#228833"
+  bin_gt_5_0: "#EE6677"
+  surface: "#FFFFFF"
+  surface_alt: "#FFFFFF"
+  grid: "#D9D9D9"
+sizes:
+  single_column_inches: [3.54, 3.0]
+  one_and_half_column_inches: [5.51, 3.6]
+  supplementary_half_width_inches: [4.8, 4.2]
+  double_column_inches: [7.48, 4.1]
+  supplementary_grid_inches: [7.48, 5.8]

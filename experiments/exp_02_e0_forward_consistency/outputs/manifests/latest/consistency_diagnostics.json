@@ -1,0 +1,44 @@
+{
+  "forward_model_consistency": {
+    "max_abs_diff": 2.0073227205430477e-08,
+    "max_rel_diff": 4.59995454420971e-07,
+    "mean_rel_diff": 9.398858753266447e-08,
+    "denom_violation_rate": 0.0,
+    "passed": true,
+    "n_samples": 1000
+  },
+  "gradient": {
+    "max_rel_error": 1.9623978259404553e-06,
+    "mean_rel_error": 1.8067340867495238e-06,
+    "pass": true,
+    "per_param_max_error": [
+      1.3709731827508903e-07,
+      3.4627263644892706e-07,
+      2.145271221556548e-07,
+      1.9623978259404553e-06,
+      8.334613347460474e-09
+    ],
+    "param_names": [
+      "a_CDOM_440",
+      "Chl",
+      "TSM",
+      "S",
+      "eta"
+    ],
+    "n_samples": 100,
+    "threshold": 0.01
+  },
+  "stability": {
+    "violation_rate": 0.0,
+    "pass": true,
+    "n_samples": 1000,
+    "threshold": 0.05
+  },
+  "speed": {
+    "single_sample_ms": 0.4380999962450005,
+    "batch_ms": 2.9978500024299137,
+    "batch_size": 4096,
+    "pass_single": true,
+    "pass_batch": true
+  }
+}

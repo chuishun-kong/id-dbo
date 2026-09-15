@@ -1,15 +1,15 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
-from src.evaluation.metrics import paired_wilcoxon_test
 from src.experiment_system.iddbo_inference import collect_iddbo_predictions as _collect_iddbo_predictions
+from src.experiment_system.report_binning import reassign_report_bins
 
 
 BIN_DEFS = [
@@ -19,7 +19,6 @@ BIN_DEFS = [
     (">5.0", 5.0, np.inf),
 ]
 PARAMETER_AXES = ("lambda_id", "lambda_spec", "owt_k", "learning_rate")
-SIGNIFICANCE_BINS = ("0.2-1.0", "1.0-5.0")
 
 
 def _input_path(root: Path, inputs: dict[str, Path] | None, name: str, fallback: Path) -> Path:
@@ -351,65 +350,171 @@ def flatten_hyperparameter_sensitivity(payload: dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _fold_rmse_from_predictions(frame: pd.DataFrame) -> pd.DataFrame:
-    working = frame.copy()
-    if "residual" not in working.columns:
-        working["residual"] = working["predicted_log_acdom"] - working["observed_log_acdom"]
-    grouped = (
-        working.groupby(["fold", "bin"], as_index=False)
-        .agg(
-            rmse=("residual", lambda values: float(np.sqrt(np.mean(np.square(values))))),
-            n=("residual", "size"),
-        )
-        .sort_values(["bin", "fold"])
-        .reset_index(drop=True)
-    )
-    grouped["rmse"] = grouped["rmse"].round(6)
-    return grouped
+# ---------------------------------------------------------------------------
+# Batch B4: exp_14 formal paired comparison — ID-DBO (B1 no-Lid arm of
+# exp_06) vs matched MDN (exp_22). The ONLY formal inference is the
+# lake-cluster paired bootstrap pinned by the Batch B4 directive
+# (n_boot=1000, confidence=0.95, seed=42, global lake_id clusters resampled
+# jointly for both models). Fold-level and concentration-bin results are
+# descriptive only. Legacy repeat-level inferential tests and pre-revision
+# benchmark artifacts are no longer computed or consumed here.
+# ---------------------------------------------------------------------------
+
+EXP14_IDDPO_ARM = "no_lid"
 
 
-def _paired_test_payload(
-    label: str,
-    iddbo_values: list[float],
-    mdn_values: list[float],
-    *,
-    alpha: float,
-) -> dict[str, Any]:
-    iddbo = np.asarray(iddbo_values, dtype=float)
-    mdn = np.asarray(mdn_values, dtype=float)
-    diff = iddbo - mdn
-    if len(diff) >= 2 and not np.allclose(diff, diff[0]):
-        t_statistic, p_value = stats.ttest_rel(iddbo, mdn)
-    else:
-        t_statistic, p_value = np.nan, np.nan
-    significant = bool(np.isfinite(p_value) and p_value < alpha)
+def _exp14_default_inputs(root: Path) -> dict[str, Path]:
+    exp06 = root / "experiments" / "exp_06_e2_ident_reg_ablation" / "outputs"
+    exp22 = root / "experiments" / "exp_22_matched_mdn_comparator" / "outputs"
     return {
-        "n": int(len(diff)),
-        "iddbo_rmse": [_round_float(value) for value in iddbo.tolist()],
-        "mdn_rmse": [_round_float(value) for value in mdn.tolist()],
-        "mean_diff": _round_float(float(np.mean(diff))),
-        "std_diff": _round_float(float(np.std(diff, ddof=1))) if len(diff) > 1 else 0.0,
-        "t_statistic": _round_float(float(t_statistic)) if np.isfinite(t_statistic) else None,
-        "p_value": _round_float(float(p_value)) if np.isfinite(p_value) else None,
-        "significant": significant,
-        "note": (
-            f"{label}: significant at alpha={alpha:.2f}"
-            if significant
-            else f"{label}: not significant at alpha={alpha:.2f}"
-        ),
+        "iddbo_per_sample": exp06 / "intermediate" / "latest" / "per_sample_predictions.csv",
+        "iddbo_provenance": exp06 / "manifests" / "latest" / "e2_provenance.json",
+        "iddbo_checkpoints": exp06 / "checkpoints" / "latest" / "e2_no_lid",
+        "mdn_per_sample": exp22 / "intermediate" / "latest" / "per_sample_predictions.csv",
+        "mdn_provenance": exp22 / "manifests" / "latest" / "training_provenance.json",
+        "mdn_checkpoints": exp22 / "checkpoints" / "latest",
     }
 
 
-def _direction_payload(iddbo_values: list[float], mdn_values: list[float]) -> dict[str, Any]:
-    comparisons = [iddbo < mdn for iddbo, mdn in zip(iddbo_values, mdn_values, strict=True)]
-    better_count = sum(comparisons)
-    total = len(comparisons)
+def _exp14_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _exp14_checkpoint_hashes(checkpoint_root: Path, expected: dict[str, str], side: str) -> dict[str, str]:
+    """Recompute checkpoint hashes and bind them to the side's provenance manifest."""
+    hashes: dict[str, str] = {}
+    for unit_key, expected_sha in sorted(expected.items()):
+        fold_key = unit_key.split("/")[-1]
+        ckpt_path = checkpoint_root / fold_key / "model.pt"
+        if not ckpt_path.exists():
+            raise RuntimeError(f"FINAL_CHECKPOINT_IDENTITY_UNRESOLVED: missing {side} checkpoint {ckpt_path}")
+        actual = _exp14_sha256(ckpt_path)
+        if actual != expected_sha:
+            raise RuntimeError(
+                f"FINAL_CHECKPOINT_IDENTITY_UNRESOLVED: {side} checkpoint {unit_key} hash mismatch "
+                f"({actual[:16]} != provenance {expected_sha[:16]})"
+            )
+        hashes[unit_key] = actual
+    return hashes
+
+
+def _exp14_pair_predictions(iddbo: pd.DataFrame, mdn: pd.DataFrame) -> pd.DataFrame:
+    """Strict fold+sample_index pairing; any violation stops the run."""
+    stop = "PAIRED_SAMPLE_IDENTITY_UNRESOLVED"
+    iddbo = iddbo[iddbo["arm_id"] == EXP14_IDDPO_ARM].copy()
+    if iddbo.empty:
+        raise RuntimeError(f"{stop}: no arm_id=={EXP14_IDDPO_ARM} rows on the ID-DBO side")
+    for side, frame in (("iddbo_no_lid", iddbo), ("mdn", mdn)):
+        if frame.duplicated(subset=["fold", "sample_index"]).any():
+            raise RuntimeError(f"{stop}: duplicate fold+sample_index on {side} side")
+        for column in ("observed_log_acdom", "predicted_log_acdom"):
+            if not np.isfinite(frame[column].to_numpy(dtype=np.float64)).all():
+                raise RuntimeError(f"{stop}: missing/non-finite {column} on {side} side")
+    merged = iddbo.merge(
+        mdn,
+        on=["fold", "sample_index"],
+        suffixes=("_iddbo_no_lid", "_mdn"),
+        validate="one_to_one",
+    )
+    if len(merged) != len(iddbo) or len(merged) != len(mdn):
+        raise RuntimeError(
+            f"{stop}: unmatched rows after inner join "
+            f"(iddbo={len(iddbo)}, mdn={len(mdn)}, paired={len(merged)})"
+        )
+    if not np.allclose(
+        merged["observed_log_acdom_iddbo_no_lid"].to_numpy(dtype=np.float64),
+        merged["observed_log_acdom_mdn"].to_numpy(dtype=np.float64),
+        rtol=0.0,
+        atol=1e-12,
+    ):
+        raise RuntimeError(f"{stop}: observed_log_acdom mismatch between sides")
+    if (merged["lake_id_iddbo_no_lid"].astype(str) != merged["lake_id_mdn"].astype(str)).any():
+        raise RuntimeError(f"{stop}: lake_id mismatch between sides")
+    if (merged["bin_iddbo_no_lid"].astype(str) != merged["bin_mdn"].astype(str)).any():
+        raise RuntimeError(f"{stop}: concentration bin mismatch between sides")
+
+    paired = pd.DataFrame(
+        {
+            "fold": merged["fold"].astype(int),
+            "sample_index": merged["sample_index"].astype(int),
+            "lake_id": merged["lake_id_iddbo_no_lid"].astype(str),
+            "bin": merged["bin_iddbo_no_lid"].astype(str),
+            "observed_log_acdom": merged["observed_log_acdom_iddbo_no_lid"].astype(float),
+            "predicted_log_acdom_iddbo_no_lid": merged["predicted_log_acdom_iddbo_no_lid"].astype(float),
+            "predicted_log_acdom_mdn": merged["predicted_log_acdom_mdn"].astype(float),
+        }
+    )
+    paired["squared_error_iddbo_no_lid"] = np.square(
+        paired["predicted_log_acdom_iddbo_no_lid"] - paired["observed_log_acdom"]
+    )
+    paired["squared_error_mdn"] = np.square(
+        paired["predicted_log_acdom_mdn"] - paired["observed_log_acdom"]
+    )
+    return paired.sort_values(["fold", "sample_index"]).reset_index(drop=True)
+
+
+def _exp14_overlap_counts(paired: pd.DataFrame) -> dict[str, int]:
+    lake_folds = paired.groupby("lake_id")["fold"].nunique()
+    sample_folds = paired.groupby("sample_index")["fold"].nunique()
+    distinct_fold_lake = paired[["fold", "lake_id"]].drop_duplicates().shape[0]
+    unique_lakes = int(paired["lake_id"].nunique())
+    unique_samples = int(paired["sample_index"].nunique())
     return {
-        "n": total,
-        "iddbo_better_count": better_count,
-        "mdn_better_count": total - better_count,
-        "proportion": _round_float(better_count / total if total else 0.0),
-        "all_folds_same_direction": better_count in {0, total},
+        "total_paired_rows": int(len(paired)),
+        "unique_fold_sample_index": int(paired[["fold", "sample_index"]].drop_duplicates().shape[0]),
+        "unique_sample_index": unique_samples,
+        "unique_lakes": unique_lakes,
+        "lakes_appearing_in_ge2_folds": int((lake_folds >= 2).sum()),
+        "distinct_fold_lake_slots": int(distinct_fold_lake),
+        "excess_repeated_fold_lake_slots": int(distinct_fold_lake - unique_lakes),
+        "sample_index_appearing_in_ge2_folds": int((sample_folds >= 2).sum()),
+        "excess_repeated_sample_rows": int(len(paired) - unique_samples),
+    }
+
+
+def _exp14_rmse(errors: np.ndarray) -> float:
+    return float(np.sqrt(float(np.mean(errors))))
+
+
+def _exp14_lake_cluster_bootstrap(
+    paired: pd.DataFrame, n_boot: int, confidence: float, seed: int
+) -> dict[str, Any]:
+    """Formal inference: global lake_id clusters, both models share each draw.
+
+    All rows of one lake across ALL folds form a single cluster and are
+    resampled together; pooled-row intervals are NOT computed here.
+    """
+    rng = np.random.default_rng(seed)
+    lakes = np.sort(paired["lake_id"].unique())
+    lake_to_idx = {lake: i for i, lake in enumerate(lakes)}
+    sample_lake = paired["lake_id"].map(lake_to_idx).to_numpy()
+    err_iddbo = paired["squared_error_iddbo_no_lid"].to_numpy(dtype=np.float64)
+    err_mdn = paired["squared_error_mdn"].to_numpy(dtype=np.float64)
+    n_lakes = len(lakes)
+    deltas: list[float] = []
+    for _ in range(n_boot):
+        counts = np.bincount(rng.integers(0, n_lakes, size=n_lakes), minlength=n_lakes)
+        weights = counts[sample_lake].astype(np.float64)
+        if weights.sum() == 0:
+            continue
+        rmse_iddbo = float(np.sqrt((weights * err_iddbo).sum() / weights.sum()))
+        rmse_mdn = float(np.sqrt((weights * err_mdn).sum() / weights.sum()))
+        deltas.append(rmse_iddbo - rmse_mdn)
+    alpha = 1.0 - confidence
+    ci_lower, ci_upper = np.percentile(deltas, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return {
+        "estimand": "Delta_RMSE = RMSE(ID-DBO no-Lid) - RMSE(matched MDN); negative favors ID-DBO",
+        "point_estimate": _exp14_rmse(err_iddbo) - _exp14_rmse(err_mdn),
+        "bootstrap_mean": float(np.mean(deltas)),
+        "ci_lower": float(ci_lower),
+        "ci_upper": float(ci_upper),
+        "n_boot": int(len(deltas)),
+        "confidence": float(confidence),
+        "seed": int(seed),
+        "n_lakes": int(n_lakes),
+        "cluster_note": "all rows of the same lake across ALL folds form one cluster and are resampled together",
+        "paired_draw_note": "both models share identical cluster draws",
+        "ci_method": "percentile",
     }
 
 
@@ -417,105 +522,153 @@ def derive_significance_tests(
     root: Path,
     alpha: float = 0.05,
     inputs: dict[str, Path] | None = None,
+    n_boot: int = 1000,
+    confidence: float = 0.95,
+    seed: int = 42,
 ) -> dict[str, Any]:
-    e1_path = _input_path(
-        root,
-        inputs,
-        "method_summary",
-        root / "experiments" / "exp_05_e1_main_benchmark" / "outputs" / "results" / "latest" / "method_summary.json",
-    )
-    predictions_path = _input_path(
-        root,
-        inputs,
-        "per_sample_predictions",
-        root / "experiments" / "exp_05_e1_main_benchmark" / "outputs" / "intermediate" / "latest" / "per_sample_predictions.csv",
-    )
-    baseline_per_seed_path = _input_path(
-        root,
-        inputs,
-        "baseline_per_seed",
-        root / "experiments" / "exp_05_e1_main_benchmark" / "outputs" / "manifests" / "latest" / "baselines" / "l0_l1_per_seed.csv",
-    )
-    baseline_stratified_path = _input_path(
-        root,
-        inputs,
-        "baseline_stratified",
-        root / "experiments" / "exp_05_e1_main_benchmark" / "outputs" / "manifests" / "latest" / "baselines" / "l0_l1_concentration_stratified.csv",
-    )
+    """Formal ID-DBO(no-Lid) vs matched-MDN comparison (Batch B4 rebuild).
 
-    e1_payload = _load_json(e1_path)
-    per_seed = pd.read_csv(baseline_per_seed_path)
-    stratified = pd.read_csv(baseline_stratified_path)
-    iddbo_predictions = pd.read_csv(predictions_path)
-    iddbo_by_bin = _fold_rmse_from_predictions(iddbo_predictions)
+    The function name is kept for compatibility; the formal result is now the
+    lake-cluster paired bootstrap only. Returns the full payload that the
+    exp_14 runner writes to results/latest/significance_tests.json; the
+    paired per-sample frame is attached under ``paired_predictions`` for the
+    runner to persist.
+    """
+    defaults = _exp14_default_inputs(root)
+    iddbo_path = _input_path(root, inputs, "iddbo_per_sample", defaults["iddbo_per_sample"])
+    mdn_path = _input_path(root, inputs, "mdn_per_sample", defaults["mdn_per_sample"])
+    iddbo_prov_path = _input_path(root, inputs, "iddbo_provenance", defaults["iddbo_provenance"])
+    mdn_prov_path = _input_path(root, inputs, "mdn_provenance", defaults["mdn_provenance"])
+    iddbo_ckpt_root = _input_path(root, inputs, "iddbo_checkpoints", defaults["iddbo_checkpoints"])
+    mdn_ckpt_root = _input_path(root, inputs, "mdn_checkpoints", defaults["mdn_checkpoints"])
 
-    iddbo_global = [
-        float(row["best_RMSE"])
-        for row in sorted(
-            e1_payload["methods"]["iddbo_full5_owt"]["per_fold"],
-            key=lambda item: item["fold"],
+    iddbo_prov = _load_json(iddbo_prov_path)
+    mdn_prov = _load_json(mdn_prov_path)
+    iddbo_ckpts = _exp14_checkpoint_hashes(
+        iddbo_ckpt_root,
+        {k: v for k, v in iddbo_prov["checkpoints"].items() if k.startswith(f"{EXP14_IDDPO_ARM}/")},
+        "ID-DBO no-Lid",
+    )
+    mdn_ckpts = _exp14_checkpoint_hashes(mdn_ckpt_root, mdn_prov["checkpoints"], "matched MDN")
+
+    paired = _exp14_pair_predictions(pd.read_csv(iddbo_path), pd.read_csv(mdn_path))
+    # Report bins come from the ORIGINAL linear observations (samples.csv), not
+    # from inverting the float32 log labels: 10**float32(log10(0.2)) =
+    # 0.1999999928705826, which moved exact-0.2 records into "<0.2".  The four
+    # affected paired rows are fold0/1959, 1976, 1979 and fold1/1963
+    # (GID_5022, GID_5133, GID_5136, GID_5029); membership changes from
+    # 320/948/685/20 to 316/952/685/20.  Predictions and observed log targets
+    # are unchanged; only the reporting-bin column is reassigned.
+    paired, binning_provenance = reassign_report_bins(
+        paired,
+        root,
+        bin_col="bin",
+        frame_name="exp_14_paired_predictions",
+    )
+    counts = _exp14_overlap_counts(paired)
+
+    fold_rows: list[dict[str, Any]] = []
+    for fold, fold_frame in paired.groupby("fold", sort=True):
+        rmse_iddbo = _exp14_rmse(fold_frame["squared_error_iddbo_no_lid"].to_numpy())
+        rmse_mdn = _exp14_rmse(fold_frame["squared_error_mdn"].to_numpy())
+        fold_rows.append(
+            {
+                "fold": int(fold),
+                "n": int(len(fold_frame)),
+                "rmse_iddbo_no_lid": rmse_iddbo,
+                "rmse_mdn": rmse_mdn,
+                "delta_rmse": rmse_iddbo - rmse_mdn,
+            }
         )
-    ]
-    mdn_global = [
-        float(value)
-        for value in per_seed[per_seed["method"] == "mdn"]
-        .sort_values("fold")["RMSE"]
-        .tolist()
-    ]
-
-    tests = {
-        "global": _paired_test_payload("global", iddbo_global, mdn_global, alpha=alpha),
+    deltas = np.asarray([row["delta_rmse"] for row in fold_rows], dtype=np.float64)
+    favorable = int(np.sum(deltas < 0))
+    fold_summary = {
+        "per_fold": fold_rows,
+        "mean": float(np.mean(deltas)),
+        "median": float(np.median(deltas)),
+        "range": [float(np.min(deltas)), float(np.max(deltas))],
+        "iddbo_favorable_folds": favorable,
+        "note": "fold-level deltas are descriptive; the formal inference is the lake-cluster paired bootstrap",
     }
-    direction_consistency = {
-        "global": _direction_payload(iddbo_global, mdn_global),
-    }
 
-    omitted_bins: list[str] = []
-    for bin_label in SIGNIFICANCE_BINS:
-        iddbo_values = (
-            iddbo_by_bin[iddbo_by_bin["bin"] == bin_label]
-            .sort_values("fold")["rmse"]
-            .tolist()
-        )
-        mdn_values = (
-            stratified[
-                (stratified["method"] == "mdn")
-                & (stratified["concentration_bin"] == bin_label)
-            ]
-            .sort_values("fold")["RMSE"]
-            .round(6)
-            .tolist()
-        )
-        if len(iddbo_values) != len(mdn_values) or not iddbo_values:
-            omitted_bins.append(bin_label)
+    bootstrap = _exp14_lake_cluster_bootstrap(paired, n_boot=n_boot, confidence=confidence, seed=seed)
+
+    bins: dict[str, Any] = {}
+    for bin_label, _, _ in BIN_DEFS:
+        bsub = paired[paired["bin"] == bin_label]
+        if bsub.empty:
+            bins[bin_label] = {"rows": 0, "unique_lakes": 0, "rmse_iddbo_no_lid": None, "rmse_mdn": None, "delta_rmse": None, "per_fold_delta": {}}
             continue
-        tests[f"bin_{bin_label}"] = _paired_test_payload(
-            f"bin_{bin_label}",
-            iddbo_values,
-            mdn_values,
-            alpha=alpha,
-        )
-        direction_consistency[f"bin_{bin_label}"] = _direction_payload(iddbo_values, mdn_values)
+        per_fold_delta = {}
+        for fold, ff in bsub.groupby("fold", sort=True):
+            per_fold_delta[str(int(fold))] = _exp14_rmse(ff["squared_error_iddbo_no_lid"].to_numpy()) - _exp14_rmse(ff["squared_error_mdn"].to_numpy())
+        bins[bin_label] = {
+            "rows": int(len(bsub)),
+            "unique_lakes": int(bsub["lake_id"].nunique()),
+            "rmse_iddbo_no_lid": _exp14_rmse(bsub["squared_error_iddbo_no_lid"].to_numpy()),
+            "rmse_mdn": _exp14_rmse(bsub["squared_error_mdn"].to_numpy()),
+            "delta_rmse": _exp14_rmse(bsub["squared_error_iddbo_no_lid"].to_numpy()) - _exp14_rmse(bsub["squared_error_mdn"].to_numpy()),
+            "per_fold_delta": per_fold_delta,
+        }
 
-    wilcoxon = paired_wilcoxon_test(mdn_global, iddbo_global)
+    gate_ci = bool(bootstrap["ci_upper"] < 0)
+    gate_folds = bool(favorable >= 4)
+    decision = (
+        "SUPPORTED_NARROW_GLOBAL_ADVANTAGE"
+        if (gate_ci and gate_folds)
+        else "NO_GLOBAL_SUPERIORITY_CLAIM"
+    )
+
     return {
-        "tests": tests,
-        "direction_consistency": direction_consistency,
-        "wilcoxon": {
-            "statistic": _round_float(wilcoxon["statistic"]),
-            "p_value": _round_float(wilcoxon["p_value"]),
-            "significant": bool(wilcoxon["significant"]),
+        "identity": {
+            "iddbo": {
+                "model": "ID-DBO no-Lid (B1 canonical arm, exp_06 arm_id=no_lid)",
+                "predictions_path": iddbo_path.relative_to(root).as_posix(),
+                "predictions_sha256": _exp14_sha256(iddbo_path),
+                "provenance_path": iddbo_prov_path.relative_to(root).as_posix(),
+                "provenance_sha256": _exp14_sha256(iddbo_prov_path),
+                "preregistration_sha256": iddbo_prov.get("preregistration_sha256"),
+                "input_sha256": iddbo_prov.get("input_sha256"),
+                "checkpoint_sha256": iddbo_ckpts,
+            },
+            "mdn": {
+                "model": "matched MDN (exp_22, src.models.baselines.MDN)",
+                "predictions_path": mdn_path.relative_to(root).as_posix(),
+                "predictions_sha256": _exp14_sha256(mdn_path),
+                "provenance_path": mdn_prov_path.relative_to(root).as_posix(),
+                "provenance_sha256": _exp14_sha256(mdn_prov_path),
+                "preregistration_sha256": mdn_prov.get("preregistration_sha256"),
+                "input_sha256": mdn_prov.get("input_sha256"),
+                "checkpoint_sha256": mdn_ckpts,
+            },
         },
-        "note": "Derived from canonical exp_05 outputs plus producer-owned baseline manifests.",
+        "counts": counts,
+        "binning": binning_provenance,
+        "paired_fold_summary": fold_summary,
+        "lake_cluster_paired_bootstrap": bootstrap,
+        "descriptive_bins": bins,
+        "decisions": {
+            "FINAL_CHECKPOINT_IDENTITY": "RESOLVED",
+            "K_DECISION": "KEEP_K4_AS_PRAGMATIC_COARSE_PRIOR_NO_OPTIMALITY_CLAIM",
+            "GLOBAL_PERFORMANCE_DECISION": decision,
+            "decision_rule": "SUPPORTED_NARROW_GLOBAL_ADVANTAGE requires CI upper < 0 AND >= 4/5 folds with Delta_RMSE < 0; frozen before results",
+        },
+        "paired_predictions": paired,
+        "note": (
+            "Formal comparison rebuilt in Batch B4: ID-DBO side is the B1 no-Lid arm (exp_06), "
+            "MDN side is the protocol-matched exp_22 comparator. The only formal inference is the "
+            "lake-cluster paired bootstrap; fold-level and bin results are descriptive. "
+            "Legacy pre-revision benchmark inputs and repeat-level inferential tests "
+            "are no longer part of this experiment."
+        ),
         "metadata": {
             "alpha": alpha,
             "stale_diagnostics_ignored": True,
             "sources": [
-                e1_path.relative_to(root).as_posix(),
-                predictions_path.relative_to(root).as_posix(),
-                baseline_per_seed_path.relative_to(root).as_posix(),
-                baseline_stratified_path.relative_to(root).as_posix(),
+                iddbo_path.relative_to(root).as_posix(),
+                mdn_path.relative_to(root).as_posix(),
+                iddbo_prov_path.relative_to(root).as_posix(),
+                mdn_prov_path.relative_to(root).as_posix(),
             ],
-            "omitted_bins": omitted_bins,
         },
     }

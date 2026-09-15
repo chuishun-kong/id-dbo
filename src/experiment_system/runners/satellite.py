@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -9,6 +10,7 @@ import pandas as pd
 import yaml
 
 from src.evaluation.metrics import compute_all_metrics
+from src.experiment_system.figures import FIGURE_BUILDERS, apply_figure_style, load_style_config
 from src.experiment_system.runners.base import PipelineIO
 
 MISSION_START_UTC = {
@@ -210,6 +212,16 @@ def _select_satellite_qc_best(
         "best_by_r2": dict(best_by_r2),
         "best_by_rmse": dict(best_by_rmse),
     }
+
+
+def _render_satellite_qc_heatmap(io: PipelineIO, matrix_path: Path) -> None:
+    style = load_style_config()
+    apply_figure_style(style)
+    temp_path = io.context.experiment_dir / "outputs" / "figures" / "_satellite_qc_heatmap_render.png"
+    builder = FIGURE_BUILDERS["satellite_qc_heatmap"]
+    builder([matrix_path], temp_path, style, {"style_profile": "single_column"})
+    io.write_figure_copy(temp_path, "satellite_qc_sweep_heatmap.png")
+    temp_path.unlink(missing_ok=True)
 
 
 def _build_satellite_inference_report(
@@ -524,7 +536,8 @@ def run_exp_17_satellite_matchup_qc(context) -> dict[str, Any]:
 
     io.write_json("qc_sweep_results", qc_sweep_payload, bucket="results")
     io.write_json("qc_best_results", qc_best_payload, bucket="results")
-    io.write_csv("qc_sweep_matrix", pd.DataFrame(sweep_results))
+    _, latest_matrix = io.write_csv("qc_sweep_matrix", pd.DataFrame(sweep_results))
+    _render_satellite_qc_heatmap(io, latest_matrix)
 
     checks = [
         {
@@ -628,3 +641,336 @@ def run_exp_18_satellite_inference(context) -> dict[str, Any]:
         }
     ]
     return {"generated_files": io.generated_files, "warnings": io.warnings, "parity": _parity(checks)}
+# ---------------------------------------------------------------------------
+# Batch B5: exp_23 ACOLITE matched comparator.
+#
+# Zero-shot symmetric comparison of the frozen B1 no-Lid ID-DBO units and the
+# frozen B4 matched-MDN units on the frozen 27-row targeted ACOLITE cohort.
+# No training, no fine-tuning, no satellite scaler fitting, no calibration.
+# ---------------------------------------------------------------------------
+
+B5_SATELLITE_PREREG_RELATIVE = (
+    "experiments/exp_23_acolite_matched_comparator/config/b5_satellite_preregistration.yaml"
+)
+E2_PREREG_FOR_ARCH_RELATIVE = (
+    "experiments/exp_06_e2_ident_reg_ablation/config/e2_preregistration.yaml"
+)
+B4_PREREG_FOR_ARCH_RELATIVE = (
+    "experiments/exp_22_matched_mdn_comparator/config/b4_preregistration.yaml"
+)
+
+
+def _b5_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _b5_check_hash(root: Path, relative: str, expected: str, label: str) -> str:
+    path = root / relative.replace("\\", "/")
+    if not path.exists():
+        raise RuntimeError(f"SATELLITE_CHECKPOINT_IDENTITY_UNRESOLVED: missing {label}: {relative}")
+    actual = _b5_sha256(path)
+    if actual != expected:
+        raise RuntimeError(
+            f"SATELLITE_CHECKPOINT_IDENTITY_UNRESOLVED: {label} hash mismatch: "
+            f"{actual} != preregistration {expected}"
+        )
+    return actual
+
+
+def _b5_rmse(observed: np.ndarray, predicted: np.ndarray) -> float:
+    return float(np.sqrt(np.mean(np.square(np.asarray(predicted) - np.asarray(observed)))))
+
+
+def _b5_load_iddbo_unit(root: Path, unit: dict[str, str], arch: dict[str, Any]) -> dict[str, Any]:
+    import torch
+
+    from src.models.id_dbo import IDDBOEncoder
+
+    _b5_check_hash(root, unit["path"], unit["sha256"], "ID-DBO checkpoint")
+    payload = torch.load(root / unit["path"], map_location="cpu", weights_only=False)
+    model = IDDBOEncoder(
+        n_input=int(arch["n_input"]),
+        hidden_dims=[int(v) for v in arch["hidden_dims"]],
+        n_owt=int(arch["n_owt"]),
+        dropout=0.1,
+        use_owt=bool(arch["use_owt"]),
+        fix_S=arch["fix_S"],
+        fix_eta=arch["fix_eta"],
+    )
+    model.load_state_dict(payload["model_state_dict"], strict=True)
+    model.eval()
+    return {"model": model, "payload": payload}
+
+
+def _b5_load_mdn_unit(root: Path, unit: dict[str, str], md: dict[str, Any]) -> dict[str, Any]:
+    import torch
+
+    from src.models.baselines import MDN
+
+    _b5_check_hash(root, unit["path"], unit["sha256"], "MDN checkpoint")
+    payload = torch.load(root / unit["path"], map_location="cpu", weights_only=False)
+    model = MDN(
+        n_input=int(md["n_input"]),
+        n_components=int(md["n_components"]),
+        hidden_dims=[int(v) for v in md["hidden_dims"]],
+        dropout=float(md["dropout"]),
+    )
+    model.load_state_dict(payload["model_state_dict"], strict=True)
+    model.eval()
+    return {"model": model, "payload": payload}
+
+
+def _b5_iddbo_predict(model, X: np.ndarray) -> np.ndarray:
+    import torch
+
+    with torch.no_grad():
+        theta = model(torch.tensor(X, dtype=torch.float32))["theta"]
+        pred = torch.log10(theta[:, 0].clamp(min=1e-6)).cpu().numpy().astype(np.float64)
+    if not np.isfinite(pred).all():
+        raise RuntimeError("B5 zero-shot: non-finite ID-DBO prediction")
+    return pred
+
+
+def _b5_mdn_predict(model, X: np.ndarray) -> np.ndarray:
+    import torch
+
+    with torch.no_grad():
+        out = model(torch.tensor(X, dtype=torch.float32))
+        pred = (out["pi"] * out["mu"]).sum(dim=-1).cpu().numpy().astype(np.float64)
+    if not np.isfinite(pred).all():
+        raise RuntimeError("B5 zero-shot: non-finite MDN prediction")
+    return pred
+
+
+def run_exp_23_acolite_matched_comparator(context) -> dict[str, Any]:
+    """Zero-shot symmetric ACOLITE comparison under the frozen B5 preregistration."""
+    io = PipelineIO(context)
+    root = context.root
+
+    prereg_path = root / B5_SATELLITE_PREREG_RELATIVE
+    prereg_bytes = prereg_path.read_bytes()
+    prereg_sha = hashlib.sha256(prereg_bytes).hexdigest()
+    prereg = yaml.safe_load(prereg_bytes.decode("utf-8"))
+
+    # ---- 1. frozen cohort identity ----
+    cohort_files: dict[str, pd.DataFrame] = {}
+    cohort_hashes: dict[str, str] = {}
+    for key in ("cohort_roster", "acolite_input_matrix", "observed_target"):
+        spec = prereg["cohort"]["frozen_files"][key]
+        cohort_hashes[key] = _b5_check_hash(root, spec["path"], spec["sha256"], f"cohort {key}")
+        cohort_files[key] = pd.read_csv(root / spec["path"])
+    source_hashes: dict[str, str] = {}
+    for key, spec in prereg["cohort"]["source_files"].items():
+        source_hashes[key] = _b5_check_hash(root, spec["path"], spec["sha256"], f"cohort source {key}")
+
+    roster = cohort_files["cohort_roster"]
+    matrix = cohort_files["acolite_input_matrix"]
+    target = cohort_files["observed_target"]
+    if not (len(roster) == len(matrix) == len(target) == 27):
+        raise RuntimeError("SATELLITE_COHORT_IDENTITY_UNRESOLVED: cohort row count != 27")
+    if roster["sample_id"].duplicated().any():
+        raise RuntimeError("SATELLITE_COHORT_IDENTITY_UNRESOLVED: sample_id not unique")
+    if not (roster["sample_id"].tolist() == matrix["sample_id"].tolist() == target["sample_id"].tolist()):
+        raise RuntimeError("SATELLITE_PAIRED_IDENTITY_UNRESOLVED: cohort files row order differs")
+
+    band_order = [int(v) for v in prereg["cohort"]["band_order"]]
+    expected_cols = ["sample_id"] + [f"rrs_{wl}" for wl in band_order]
+    if list(matrix.columns) != expected_cols:
+        raise RuntimeError(f"SATELLITE_COHORT_IDENTITY_UNRESOLVED: band columns {list(matrix.columns)} != {expected_cols}")
+
+    sample_ids = roster["sample_id"].astype(str).tolist()
+    lake_ids = roster["lake_id"].astype(str).to_numpy()
+    X = matrix[[f"rrs_{wl}" for wl in band_order]].to_numpy(dtype=np.float64)
+    y_log = target["y_log_acdom440"].to_numpy(dtype=np.float64)
+    if not (np.isfinite(X).all() and np.isfinite(y_log).all()):
+        raise RuntimeError("SATELLITE_COHORT_IDENTITY_UNRESOLVED: non-finite cohort inputs")
+    if (X <= 0).any():
+        raise RuntimeError("SATELLITE_COHORT_IDENTITY_UNRESOLVED: non-positive Rrs in cohort")
+
+    # ---- 2. frozen checkpoint units + architecture provenance ----
+    e2_arch_bytes = (root / E2_PREREG_FOR_ARCH_RELATIVE).read_bytes()
+    e2_arch = yaml.safe_load(e2_arch_bytes.decode("utf-8"))["shared_design"]["model_architecture"]
+    b4_arch_bytes = (root / B4_PREREG_FOR_ARCH_RELATIVE).read_bytes()
+    mdn_def = yaml.safe_load(b4_arch_bytes.decode("utf-8"))["mdn_definition"]
+
+    iddbo_units = prereg["checkpoint_units"]["iddbo"]["units"]
+    mdn_units = prereg["checkpoint_units"]["mdn"]["units"]
+    if sorted(iddbo_units) != [f"fold{k}" for k in range(5)] or sorted(mdn_units) != [f"fold{k}" for k in range(5)]:
+        raise RuntimeError("SATELLITE_CHECKPOINT_IDENTITY_UNRESOLVED: expected exactly five units per side")
+
+    # ---- 3. zero-shot unit predictions (fold k pairs only with fold k) ----
+    per_unit_rows: list[dict[str, Any]] = []
+    iddbo_unit_pred: dict[int, np.ndarray] = {}
+    mdn_unit_pred: dict[int, np.ndarray] = {}
+    for fold in range(5):
+        key = f"fold{fold}"
+        iddbo = _b5_load_iddbo_unit(root, iddbo_units[key], e2_arch)
+        mdn = _b5_load_mdn_unit(root, mdn_units[key], mdn_def)
+        pred_i = _b5_iddbo_predict(iddbo["model"], X)
+        pred_m = _b5_mdn_predict(mdn["model"], X)
+        if pred_i.shape != (27,) or pred_m.shape != (27,):
+            raise RuntimeError("SATELLITE_PAIRED_IDENTITY_UNRESOLVED: unit prediction shape != 27")
+        iddbo_unit_pred[fold] = pred_i
+        mdn_unit_pred[fold] = pred_m
+        for j in range(27):
+            per_unit_rows.append({
+                "fold": fold,
+                "sample_id": sample_ids[j],
+                "lake_id": str(lake_ids[j]),
+                "observed_log_acdom": float(y_log[j]),
+                "iddbo_pred_log_acdom": float(pred_i[j]),
+                "mdn_pred_log_acdom": float(pred_m[j]),
+            })
+
+    # ---- 4. symmetric five-unit ensembles (log10 space, equal weight) ----
+    iddbo_ens = np.mean(np.stack([iddbo_unit_pred[k] for k in range(5)]), axis=0)
+    mdn_ens = np.mean(np.stack([mdn_unit_pred[k] for k in range(5)]), axis=0)
+    if not (np.isfinite(iddbo_ens).all() and np.isfinite(mdn_ens).all()):
+        raise RuntimeError("B5 zero-shot: non-finite ensemble prediction")
+
+    unit_deltas = {
+        f"fold{k}": _b5_rmse(y_log, iddbo_unit_pred[k]) - _b5_rmse(y_log, mdn_unit_pred[k])
+        for k in range(5)
+    }
+    iddbo_rmse = _b5_rmse(y_log, iddbo_ens)
+    mdn_rmse = _b5_rmse(y_log, mdn_ens)
+    delta_ens = iddbo_rmse - mdn_rmse
+
+    # ---- 5. lake-cluster paired bootstrap (identical draws for both sides) ----
+    inf = prereg["inference"]
+    n_boot = int(inf["n_boot"])
+    conf = float(inf["confidence"])
+    seed = int(inf["seed"])
+    lakes = np.array(sorted(set(lake_ids.tolist())))
+    rng = np.random.default_rng(seed)
+    boot = np.empty(n_boot, dtype=np.float64)
+    for b in range(n_boot):
+        draw = rng.choice(lakes, size=len(lakes), replace=True)
+        idx = np.concatenate([np.flatnonzero(lake_ids == lk) for lk in draw])
+        boot[b] = _b5_rmse(y_log[idx], iddbo_ens[idx]) - _b5_rmse(y_log[idx], mdn_ens[idx])
+    alpha = (1.0 - conf) / 2.0
+    ci_lo, ci_hi = np.percentile(boot, [100.0 * alpha, 100.0 * (1.0 - alpha)])
+
+    # ---- 6. leave-one-lake-out influence (sensitivity only) ----
+    lolo_rows: list[dict[str, Any]] = []
+    for lk in lakes:
+        keep = lake_ids != lk
+        lolo_rows.append({
+            "left_out_lake": str(lk),
+            "n_rows_remaining": int(keep.sum()),
+            "iddbo_rmse": _b5_rmse(y_log[keep], iddbo_ens[keep]),
+            "mdn_rmse": _b5_rmse(y_log[keep], mdn_ens[keep]),
+            "delta_rmse": _b5_rmse(y_log[keep], iddbo_ens[keep]) - _b5_rmse(y_log[keep], mdn_ens[keep]),
+        })
+
+    # ---- 7. preregistered decision gate ----
+    n_units_negative = int(sum(1 for v in unit_deltas.values() if v < 0))
+    gate_ci = bool(ci_hi < 0)
+    gate_units = bool(n_units_negative >= 4)
+    decision = (
+        "SUPPORTED_NARROW_TARGETED_ACOLITE_ADVANTAGE"
+        if (gate_ci and gate_units)
+        else "NO_SATELLITE_SUPERIORITY_CLAIM"
+    )
+
+    # ---- 8. outputs ----
+    io.write_csv("per_unit_predictions", pd.DataFrame(per_unit_rows))
+    io.write_csv("ensemble_paired_predictions", pd.DataFrame({
+        "sample_id": sample_ids,
+        "lake_id": lake_ids.tolist(),
+        "observed_log_acdom": y_log.tolist(),
+        "iddbo_ensemble_log_acdom": iddbo_ens.tolist(),
+        "mdn_ensemble_log_acdom": mdn_ens.tolist(),
+    }))
+    io.write_csv("leave_one_lake_out", pd.DataFrame(lolo_rows))
+    io.write_json("b5_satellite_preregistration", {
+        "sha256": prereg_sha,
+        "content": prereg,
+    }, bucket="manifests")
+
+    provenance = {
+        "batch": "B5",
+        "experiment_id": "exp_23_acolite_matched_comparator",
+        "preregistration_sha256": prereg_sha,
+        "architecture_sources": {
+            "e2_preregistration": {
+                "path": E2_PREREG_FOR_ARCH_RELATIVE,
+                "sha256": hashlib.sha256(e2_arch_bytes).hexdigest(),
+            },
+            "b4_preregistration": {
+                "path": B4_PREREG_FOR_ARCH_RELATIVE,
+                "sha256": hashlib.sha256(b4_arch_bytes).hexdigest(),
+            },
+        },
+        "cohort_file_hashes": cohort_hashes,
+        "cohort_source_hashes": source_hashes,
+        "checkpoint_hashes": {
+            "iddbo": {k: v["sha256"] for k, v in iddbo_units.items()},
+            "mdn": {k: v["sha256"] for k, v in mdn_units.items()},
+        },
+        "pairing_rule": prereg["checkpoint_units"]["pairing_rule"],
+        "zero_shot": "no training, no fine-tuning, no satellite scaler, no calibration; "
+                     "each checkpoint inferred each of the 27 rows exactly once",
+        "aggregation": "both sides: equal-weight mean of five unit log10-space predictions",
+        "bootstrap": {
+            "cluster_unit": "lake_id",
+            "n_clusters": int(len(lakes)),
+            "n_boot": n_boot,
+            "confidence": conf,
+            "seed": seed,
+            "ci_method": "percentile",
+            "paired_draws": True,
+            "pvalue_computed": False,
+        },
+        "satellite_ranking_decision": decision,
+    }
+    io.write_json("satellite_comparison_provenance", provenance, bucket="manifests")
+
+    summary = {
+        "experiment_id": "exp_23_acolite_matched_comparator",
+        "estimand": "Delta_RMSE_sat = RMSE(ID-DBO 5-unit ensemble) - RMSE(MDN 5-unit ensemble)",
+        "estimand_scope": "TARGETED_ACOLITE_1_TO_5_COHORT_ONLY",
+        "n_rows": 27,
+        "n_lakes": int(len(lakes)),
+        "lakes": [str(v) for v in lakes],
+        "iddbo_ensemble_rmse": iddbo_rmse,
+        "mdn_ensemble_rmse": mdn_rmse,
+        "delta_rmse_ensemble": delta_ens,
+        "unit_level_delta_rmse": unit_deltas,
+        "n_units_delta_negative": n_units_negative,
+        "lake_cluster_bootstrap": {
+            "n_boot": n_boot,
+            "confidence": conf,
+            "seed": seed,
+            "point_estimate": delta_ens,
+            "ci_lower": float(ci_lo),
+            "ci_upper": float(ci_hi),
+        },
+        "leave_one_lake_out": lolo_rows,
+        "decision_gate": {
+            "ci_upper_below_zero": gate_ci,
+            "at_least_4_of_5_units_negative": gate_units,
+        },
+        "satellite_ranking_decision": decision,
+        "wording_restrictions": {
+            "no_global_satellite_superiority": True,
+            "no_equivalence_or_noninferiority_claim": True,
+            "no_pvalues": True,
+            "no_extrapolation_beyond_targeted_cohort": True,
+        },
+    }
+    io.write_json("acolite_matched_comparison", summary, bucket="results")
+    checks = [
+        {"name": "cohort_identity_27_rows_unique_samples", "passed": True},
+        {"name": "cohort_hashes_match_preregistration", "passed": True},
+        {"name": "ten_checkpoint_hashes_match_preregistration", "passed": True},
+        {"name": "five_units_per_side_fold_k_pairing", "passed": True},
+        {"name": "symmetric_five_unit_log_space_ensemble", "passed": True},
+        {"name": "all_predictions_finite", "passed": True},
+        {"name": "lake_cluster_paired_bootstrap_seed42", "passed": True},
+        {"name": "no_pvalue_computed", "passed": True},
+        {"name": "decision_gate_evaluated", "passed": True,
+         "satellite_ranking_decision": decision},
+    ]
+    return {"generated_files": io.generated_files, "warnings": io.warnings,
+            "parity": _parity(checks), "summary": summary}

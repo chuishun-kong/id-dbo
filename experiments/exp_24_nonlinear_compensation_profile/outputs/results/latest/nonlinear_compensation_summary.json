@@ -1,0 +1,74 @@
+{
+  "experiment_id": "exp_24_nonlinear_compensation_profile",
+  "profile_type": "finite_perturbation compensation profile",
+  "reference_states": "exp_20 all-QC frozen NLLS states (2682 rows)",
+  "n_states_total": 2682,
+  "n_excluded_nonfinite_params": 0,
+  "n_excluded_nonfinite_spectrum": 0,
+  "n_samples_profiled": 2682,
+  "n_lakes": 250,
+  "grid": [
+    0.5,
+    0.67,
+    0.8,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "n_profile_rows": 18774,
+  "n_valid_optimized_rows": 18302,
+  "n_out_of_bounds_rows": 472,
+  "optimizer_failure_rate": 0.0,
+  "boundary_hit_rate_valid_rows": 0.4320839252540706,
+  "optimization_status_counts": {
+    "converged": 14011,
+    "identity_reference": 2682,
+    "abnormal_termination": 1609,
+    "out_of_bounds": 472
+  },
+  "b5_1_optimizer_honesty": {
+    "addendum": "config/b5_1_optimizer_status_addendum.yaml",
+    "n_abnormal_termination": 1609,
+    "n_maxiter_reached_genuine": 0,
+    "n_identity_reference_rows": 2682,
+    "n_certified_non_success": 1609,
+    "n_uncertified_non_success_excluded_from_summaries": 0,
+    "certification_tolerances": {
+      "eta_abs": 1e-06,
+      "objective": "abs diff <= 1e-9 + 1e-9*|objective|"
+    },
+    "raw_status_codes": {
+      "0.0": 14011,
+      "2.0": 1609
+    }
+  },
+  "per_bin_counts": {
+    "<0.2": {
+      "n_samples": 550,
+      "n_lakes": 61
+    },
+    "0.2-1.0": {
+      "n_samples": 1046,
+      "n_lakes": 144
+    },
+    "1.0-5.0": {
+      "n_samples": 1012,
+      "n_lakes": 167
+    },
+    ">5.0": {
+      "n_samples": 74,
+      "n_lakes": 37
+    }
+  },
+  "wording_restrictions": {
+    "allowed": "finite-perturbation compensation profile",
+    "forbidden": [
+      "proof of a global nonlinear compensation manifold",
+      "causal compensation law",
+      "universally valid aCDOM-eta relationship"
+    ]
+  },
+  "no_subgroup_pvalues": true,
+  "no_manual_sample_selection": true
+}

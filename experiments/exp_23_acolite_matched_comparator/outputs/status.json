@@ -1,0 +1,72 @@
+{
+  "experiment_id": "exp_23_acolite_matched_comparator",
+  "title": "ACOLITE matched zero-shot comparator (Batch B5)",
+  "generated_utc": "2026-08-30T17:40:51+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_23_acolite_matched_comparator/config/config_exp_23_acolite_matched_comparator.yaml",
+  "runner": "src.experiment_system.runners.satellite:run_exp_23_acolite_matched_comparator",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "cohort_identity_27_rows_unique_samples",
+        "passed": true
+      },
+      {
+        "name": "cohort_hashes_match_preregistration",
+        "passed": true
+      },
+      {
+        "name": "ten_checkpoint_hashes_match_preregistration",
+        "passed": true
+      },
+      {
+        "name": "five_units_per_side_fold_k_pairing",
+        "passed": true
+      },
+      {
+        "name": "symmetric_five_unit_log_space_ensemble",
+        "passed": true
+      },
+      {
+        "name": "all_predictions_finite",
+        "passed": true
+      },
+      {
+        "name": "lake_cluster_paired_bootstrap_seed42",
+        "passed": true
+      },
+      {
+        "name": "no_pvalue_computed",
+        "passed": true
+      },
+      {
+        "name": "decision_gate_evaluated",
+        "passed": true,
+        "satellite_ranking_decision": "NO_SATELLITE_SUPERIORITY_CLAIM"
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/ensemble_paired_predictions_20260830T174051Z.csv",
+    "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/latest/ensemble_paired_predictions.csv",
+    "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/latest/leave_one_lake_out.csv",
+    "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/latest/per_unit_predictions.csv",
+    "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/leave_one_lake_out_20260830T174051Z.csv",
+    "experiments/exp_23_acolite_matched_comparator/outputs/intermediate/per_unit_predictions_20260830T174051Z.csv",
+    "experiments/exp_23_acolite_matched_comparator/outputs/manifests/b5_satellite_preregistration_20260830T174051Z.json",
+    "experiments/exp_23_acolite_matched_comparator/outputs/manifests/latest/b5_satellite_preregistration.json",
+    "experiments/exp_23_acolite_matched_comparator/outputs/manifests/latest/satellite_comparison_provenance.json",
+    "experiments/exp_23_acolite_matched_comparator/outputs/manifests/satellite_comparison_provenance_20260830T174051Z.json",
+    "experiments/exp_23_acolite_matched_comparator/outputs/results/acolite_matched_comparison_20260830T174051Z.json",
+    "experiments/exp_23_acolite_matched_comparator/outputs/results/latest/acolite_matched_comparison.json"
+  ],
+  "verified_utc": "2026-08-30T20:21:26.189920+00:00"
+}

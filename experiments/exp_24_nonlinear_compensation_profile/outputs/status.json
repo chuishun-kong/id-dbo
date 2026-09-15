@@ -1,0 +1,75 @@
+{
+  "experiment_id": "exp_24_nonlinear_compensation_profile",
+  "title": "Finite-perturbation nonlinear compensation profile (Batch B5)",
+  "generated_utc": "2026-08-30T18:17:44+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_24_nonlinear_compensation_profile/config/config_exp_24_nonlinear_compensation_profile.yaml",
+  "runner": "src.experiment_system.runners.compensation:run_exp_24_nonlinear_compensation_profile",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "frozen_input_hashes_match",
+        "passed": true
+      },
+      {
+        "name": "no_manual_sample_selection",
+        "passed": true
+      },
+      {
+        "name": "grid_matches_preregistration",
+        "passed": true
+      },
+      {
+        "name": "out_of_bounds_marked_not_clipped",
+        "passed": true
+      },
+      {
+        "name": "eta_bounds_enforced",
+        "passed": true
+      },
+      {
+        "name": "boundary_hits_retained",
+        "passed": true
+      },
+      {
+        "name": "optimizer_failures_retained",
+        "passed": true
+      },
+      {
+        "name": "local_jacobian_fields_separate",
+        "passed": true
+      },
+      {
+        "name": "bin_summary_recomputable",
+        "passed": true
+      },
+      {
+        "name": "no_subgroup_pvalues",
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/bin_profile_summary_20260830T181744Z.csv",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/bin_profile_summary.csv",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/latest/nonlinear_compensation_profiles.csv",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/intermediate/nonlinear_compensation_profiles_20260830T181744Z.csv",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/b5_1_optimizer_status_addendum_20260830T181744Z.json",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/b5_compensation_preregistration_20260830T181744Z.json",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/compensation_provenance_20260830T181744Z.json",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/latest/b5_1_optimizer_status_addendum.json",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/latest/b5_compensation_preregistration.json",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/manifests/latest/compensation_provenance.json",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/results/latest/nonlinear_compensation_summary.json",
+    "experiments/exp_24_nonlinear_compensation_profile/outputs/results/nonlinear_compensation_summary_20260830T181744Z.json"
+  ],
+  "verified_utc": "2026-09-05T11:27:27.554301+00:00"
+}

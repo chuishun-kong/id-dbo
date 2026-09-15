@@ -3,6 +3,7 @@ from .data_core import (
     run_exp_02_e0_forward_consistency,
     run_exp_03_j3_condition_number,
     run_exp_04_j1_cosine_compensation,
+    run_exp_20_j3_allqc_diagnostics,
 )
 from .benchmarks import (
     run_exp_05_e1_main_benchmark,
@@ -31,6 +32,7 @@ __all__ = [
     "run_exp_02_e0_forward_consistency",
     "run_exp_03_j3_condition_number",
     "run_exp_04_j1_cosine_compensation",
+    "run_exp_20_j3_allqc_diagnostics",
     "run_exp_05_e1_main_benchmark",
     "run_exp_06_e2_ident_reg_ablation",
     "run_exp_07_e3_synthetic_mismatch",

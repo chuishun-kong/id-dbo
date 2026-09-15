@@ -1,0 +1,370 @@
+{
+  "active_mask_definition": "scipy.optimize.least_squares active_mask of the selected certified start: -1 lower bound active, 0 interior, +1 upper bound active",
+  "active_bound_summary": {
+    "n": 2682,
+    "n_any_active": 2291,
+    "any_active_fraction": 0.8542132736763609,
+    "active_parameter_count_frequency": {
+      "0": 391,
+      "1": 572,
+      "2": 1010,
+      "3": 630,
+      "4": 79,
+      "5": 0
+    },
+    "per_parameter": {
+      "aCDOM_440": {
+        "n_lower_active": 137,
+        "n_upper_active": 3,
+        "n_active": 140,
+        "fraction_active": 0.05219985085756898
+      },
+      "Chl": {
+        "n_lower_active": 415,
+        "n_upper_active": 1397,
+        "n_active": 1812,
+        "fraction_active": 0.6756152125279642
+      },
+      "TSM": {
+        "n_lower_active": 3,
+        "n_upper_active": 6,
+        "n_active": 9,
+        "fraction_active": 0.003355704697986577
+      },
+      "S_CDOM": {
+        "n_lower_active": 1179,
+        "n_upper_active": 188,
+        "n_active": 1367,
+        "fraction_active": 0.5096942580164057
+      },
+      "eta": {
+        "n_lower_active": 759,
+        "n_upper_active": 711,
+        "n_active": 1470,
+        "fraction_active": 0.5480984340044742
+      }
+    },
+    "by_concentration_bin": {
+      "<0.2": {
+        "n": 611,
+        "any_active_fraction": 0.8134206219312602
+      },
+      "0.2-1.0": {
+        "n": 1220,
+        "any_active_fraction": 0.8573770491803279
+      },
+      "1.0-5.0": {
+        "n": 761,
+        "any_active_fraction": 0.873850197109067
+      },
+      ">5.0": {
+        "n": 90,
+        "any_active_fraction": 0.9222222222222223
+      }
+    },
+    "by_fold": {}
+  },
+  "normalized_u_tolerance_sensitivity": {
+    "tolerances": {
+      "1e-10": {
+        "any_near_fraction": 0.8023862788963461,
+        "n_any_near": 2152,
+        "per_parameter": {
+          "aCDOM_440": {
+            "n_near": 130,
+            "fraction_near": 0.048471290082028336
+          },
+          "Chl": {
+            "n_near": 1729,
+            "fraction_near": 0.6446681580909769
+          },
+          "TSM": {
+            "n_near": 8,
+            "fraction_near": 0.002982848620432513
+          },
+          "S_CDOM": {
+            "n_near": 1181,
+            "fraction_near": 0.44034302759134974
+          },
+          "eta": {
+            "n_near": 1359,
+            "fraction_near": 0.5067114093959731
+          }
+        }
+      },
+      "1e-08": {
+        "any_near_fraction": 0.8534675615212528,
+        "n_any_near": 2289,
+        "per_parameter": {
+          "aCDOM_440": {
+            "n_near": 136,
+            "fraction_near": 0.05070842654735272
+          },
+          "Chl": {
+            "n_near": 1850,
+            "fraction_near": 0.6897837434750187
+          },
+          "TSM": {
+            "n_near": 9,
+            "fraction_near": 0.003355704697986577
+          },
+          "S_CDOM": {
+            "n_near": 1306,
+            "fraction_near": 0.48695003728560776
+          },
+          "eta": {
+            "n_near": 1479,
+            "fraction_near": 0.5514541387024608
+          }
+        }
+      },
+      "1e-06": {
+        "any_near_fraction": 0.9045488441461595,
+        "n_any_near": 2426,
+        "per_parameter": {
+          "aCDOM_440": {
+            "n_near": 140,
+            "fraction_near": 0.05219985085756898
+          },
+          "Chl": {
+            "n_near": 1989,
+            "fraction_near": 0.7416107382550335
+          },
+          "TSM": {
+            "n_near": 9,
+            "fraction_near": 0.003355704697986577
+          },
+          "S_CDOM": {
+            "n_near": 1367,
+            "fraction_near": 0.5096942580164057
+          },
+          "eta": {
+            "n_near": 1564,
+            "fraction_near": 0.5831469052945563
+          }
+        }
+      }
+    },
+    "u_min_observed": [
+      0.0,
+      3.001438301266913e-17,
+      3.001438301266913e-17,
+      1.1564823173178712e-16,
+      2.790451557788958e-38
+    ],
+    "u_max_observed": [
+      0.9999999999999979,
+      1.0,
+      1.0,
+      0.9999999999999998,
+      0.9999999999999998
+    ]
+  },
+  "weakest_vector_feasibility": {
+    "definition": "unconstrained weakest-vector tangent-sign feasibility audit; v or -v feasible iff lower-active components >= 0 and upper-active components <= 0",
+    "sign_tolerance": 1e-09,
+    "n": 2682,
+    "overall_feasible_fraction": 0.37024608501118567,
+    "active_bound_cohort_feasible_fraction": 0.2627673505019642,
+    "interior_cohort_feasible_fraction": 1.0,
+    "by_active_parameter_count": {
+      "0": {
+        "n": 391,
+        "feasible_fraction": 1.0
+      },
+      "1": {
+        "n": 572,
+        "feasible_fraction": 1.0
+      },
+      "2": {
+        "n": 1010,
+        "feasible_fraction": 0.0297029702970297
+      },
+      "3": {
+        "n": 630,
+        "feasible_fraction": 0.0
+      },
+      "4": {
+        "n": 79,
+        "feasible_fraction": 0.0
+      },
+      "5": {
+        "n": 0,
+        "feasible_fraction": null
+      }
+    },
+    "by_concentration_bin": {
+      "<0.2": {
+        "n": 611,
+        "feasible_fraction": 0.42716857610474634
+      },
+      "0.2-1.0": {
+        "n": 1220,
+        "feasible_fraction": 0.3836065573770492
+      },
+      "1.0-5.0": {
+        "n": 761,
+        "feasible_fraction": 0.3140604467805519
+      },
+      ">5.0": {
+        "n": 90,
+        "feasible_fraction": 0.2777777777777778
+      }
+    },
+    "min_violation_distribution": {
+      "0": 993,
+      "1": 1638,
+      "2": 51
+    }
+  },
+  "equal_lake_sensitivity": {
+    "weighting": "each lake contributes equal total weight (1 / n_lakes)",
+    "n_lakes": 250,
+    "kappa_median": 379.3983767969624,
+    "kappa_median_by_concentration": {
+      "<0.2": 2192.0797910147708,
+      "0.2-1.0": 393.6110703859648,
+      "1.0-5.0": 353.89526717542725,
+      ">5.0": 334.050288306121
+    },
+    "low_over_rest_kappa_median_ratio": 5.924379153593863,
+    "r99_le2_proportion": 1.0,
+    "gram_first_two_energy": 0.9964003501043531,
+    "gram_r99": 2,
+    "acdom_eta_abs_cosine_by_concentration": {
+      "<0.2": 0.6463934955899971,
+      "0.2-1.0": 0.25614099435488974,
+      "1.0-5.0": 0.16438389002110199,
+      ">5.0": 0.21596234684556015
+    },
+    "low_concentration_acdom_eta_abs_cosine": 0.6463934955899971,
+    "weak_direction_loadings": {
+      "aCDOM_440": 0.16528985639173446,
+      "Chl": 0.42579604701549795,
+      "TSM": 0.0772562603907867,
+      "S_CDOM": 0.39157489138612434,
+      "eta": 0.7950330586751416
+    },
+    "weak_direction_top3": [
+      "eta",
+      "Chl",
+      "S_CDOM"
+    ]
+  },
+  "duplicate_spectra": {
+    "n_groups": 10,
+    "n_rows_in_duplicate_groups": 27,
+    "n_lakes_involved": 2,
+    "groups": [
+      {
+        "n_rows": 2,
+        "rows": [
+          1994,
+          1995
+        ],
+        "lake_ids": [
+          "Gulf of Mexico, FL"
+        ]
+      },
+      {
+        "n_rows": 2,
+        "rows": [
+          2508,
+          2512
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 4,
+        "rows": [
+          2510,
+          2513,
+          2523,
+          2532
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 2,
+        "rows": [
+          2511,
+          2530
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 3,
+        "rows": [
+          2514,
+          2524,
+          2533
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 3,
+        "rows": [
+          2515,
+          2525,
+          2534
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 3,
+        "rows": [
+          2516,
+          2526,
+          2535
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 3,
+        "rows": [
+          2517,
+          2527,
+          2536
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 3,
+        "rows": [
+          2518,
+          2528,
+          2537
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      },
+      {
+        "n_rows": 2,
+        "rows": [
+          2522,
+          2531
+        ],
+        "lake_ids": [
+          "High Rock Lake"
+        ]
+      }
+    ]
+  },
+  "holdout_views_note": "The five held-out arrays are overlapping repeated GroupShuffleSplit views (union 1429 of 2682; 1253 samples in 79 lakes never held out), not five independent folds; cross-view t-tests are not admissible.",
+  "interior_vs_full_note": "Interior-only and full-cohort differences reflect cohort composition, not a causal effect of boundary proximity."
+}

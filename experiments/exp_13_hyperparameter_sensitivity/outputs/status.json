@@ -1,0 +1,45 @@
+{
+  "experiment_id": "exp_13_hyperparameter_sensitivity",
+  "title": "Hyperparameter sensitivity audit",
+  "generated_utc": "2026-03-21T08:27:25+00:00",
+  "python": "3.12.3",
+  "environment_file": "environment.yml",
+  "environment_file_exists": true,
+  "config_path": "experiments/exp_13_hyperparameter_sensitivity/config/config_exp_13_hyperparameter_sensitivity.yaml",
+  "runner": "src.experiment_system.runners.posthoc:run_exp_13_hyperparameter_sensitivity",
+  "execution_mode": "pipeline",
+  "migration_status": "pipeline",
+  "verification_status": "passed",
+  "missing_dependencies": [],
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "label": "strict_axes_present",
+        "observed": 4,
+        "expected": 4,
+        "difference": 0,
+        "tolerance": 0.0,
+        "passed": true
+      },
+      {
+        "label": "no_rerun_gaps",
+        "observed": 0,
+        "expected": 0,
+        "difference": 0.0,
+        "tolerance": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "warnings": [],
+  "result_files": [
+    "experiments/exp_13_hyperparameter_sensitivity/outputs/intermediate/hyperparameter_sensitivity_20260321.csv",
+    "experiments/exp_13_hyperparameter_sensitivity/outputs/intermediate/latest/hyperparameter_sensitivity.csv",
+    "experiments/exp_13_hyperparameter_sensitivity/outputs/results/hyperparameter_sensitivity_20260321.json",
+    "experiments/exp_13_hyperparameter_sensitivity/outputs/results/latest/hyperparameter_sensitivity.json",
+    "experiments/exp_13_hyperparameter_sensitivity/outputs/run_manifest.json",
+    "experiments/exp_13_hyperparameter_sensitivity/outputs/status.json"
+  ],
+  "verified_utc": "2026-04-03T03:45:56.001944+00:00"
+}
