@@ -67,3 +67,12 @@ experiments/*/outputs/checkpoints/*
 # --- Temp / scratch ---
 tmp/
 .worktrees/
+
+# Internal manuscript and submission material is not part of this release.
+/paper/
+/docs/
+/presentation/
+/src/experiment_system/manuscript_variants.py
+/src/experiment_system/reconciliation.py
+/data/matchup/download/acolite_l1c_download.ps1
+/experiments/exp_18_satellite_inference/scripts/debug_mlp_satellite.py
